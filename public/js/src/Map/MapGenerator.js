@@ -1,0 +1,121 @@
+/**
+ * @module MapGenerator
+ */
+define(
+    [
+        'Room',
+        'Tile',
+        'TileTypes',
+        'Utilities'
+    ],
+    function (Room, Tile, TileTypes, Utilities) {
+    /**
+     * @alias module:Map
+     * @constructor
+     */
+    var Map = function () {
+        var map;
+        var maxHeight = 25;
+        var maxWidth = 25;
+        var numberOfRooms = 5;
+
+        var minX = 1;
+        var minY = 1;
+        var maxX = maxWidth - 1;
+        var maxY = maxHeight - 1;
+
+        this.getRandomMap = function () {
+            var map = getNullMap();
+            checkRooms();
+        };
+
+        this.printMap = function () {
+            var row;
+            for(var i = 0; i < maxHeight; i++) {
+                row = '';
+                for(var j = 0; j < maxWidth; j++) {
+                    row += map[i][j].type + ' ';
+                }
+                console.log(row);
+            }
+        };
+
+        function getNullMap () {
+            var newMap = [];
+
+            for (var i = 0; i < maxHeight; i++) {
+                newMap[i] = [];
+                for (var j = 0; j < maxWidth; j++) {
+                    newMap[i][j] = new Tile(TileTypes.Wall);
+                }
+            }
+            map = newMap;
+        }
+
+        function generateRandomPointOnMap () {
+            var x = Utilities.generateRandomNumber(minX, maxX);
+            var y = Utilities.generateRandomNumber(minY, maxY);
+            return {x: x, y: y};
+        }
+
+        function roomFitsInLocation (room, location) {
+            var doesFitOnMap = fitsOnMap(room, location);
+
+            var isOverlappingRoom = checkRoomOverlap(room, location);
+
+            return doesFitOnMap && !isOverlappingRoom;
+        }
+
+        function fitsOnMap (room, location) {
+            console.log(room.width + location.x < maxX, room.height + location.y < maxY);
+            return (((room.width + location.x) < maxX) && ((room.height + location.y) < maxY));
+        }
+
+        function checkRooms () {
+            for (var i = 0; i < numberOfRooms; i++) {
+                var count = 0;
+                var room;
+                var location;
+                do {
+                    room = new Room();
+                    location = generateRandomPointOnMap();
+                    count++;
+                }
+                while(!roomFitsInLocation(room, location) && count < 1000);
+
+                console.log('yes');
+                if( count < 1000 ) {
+                    placeRoomInLocation(room, location);
+                }
+            }
+        }
+
+        function checkRoomOverlap (room, location) {
+            var tiles = room.tiles;
+
+            for (var i = 0; i < tiles.length; i++) {
+                var yPosition = location.y + i;
+                for (var j = 0; j < tiles[i].length; j++) {
+                    var xPosition = location.x + j;
+                    return map[yPosition][xPosition].type === TileTypes.Floor;
+                }
+            }
+        }
+
+        function placeRoomInLocation (room, location) {
+            var tiles = room.tiles;
+
+            for (var i = 0; i < tiles.length; i++) {
+                var yPosition = location.y + i;
+                for (var j = 0; j < tiles[i].length; j++) {
+                    var xPosition = location.x + j;
+
+                    console.log(tiles, room.width, room.height, location.x, location.y);
+                    map[yPosition][xPosition] = tiles[i][j];
+                }
+            }
+        }
+    };
+
+    return Map;
+});

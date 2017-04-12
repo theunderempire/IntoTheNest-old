@@ -1,7 +1,11 @@
 requirejs.config({
     baseUrl: 'public/js/src/',
     paths: {
-        home: '../',
+        MapGenerator: 'Map/MapGenerator',
+        Room: 'Map/Feature/Room/Room',
+        Tile: 'Map/Feature/Tile/Tile',
+        TileTypes: 'Map/Feature/Tile/_tile_types',
+        Utilities: 'Utilities/Utilities'
     }
 });
 
@@ -12,5 +16,5 @@ requirejs(['IntoTheNest'], function(IntoTheNest) {
 });
 
 function start(IntoTheNest) {
-    ITN = new IntoTheNest();
+    ITN = new IntoTheNest().init();
 }
