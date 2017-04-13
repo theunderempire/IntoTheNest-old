@@ -16,12 +16,15 @@ define([
      * @constructor
      * @alias module: Room
      */
-    var Room = function () {
+    var Room = function (location) {
         var room = this;
         room.height = 0;
         room.width = 0;
 
         room.tiles = [];
+        room.doors = [];
+
+        this.location = location;
 
         /**
          * Max and Min dimensions a room can have
@@ -133,6 +136,13 @@ define([
             return x === room.width - 1;
         }
 
+        function globalizeLocation (i, j) {
+            return {
+                x: j + location.x,
+                y: i + location.y
+            }
+        }
+
         /**
          * Builds the tiles for the room
          */
@@ -140,10 +150,12 @@ define([
             for (var i = 0; i < room.height; i++) {
                 room.tiles[i] = [];
                 for (var j = 0; j < room.width; j++) {
+
+                    var globalLocation = globalizeLocation(i, j);
                     if (isWallTile(i,j)) {
-                        room.tiles[i][j] = new Tile(TileTypes.Wall, j, i);
+                        room.tiles[i][j] = new Tile(TileTypes.Wall, globalLocation.y, globalLocation.x);
                     } else {
-                        room.tiles[i][j] = new Tile(TileTypes.Floor, j, i);
+                        room.tiles[i][j] = new Tile(TileTypes.Floor, globalLocation.y, globalLocation.x);
                     }
                 }
             }
@@ -176,12 +188,17 @@ define([
             for (var i = 0; i < numDoors; i++) {
                 index = Utilities.generateRandomNumber(0, edgeTiles.length-1);
                 if(index < edgeTiles.length) {
-                    edgeTiles[index].type = TileTypes.Door;
+                    edgeTiles[index].type = TileTypes.DoorClosed;
                     edgeTiles.splice(index, 1);
+                    room.doors.push(edgeTiles[index]);
                 } else {
                     console.error('ERROR! Door index out of range.');
                 }
             }
+        }
+
+        function doorFilter (tile) {
+            return tile.type === TileTypes.DoorClosed;
         }
 
         constructor();

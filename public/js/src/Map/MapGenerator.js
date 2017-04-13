@@ -3,12 +3,13 @@
  */
 define(
     [
+        'Hallway',
         'Room',
         'Tile',
         'TileTypes',
         'Utilities'
     ],
-    function (Room, Tile, TileTypes, Utilities) {
+    function (Hallway, Room, Tile, TileTypes, Utilities) {
     /**
      * @alias module:Map
      * @constructor
@@ -24,9 +25,12 @@ define(
         var maxX = maxWidth - 1;
         var maxY = maxHeight - 1;
 
+        var rooms = [];
+
         this.getRandomMap = function () {
             var map = getNullMap();
-            checkRooms();
+            generateRooms();
+            generateHallways();
         };
 
         this.printMap = function () {
@@ -46,7 +50,7 @@ define(
             for (var i = 0; i < maxHeight; i++) {
                 newMap[i] = [];
                 for (var j = 0; j < maxWidth; j++) {
-                    newMap[i][j] = new Tile(TileTypes.Blank, j, i);
+                    newMap[i][j] = new Tile(TileTypes.Blank, i, j);
                 }
             }
             map = newMap;
@@ -71,19 +75,20 @@ define(
             return (((room.width + location.x) < maxX) && ((room.height + location.y) < maxY));
         }
 
-        function checkRooms () {
+        function generateRooms () {
             for (var i = 0; i < numberOfRooms; i++) {
                 var count = 0;
                 var room;
                 var location;
                 do {
-                    room = new Room();
                     location = generateRandomPointOnMap();
+                    room = new Room(location);
                     count++;
                 }
                 while(!roomFitsInLocation(room, location) && count < 1000);
 
                 if( count < 5000 ) {
+                    rooms.push(room);
                     placeRoomInLocation(room, location);
                 }
             }
@@ -116,6 +121,54 @@ define(
                 for (var j = 0; j < tiles[i].length; j++) {
                     var xPosition = location.x + j;
                     map[yPosition][xPosition] = tiles[i][j];
+                }
+            }
+        }
+
+        function getAllDoors () {
+            var allDoors = [];
+
+            for (var i = 0; i < rooms.length; i++) {
+                allDoors.push.apply(allDoors, rooms[i].doors);
+            }
+            return allDoors;
+        }
+
+        function filterThisRoom (thisRoom) {
+            return function (room) {
+                return room !== thisRoom;
+            }
+        }
+
+        function filterTheseDoors (theseDoors) {
+            return function (door) {
+                for (var thisDoor in theseDoors) {
+                    if (theseDoors[thisDoor] === door) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+        }
+
+        /**
+         * Will connect every door in a room to another door in another room
+         */
+        function generateHallways () {
+            var theseDoors;
+            var otherDoors;
+            var thisRoom;
+            var allDoors = getAllDoors();
+
+            for (var i = 0; i < rooms.length; i++) {
+                thisRoom = rooms[i];
+
+                theseDoors = thisRoom.doors;
+                otherDoors = allDoors.filter(filterTheseDoors(theseDoors));
+
+                for (var j = 0; j < theseDoors.length; j++) {
+                    var endDoor = otherDoors[Utilities.generateRandomNumber(0, otherDoors.length-1)];
+                    var hallway = new Hallway(theseDoors[j], endDoor, map);
                 }
             }
         }
