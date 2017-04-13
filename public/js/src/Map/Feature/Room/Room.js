@@ -24,14 +24,22 @@ define([
         room.tiles = [];
 
         /**
-         * @private
          * Max and Min dimensions a room can have
+         * @private
          * @type {number}
          */
         var minHeight = 3;
         var minWidth = 3;
         var maxHeight = 10;
         var maxWidth = 10;
+
+        /**
+         * Max and Min number of doors a room can have
+         * @private
+         * @type {number}
+         */
+        var minDoors = 1;
+        var maxDoors = 5;
 
         /**
          * Prints a Room
@@ -54,6 +62,7 @@ define([
         function constructor() {
             setDimensions();
             buildTiles();
+            setDoors();
         }
 
         /**
@@ -132,10 +141,45 @@ define([
                 room.tiles[i] = [];
                 for (var j = 0; j < room.width; j++) {
                     if (isWallTile(i,j)) {
-                        room.tiles[i][j] = new Tile(TileTypes.Wall);
+                        room.tiles[i][j] = new Tile(TileTypes.Wall, j, i);
                     } else {
-                        room.tiles[i][j] = new Tile(TileTypes.Floor);
+                        room.tiles[i][j] = new Tile(TileTypes.Floor, j, i);
                     }
+                }
+            }
+        }
+
+        /**
+         * Collects all edge tiles in a room in an array
+         * @returns {Array}
+         */
+        function gatherEdgeTiles () {
+            var edgeTiles = [];
+            for (var i = 0; i < room.height; i++) {
+                for (var j = 0; j < room.width; j++) {
+                    if(isWallTile(i,j)) {
+                        edgeTiles.push(room.tiles[i][j]);
+                    }
+                }
+            }
+            return edgeTiles;
+        }
+
+        /**
+         * Picks a random number of doors and places them in the walls
+         */
+        function setDoors () {
+            var numDoors = Utilities.generateRandomNumber(minDoors, maxDoors);
+            var edgeTiles = gatherEdgeTiles();
+            var index;
+
+            for (var i = 0; i < numDoors; i++) {
+                index = Utilities.generateRandomNumber(0, edgeTiles.length-1);
+                if(index < edgeTiles.length) {
+                    edgeTiles[index].type = TileTypes.Door;
+                    edgeTiles.splice(index, 1);
+                } else {
+                    console.error('ERROR! Door index out of range.');
                 }
             }
         }

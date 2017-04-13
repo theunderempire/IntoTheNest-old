@@ -46,7 +46,7 @@ define(
             for (var i = 0; i < maxHeight; i++) {
                 newMap[i] = [];
                 for (var j = 0; j < maxWidth; j++) {
-                    newMap[i][j] = new Tile(TileTypes.Blank);
+                    newMap[i][j] = new Tile(TileTypes.Blank, j, i);
                 }
             }
             map = newMap;
