@@ -46,7 +46,7 @@ define(
             for (var i = 0; i < maxHeight; i++) {
                 newMap[i] = [];
                 for (var j = 0; j < maxWidth; j++) {
-                    newMap[i][j] = new Tile(TileTypes.Wall);
+                    newMap[i][j] = new Tile(TileTypes.Blank);
                 }
             }
             map = newMap;
@@ -59,15 +59,15 @@ define(
         }
 
         function roomFitsInLocation (room, location) {
-            var doesFitOnMap = fitsOnMap(room, location);
-
-            var isOverlappingRoom = checkRoomOverlap(room, location);
-
-            return doesFitOnMap && !isOverlappingRoom;
+            if (fitsOnMap(room, location)) {
+                return !isOverlappingRoom(room, location);
+            }
+            else {
+                return false;
+            }
         }
 
         function fitsOnMap (room, location) {
-            console.log(room.width + location.x < maxX, room.height + location.y < maxY);
             return (((room.width + location.x) < maxX) && ((room.height + location.y) < maxY));
         }
 
@@ -83,23 +83,29 @@ define(
                 }
                 while(!roomFitsInLocation(room, location) && count < 1000);
 
-                console.log('yes');
-                if( count < 1000 ) {
+                if( count < 5000 ) {
                     placeRoomInLocation(room, location);
                 }
             }
         }
 
-        function checkRoomOverlap (room, location) {
+        function isOverlappingTile (tileType) {
+            return (tileType === TileTypes.Floor || tileType === TileTypes.Wall);
+        }
+
+        function isOverlappingRoom (room, location) {
             var tiles = room.tiles;
 
             for (var i = 0; i < tiles.length; i++) {
                 var yPosition = location.y + i;
                 for (var j = 0; j < tiles[i].length; j++) {
                     var xPosition = location.x + j;
-                    return map[yPosition][xPosition].type === TileTypes.Floor;
+                    if(isOverlappingTile(map[yPosition][xPosition].type)) {
+                        return true;
+                    }
                 }
             }
+            return false;
         }
 
         function placeRoomInLocation (room, location) {
@@ -109,8 +115,6 @@ define(
                 var yPosition = location.y + i;
                 for (var j = 0; j < tiles[i].length; j++) {
                     var xPosition = location.x + j;
-
-                    console.log(tiles, room.width, room.height, location.x, location.y);
                     map[yPosition][xPosition] = tiles[i][j];
                 }
             }
