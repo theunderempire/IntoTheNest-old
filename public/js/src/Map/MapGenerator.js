@@ -18,7 +18,7 @@ define(
         var map;
         var maxHeight = 25;
         var maxWidth = 25;
-        var numberOfRooms = 2;
+        var numberOfRooms = 5;
 
         var minX = 1;
         var minY = 1;
@@ -89,20 +89,16 @@ define(
 
         function generateRooms () {
             for (var i = 0; i < numberOfRooms; i++) {
-                var count = 0;
                 var room;
                 var location;
                 do {
                     location = generateRandomPointOnMap();
                     room = new Room(location);
-                    count++;
                 }
-                while(!roomFitsInLocation(room, location) && count < 1000);
+                while(!roomFitsInLocation(room, location));
 
-                if( count < 5000 ) {
-                    rooms.push(room);
-                    placeFeature(room);
-                }
+                rooms.push(room);
+                placeFeature(room);
             }
         }
 
@@ -179,19 +175,21 @@ define(
             var thisRoom;
             var allDoors = getAllDoors();
 
-            //for (var i = 0; i < 1; i++) {
-                thisRoom = rooms[0];
-
+            // For each room
+            for (var i = 0; i < rooms.length; i++) {
+                thisRoom = rooms[i];
                 theseDoors = thisRoom.doors;
                 otherDoors = allDoors.filter(filterTheseDoors(theseDoors));
 
-                //for (var j = 0; j < theseDoors.length; j++) {
-                    var endDoor = otherDoors[Utilities.generateRandomNumber(0, otherDoors.length-1)];
-                    console.log('endDoor', endDoor);
-                    var hallway = new Hallway(theseDoors[0], endDoor, map);
+                var hallway;
+                for (var j = 0; j < theseDoors.length; j++) {
+                    var randomDoorIndex = Utilities.generateRandomNumber(0, otherDoors.length-1);
+                    var endDoor = otherDoors[randomDoorIndex];
+                    otherDoors.slice(randomDoorIndex);
+                    hallway = new Hallway(theseDoors[j], endDoor, map);
                     placeFeature(hallway);
-                //}
-            //}
+                }
+            }
         }
     };
 

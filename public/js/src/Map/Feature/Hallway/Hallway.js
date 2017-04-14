@@ -61,7 +61,6 @@ define([
                 var location = tile.location;
                 hallway.tiles[location.y][location.x] = new Tile(TileTypes.Hallway, location.y, location.x);
             }
-            printHallway();
         }
 
         constructor();

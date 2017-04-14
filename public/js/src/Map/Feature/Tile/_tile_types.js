@@ -4,7 +4,7 @@ define([], function() {
         DoorClosed: 'D',
         DoorOpen: 'O',
         Floor: '_',
-        Hallway: 'H',
+        Hallway: '|',
         Wall: 'W'
     };
 

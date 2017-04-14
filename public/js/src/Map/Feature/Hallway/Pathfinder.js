@@ -1,39 +1,42 @@
 define([
     'PassableTileTypes',
-    'jquery'
-], function (PassableTileTypes, jQuery) {
+    'Utilities'
+], function (PassableTileTypes, Utilities) {
     var Pathfinder = function (start, end, tiles) {
         console.log('generating new path', start.location, end.location);
 
         var pathStart = start;
         var pathEnd = end;
-        var mapTiles = cloneTiles();
-        var mapHeight = tiles.length;
-        var mapWidth = tiles[0].length;
+        var mapTiles = tiles;
+        var mapHeight = mapTiles.length;
+        var mapWidth = mapTiles[0].length;
         var queue = [];
         var doorPath = [];
         var activeTile;
         var previousActiveTile;
+        var visitedMap = getVisitedMap();
 
         var deepCount = 0;
         var doorFound = null;
 
         function findPath () {
             var startTile = mapTiles[start.location.y][start.location.x];
-            startTile.visited = true;
+            setTileVisited(startTile);
             queue.push(startTile);
             doorPath = addNextTiles();
             return doorPath;
         }
 
-        function cloneTiles () {
-            var newTiles = jQuery.extend(true, {}, tiles);
-            for (var row in newTiles) {
-                for (var tile in row) {
-                    newTiles[row][tile].visited = false;
-                }
-            }
-            return newTiles;
+        function setTileVisited (tile) {
+            var x = tile.location.x;
+            var y = tile.location.y;
+            visitedMap[y][x] = true;
+        }
+
+        function tileHasBeenVisited (tile) {
+            var x = tile.location.x;
+            var y = tile.location.y;
+            return visitedMap[y][x];
         }
 
         function tileIsPassable (tile) {
@@ -45,8 +48,15 @@ define([
             return 0;
         }
 
-        function tileHasBeenVisited (tile) {
-            return tile.visited;
+        function getVisitedMap() {
+            var vMap = [];
+            for (var i = 0; i < mapTiles.length; i++) {
+                vMap [i] = [];
+                for (var j = 0; j < mapTiles[0].length; j++) {
+                    vMap[i][j] = false;
+                }
+            }
+            return vMap;
         }
 
         function addTiles () {
@@ -71,7 +81,8 @@ define([
                 tile.previous = activeTile;
                 doorFound = tile;
             }
-            return tileIsPassable(tile);
+            var passable = tileIsPassable(tile);
+            return passable;
         }
 
         function isEndDoor (tile) {
@@ -113,7 +124,7 @@ define([
                 if(checkTile(locations[location])) {
                     var thisLocation = locations[location];
                     var tile = mapTiles[thisLocation.y][thisLocation.x];
-                    tile.visited = true;
+                    setTileVisited(tile);
                     tile.previous = activeTile;
                     walkableSurroundingTiles.push(tile);
                 }
@@ -138,7 +149,7 @@ define([
                 path.push(currentStep);
                 currentStep = currentStep.previous;
                 count++;
-            } while (currentStep !== pathStart && count < 1000);
+            } while (currentStep !== pathStart && count < 50000);
 
             path.shift();
             return path;
@@ -154,7 +165,7 @@ define([
             activeTile = queue.shift();
             if (activeTile) {
                 if(doorFound) {
-                    console.log(doorFound.location);
+                    console.log('DOOR FOUND: ', doorFound.location);
                     return tracePath();
                 }
                 addTiles();

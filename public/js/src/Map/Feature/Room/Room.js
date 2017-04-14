@@ -11,6 +11,7 @@ define([
     TileTypes,
     Utilities
 ) {
+    var count = 0;
     /**
      * A very basic square room
      * @constructor
@@ -18,6 +19,7 @@ define([
      */
     var Room = function (location) {
         var room = this;
+        room.id = count++;
         room.height = 0;
         room.width = 0;
 
@@ -41,8 +43,8 @@ define([
          * @private
          * @type {number}
          */
-        var minDoors = 1;
-        var maxDoors = 5;
+        var minDoors = 2;
+        var maxDoors = 2;
 
         /**
          * Prints a Room
