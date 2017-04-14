@@ -26,7 +26,7 @@ define([
         room.tiles = [];
         room.doors = [];
 
-        this.location = location;
+        room.location = location;
 
         /**
          * Max and Min dimensions a room can have
@@ -145,6 +145,13 @@ define([
             }
         }
 
+        function deGlobalizeLocation (tileLocation) {
+            return {
+                x: tileLocation.x - room.location.x,
+                y: tileLocation.y - room.location.y
+            };
+        }
+
         /**
          * Builds the tiles for the room
          */
@@ -179,6 +186,25 @@ define([
             return edgeTiles;
         }
 
+        function isCornerTile (tile) {
+            var location = deGlobalizeLocation(tile.location);
+            var x = location.x;
+            var y = location.y;
+            var maxX = room.tiles[0].length-1;
+            var maxY = room.tiles.length-1;
+
+            console.log(x,y);
+
+            var topLeftCorner = (x === 0 && y === 0);
+            var topRightCorner = (x === maxX && y === 0);
+            var bottomLeftCorner = (x === 0 && y === maxY);
+            var bottomRightCorner = (x === maxX && y === maxY);
+
+            console.log(topLeftCorner, topRightCorner, bottomLeftCorner, bottomRightCorner);
+
+            return topLeftCorner || topRightCorner || bottomLeftCorner || bottomRightCorner;
+        }
+
         /**
          * Picks a random number of doors and places them in the walls
          */
@@ -189,12 +215,12 @@ define([
 
             for (var i = 0; i < numDoors; i++) {
                 index = Utilities.generateRandomNumber(0, edgeTiles.length-1);
-                if(index < edgeTiles.length) {
+                if(index < edgeTiles.length && !isCornerTile(edgeTiles[index])) {
                     edgeTiles[index].type = TileTypes.DoorClosed;
                     room.doors.push(edgeTiles[index]);
                     edgeTiles.splice(index, 1);
                 } else {
-                    console.error('ERROR! Door index out of range.');
+                    i--;
                 }
             }
         }
