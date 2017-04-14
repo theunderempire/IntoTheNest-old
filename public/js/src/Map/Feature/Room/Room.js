@@ -225,10 +225,6 @@ define([
             }
         }
 
-        function doorFilter (tile) {
-            return tile.type === TileTypes.DoorClosed;
-        }
-
         constructor();
     };
     return Room;
