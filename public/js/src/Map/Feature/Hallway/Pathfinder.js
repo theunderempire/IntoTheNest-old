@@ -8,20 +8,22 @@ define([
         var pathStart = start;
         var pathEnd = end;
         var mapTiles = cloneTiles();
-        var mapHeight = mapTiles.length;
-        var mapWidth = mapTiles[0].length;
+        var mapHeight = tiles.length;
+        var mapWidth = tiles[0].length;
         var queue = [];
+        var doorPath = [];
         var activeTile;
+        var previousActiveTile;
 
-        function startPathfinding () {
+        var deepCount = 0;
+        var doorFound = null;
+
+        function findPath () {
             var startTile = mapTiles[start.location.y][start.location.x];
             startTile.visited = true;
             queue.push(startTile);
-            console.log(addNextTiles());
-        }
-
-        function tileIsEndDoor () {
-            return activeTile.location === pathEnd.location;
+            doorPath = addNextTiles();
+            return doorPath;
         }
 
         function cloneTiles () {
@@ -37,27 +39,43 @@ define([
         function tileIsPassable (tile) {
             for( var type in PassableTileTypes ) {
                 if (tile.type === PassableTileTypes[type]) {
-                    return true;
+                    return 1;
                 }
             }
-            return false;
+            return 0;
+        }
+
+        function tileHasBeenVisited (tile) {
+            return tile.visited;
         }
 
         function addTiles () {
             var eligibleTiles = checkSurroundingTiles();
             queue.push.apply(queue, eligibleTiles);
-            console.log(eligibleTiles, queue);
         }
 
         function checkTile (location) {
+            var tile;
             if (location.y < 0 || location.y >= mapHeight-1) {
-                return false;
+                return 0;
             }
             if (location.x < 0 || location.x >= mapWidth-1) {
-                return false;
+                return 0;
             }
 
-            return tileIsPassable(mapTiles[location.y][location.x]);
+            tile = mapTiles[location.y][location.x];
+            if (tileHasBeenVisited(tile)) {
+                return 0;
+            }
+            if (isEndDoor(tile)) {
+                tile.previous = activeTile;
+                doorFound = tile;
+            }
+            return tileIsPassable(tile);
+        }
+
+        function isEndDoor (tile) {
+            return (tile.location === pathEnd.location);
         }
 
         function checkSurroundingTiles () {
@@ -93,25 +111,61 @@ define([
 
             for ( var location in locations ) {
                 if(checkTile(locations[location])) {
-                    walkableSurroundingTiles.push()
+                    var thisLocation = locations[location];
+                    var tile = mapTiles[thisLocation.y][thisLocation.x];
+                    tile.visited = true;
+                    tile.previous = activeTile;
+                    walkableSurroundingTiles.push(tile);
                 }
             }
 
             return walkableSurroundingTiles;
         }
 
-        function addNextTiles () {
-            activeTile = queue.shift();
-            console.log(activeTile);
-            if (tileIsEndDoor()) {
-                return true;
+        function printQueue () {
+            var row = '';
+            for (var tile in queue) {
+                row += queue[tile].location.x + ', ' + queue[tile].location.y + '  ';
             }
-
-            addTiles();
-            //addNextTiles();
+            console.log(row);
         }
 
-        startPathfinding();
+        function tracePath () {
+            var currentStep = doorFound;
+            var path = [];
+            var count = 0;
+            do {
+                path.push(currentStep);
+                currentStep = currentStep.previous;
+                count++;
+            } while (currentStep !== pathStart && count < 1000);
+
+            path.shift();
+            return path;
+        }
+
+        function addNextTiles () {
+            if(deepCount > 50000) {
+                return deepCount;
+            }
+            if(activeTile) {
+                previousActiveTile = activeTile;
+            }
+            activeTile = queue.shift();
+            if (activeTile) {
+                if(doorFound) {
+                    console.log(doorFound.location);
+                    return tracePath();
+                }
+                addTiles();
+                deepCount++;
+                return addNextTiles();
+            } else {
+                return false;
+            }
+        }
+
+        return findPath();
     };
     return Pathfinder;
 });

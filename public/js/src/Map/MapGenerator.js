@@ -18,7 +18,7 @@ define(
         var map;
         var maxHeight = 25;
         var maxWidth = 25;
-        var numberOfRooms = 5;
+        var numberOfRooms = 2;
 
         var minX = 1;
         var minY = 1;
@@ -30,18 +30,30 @@ define(
         this.getRandomMap = function () {
             var map = getNullMap();
             generateRooms();
+            this.printMap();
             generateHallways();
         };
 
         this.printMap = function () {
             var row;
-            for(var i = 0; i < maxHeight; i++) {
+            for(var i = -1; i < maxHeight; i++) {
                 row = '';
-                for(var j = 0; j < maxWidth; j++) {
-                    row += map[i][j].type + ' ';
+                for(var j = -1; j < maxWidth; j++) {
+                    if(i !== -1 && j !== -1) {
+                        row += map[i][j].type + ' ';
+                    } else if (j === -1 ) {
+                        if(i === -1 ) {
+                            row += '  ';
+                        } else {
+                            row += i%10 + ' ';
+                        }
+                    } else {
+                        row += j%10 + ' ';
+                    }
                 }
                 console.log(row);
             }
+            console.log('');
         };
 
         function getNullMap () {
@@ -89,7 +101,7 @@ define(
 
                 if( count < 5000 ) {
                     rooms.push(room);
-                    placeRoomInLocation(room, location);
+                    placeFeature(room);
                 }
             }
         }
@@ -113,14 +125,17 @@ define(
             return false;
         }
 
-        function placeRoomInLocation (room, location) {
-            var tiles = room.tiles;
+        function placeFeature (feature) {
+            var tiles = feature.tiles;
+            var location = feature.location;
 
             for (var i = 0; i < tiles.length; i++) {
                 var yPosition = location.y + i;
                 for (var j = 0; j < tiles[i].length; j++) {
                     var xPosition = location.x + j;
-                    map[yPosition][xPosition] = tiles[i][j];
+                    if (feature.tiles[i][j]) {
+                        map[yPosition][xPosition] = tiles[i][j];
+                    }
                 }
             }
         }
@@ -151,6 +166,10 @@ define(
             }
         }
 
+        function placeHallway () {
+
+        }
+
         /**
          * Will connect every door in a room to another door in another room
          */
@@ -160,17 +179,19 @@ define(
             var thisRoom;
             var allDoors = getAllDoors();
 
-            for (var i = 0; i < rooms.length; i++) {
-                thisRoom = rooms[i];
+            //for (var i = 0; i < 1; i++) {
+                thisRoom = rooms[0];
 
                 theseDoors = thisRoom.doors;
                 otherDoors = allDoors.filter(filterTheseDoors(theseDoors));
 
-                for (var j = 0; j < theseDoors.length; j++) {
+                //for (var j = 0; j < theseDoors.length; j++) {
                     var endDoor = otherDoors[Utilities.generateRandomNumber(0, otherDoors.length-1)];
-                    var hallway = new Hallway(theseDoors[j], endDoor, map);
-                }
-            }
+                    console.log('endDoor', endDoor);
+                    var hallway = new Hallway(theseDoors[0], endDoor, map);
+                    placeFeature(hallway);
+                //}
+            //}
         }
     };
 

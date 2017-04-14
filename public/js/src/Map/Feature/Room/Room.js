@@ -189,8 +189,8 @@ define([
                 index = Utilities.generateRandomNumber(0, edgeTiles.length-1);
                 if(index < edgeTiles.length) {
                     edgeTiles[index].type = TileTypes.DoorClosed;
-                    edgeTiles.splice(index, 1);
                     room.doors.push(edgeTiles[index]);
+                    edgeTiles.splice(index, 1);
                 } else {
                     console.error('ERROR! Door index out of range.');
                 }
