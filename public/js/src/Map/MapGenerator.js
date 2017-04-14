@@ -18,7 +18,7 @@ define(
         var map;
         var maxHeight = 25;
         var maxWidth = 25;
-        var numberOfRooms = 5;
+        var numberOfRooms = 2;
 
         var minX = 1;
         var minY = 1;
@@ -145,12 +145,6 @@ define(
             return allDoors;
         }
 
-        function filterThisRoom (thisRoom) {
-            return function (room) {
-                return room !== thisRoom;
-            }
-        }
-
         function filterTheseDoors (theseDoors) {
             return function (door) {
                 for (var thisDoor in theseDoors) {
@@ -160,10 +154,6 @@ define(
                 }
                 return true;
             }
-        }
-
-        function placeHallway () {
-
         }
 
         /**

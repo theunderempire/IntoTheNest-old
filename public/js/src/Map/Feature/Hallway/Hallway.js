@@ -55,7 +55,6 @@ define([
         }
 
         function setTiles (path) {
-            console.log(path);
             for (var pathTile in path) {
                 var tile = path[pathTile];
                 var location = tile.location;

@@ -3,8 +3,6 @@ define([
     'Utilities'
 ], function (PassableTileTypes, Utilities) {
     var Pathfinder = function (start, end, tiles) {
-        console.log('generating new path', start.location, end.location);
-
         var pathStart = start;
         var pathEnd = end;
         var mapTiles = tiles;
@@ -91,34 +89,7 @@ define([
 
         function checkSurroundingTiles () {
             var walkableSurroundingTiles = [];
-            var activeLocation = activeTile.location;
-
-            var topLocation = {
-                x: activeLocation.x,
-                y: activeLocation.y - 1
-            };
-
-            var rightLocation = {
-                x: activeLocation.x + 1,
-                y: activeLocation.y
-            };
-
-            var bottomLocation = {
-                 x: activeLocation.x,
-                 y: activeLocation.y + 1
-             };
-
-            var leftLocation = {
-                x: activeLocation.x - 1,
-                y: activeLocation.y
-            };
-
-            var locations = [
-                topLocation,
-                rightLocation,
-                bottomLocation,
-                leftLocation
-            ];
+            var locations = activeTile.getAdjacentTiles();
 
             for ( var location in locations ) {
                 if(checkTile(locations[location])) {
@@ -165,7 +136,6 @@ define([
             activeTile = queue.shift();
             if (activeTile) {
                 if(doorFound) {
-                    console.log('DOOR FOUND: ', doorFound.location);
                     return tracePath();
                 }
                 addTiles();

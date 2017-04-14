@@ -33,9 +33,9 @@ define([
          * @private
          * @type {number}
          */
-        var minHeight = 3;
-        var minWidth = 3;
-        var maxHeight = 10;
+        var minHeight = 5;
+        var minWidth = 10;
+        var maxHeight = 5;
         var maxWidth = 10;
 
         /**
@@ -98,44 +98,20 @@ define([
          * @param x
          * @returns {boolean}
          */
-        function isWallTile(y, x) {
-            return isFirstRow(y) || isFirstCol(x) || isLastRow(y) || isLastCol(x);
+        function isPerimeter(y, x) {
+            return y === 0 || x === 0 || y === room.height - 1 || x === room.width-1;
         }
 
-        /**
-         * Returns true if the y coordinate is in the first row
-         * @param y
-         * @returns {boolean}
-         */
-        function isFirstRow (y) {
-            return y === 0;
-        }
+        function isInnerPerimeter(y, x) {
+            var notOutsideX = (x > 0 && x < room.width - 1);
+            var notOutsideY = (y > 0 && y < room.height - 1);
 
-        /**
-         * Returns true if the y coordinate is in the last row
-         * @param y
-         * @returns {boolean}
-         */
-        function isLastRow (y) {
-            return y === room.height - 1;
-        }
+            var firstRow = (y === 1 && notOutsideX);
+            var lastRow = (y === room.height - 2 && notOutsideX);
+            var firstCol = (x === 1 && notOutsideY);
+            var lastCol = (x === room.width - 2 && notOutsideY);
 
-        /**
-         * Returns true if the x coordinate is in the first column
-         * @param x
-         * @returns {boolean}
-         */
-        function isFirstCol (x) {
-            return x === 0;
-        }
-
-        /**
-         * Returns true if the x coordinate is in the last column
-         * @param x
-         * @returns {boolean}
-         */
-        function isLastCol (x) {
-            return x === room.width - 1;
+            return firstRow || lastRow || firstCol || lastCol;
         }
 
         function globalizeLocation (i, j) {
@@ -161,7 +137,10 @@ define([
                 for (var j = 0; j < room.width; j++) {
 
                     var globalLocation = globalizeLocation(i, j);
-                    if (isWallTile(i,j)) {
+                    if(isPerimeter(i,j)) {
+                        room.tiles[i][j] = new Tile(TileTypes.Blank, globalLocation.y, globalLocation.x);
+                    }
+                    else if (isInnerPerimeter(i,j)) {
                         room.tiles[i][j] = new Tile(TileTypes.Wall, globalLocation.y, globalLocation.x);
                     } else {
                         room.tiles[i][j] = new Tile(TileTypes.Floor, globalLocation.y, globalLocation.x);
@@ -174,15 +153,16 @@ define([
          * Collects all edge tiles in a room in an array
          * @returns {Array}
          */
-        function gatherEdgeTiles () {
+        function gatherWallTiles () {
             var edgeTiles = [];
             for (var i = 0; i < room.height; i++) {
                 for (var j = 0; j < room.width; j++) {
-                    if(isWallTile(i,j)) {
+                    if(isInnerPerimeter(i,j)) {
                         edgeTiles.push(room.tiles[i][j]);
                     }
                 }
             }
+            console.log('');
             return edgeTiles;
         }
 
@@ -190,19 +170,30 @@ define([
             var location = deGlobalizeLocation(tile.location);
             var x = location.x;
             var y = location.y;
-            var maxX = room.tiles[0].length-1;
-            var maxY = room.tiles.length-1;
+            var maxX = room.tiles[0].length-2;
+            var maxY = room.tiles.length-2;
 
-            console.log(x,y);
-
-            var topLeftCorner = (x === 0 && y === 0);
-            var topRightCorner = (x === maxX && y === 0);
-            var bottomLeftCorner = (x === 0 && y === maxY);
+            var topLeftCorner = (x === 1 && y === 1);
+            var topRightCorner = (x === maxX && y === 1);
+            var bottomLeftCorner = (x === 1 && y === maxY);
             var bottomRightCorner = (x === maxX && y === maxY);
 
-            console.log(topLeftCorner, topRightCorner, bottomLeftCorner, bottomRightCorner);
-
             return topLeftCorner || topRightCorner || bottomLeftCorner || bottomRightCorner;
+        }
+
+        function isDoorAdjacent (tile) {
+            var adjacentLocations = tile.getAdjacentTiles();
+            var thisLocation;
+            var thisTile;
+
+            for (var location in adjacentLocations) {
+                thisLocation = deGlobalizeLocation(adjacentLocations[location]);
+                thisTile = room.tiles[thisLocation.y][thisLocation.x];
+                if (thisTile && thisTile.type === TileTypes.DoorClosed) {
+                    return true;
+                }
+            }
+            return false;
         }
 
         /**
@@ -210,12 +201,12 @@ define([
          */
         function setDoors () {
             var numDoors = Utilities.generateRandomNumber(minDoors, maxDoors);
-            var edgeTiles = gatherEdgeTiles();
+            var edgeTiles = gatherWallTiles();
             var index;
 
             for (var i = 0; i < numDoors; i++) {
                 index = Utilities.generateRandomNumber(0, edgeTiles.length-1);
-                if(index < edgeTiles.length && !isCornerTile(edgeTiles[index])) {
+                if(index < edgeTiles.length && !isCornerTile(edgeTiles[index]) && !isDoorAdjacent(edgeTiles[index])) {
                     edgeTiles[index].type = TileTypes.DoorClosed;
                     room.doors.push(edgeTiles[index]);
                     edgeTiles.splice(index, 1);
