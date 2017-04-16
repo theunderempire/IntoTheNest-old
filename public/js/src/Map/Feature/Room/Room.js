@@ -4,11 +4,13 @@
 
 define([
     'Door',
+    'Feature',
     'Tile',
     'TileTypes',
     'Utilities'
 ], function (
     Door,
+    Feature,
     Tile,
     TileTypes,
     Utilities
@@ -16,215 +18,228 @@ define([
     var count = 0;
     /**
      * A very basic square room
-     * @constructor
+     * @init
      * @alias module: Room
      */
     var Room = function (location) {
         var room = this;
-        room.id = count++;
         room.height = 0;
         room.width = 0;
 
         room.tiles = [];
         room.doors = [];
 
-        room.location = location;
+        Feature.call(this, location);
 
-        /**
-         * Max and Min dimensions a room can have
-         * @private
-         * @type {number}
-         */
-        var minHeight = 5;
-        var minWidth = 10;
-        var maxHeight = 5;
-        var maxWidth = 10;
-
-        /**
-         * Max and Min number of doors a room can have
-         * @private
-         * @type {number}
-         */
-        var minDoors = 1;
-        var maxDoors = 1;
-
-        /**
-         * Prints a Room
-         */
-        this.printRoom = function () {
-            var row;
-            for (var i = 0; i < room.height; i++) {
-                row = '';
-                for (var j = 0; j < room.width; j++) {
-                    row += room.tiles[i][j].getSymbol() + ' ';
-                }
-                console.log(row);
-            }
-            console.log('');
-        };
-
-        /**
-         * Initializes the room dimensions and builds its tiles
-         */
-        function constructor() {
-            setDimensions();
-            buildTiles();
-            setDoors();
-        }
-
-        /**
-         * Sets the maximum height and width of the room
-         */
-        function setDimensions () {
-            setHeight();
-            setWidth();
-        }
-
-        /**
-         * Sets the room height to be a random number between minHeight and maxHeight
-         */
-        function setHeight () {
-            room.height = Utilities.generateRandomNumber(minHeight, maxHeight);
-        }
-
-        /**
-         * Sets the room width to be a random number between minWidth and maxWidth
-         */
-        function setWidth () {
-            room.width = Utilities.generateRandomNumber(minWidth, maxWidth);
-        }
-
-        /**
-         * Returns true if the tile should be a wall tile
-         * @param y
-         * @param x
-         * @returns {boolean}
-         */
-        function isPerimeter(y, x) {
-            return y === 0 || x === 0 || y === room.height - 1 || x === room.width-1;
-        }
-
-        function isInnerPerimeter(y, x) {
-            var notOutsideX = (x > 0 && x < room.width - 1);
-            var notOutsideY = (y > 0 && y < room.height - 1);
-
-            var firstRow = (y === 1 && notOutsideX);
-            var lastRow = (y === room.height - 2 && notOutsideX);
-            var firstCol = (x === 1 && notOutsideY);
-            var lastCol = (x === room.width - 2 && notOutsideY);
-
-            return firstRow || lastRow || firstCol || lastCol;
-        }
-
-        function globalizeLocation (i, j) {
-            return {
-                x: j + location.x,
-                y: i + location.y
-            }
-        }
-
-        function deGlobalizeLocation (tileLocation) {
-            return {
-                x: tileLocation.x - room.location.x,
-                y: tileLocation.y - room.location.y
-            };
-        }
-
-        /**
-         * Builds the tiles for the room
-         */
-        function buildTiles () {
-            for (var i = 0; i < room.height; i++) {
-                room.tiles[i] = [];
-                for (var j = 0; j < room.width; j++) {
-
-                    var globalLocation = globalizeLocation(i, j);
-                    if(isPerimeter(i,j)) {
-                        room.tiles[i][j] = new Tile(TileTypes.Blank, globalLocation.y, globalLocation.x);
-                    }
-                    else if (isInnerPerimeter(i,j)) {
-                        room.tiles[i][j] = new Tile(TileTypes.Wall, globalLocation.y, globalLocation.x);
-                    } else {
-                        room.tiles[i][j] = new Tile(TileTypes.Floor, globalLocation.y, globalLocation.x);
-                    }
-                }
-            }
-        }
-
-        /**
-         * Collects all edge tiles in a room in an array
-         * @returns {Array}
-         */
-        function gatherWallTiles () {
-            var edgeTiles = [];
-            for (var i = 0; i < room.height; i++) {
-                for (var j = 0; j < room.width; j++) {
-                    if(isInnerPerimeter(i,j)) {
-                        edgeTiles.push(room.tiles[i][j]);
-                    }
-                }
-            }
-            return edgeTiles;
-        }
-
-        function isCornerTile (tile) {
-            var location = deGlobalizeLocation(tile.location);
-            var x = location.x;
-            var y = location.y;
-            var maxX = room.tiles[0].length-2;
-            var maxY = room.tiles.length-2;
-
-            var topLeftCorner = (x === 1 && y === 1);
-            var topRightCorner = (x === maxX && y === 1);
-            var bottomLeftCorner = (x === 1 && y === maxY);
-            var bottomRightCorner = (x === maxX && y === maxY);
-
-            return topLeftCorner || topRightCorner || bottomLeftCorner || bottomRightCorner;
-        }
-
-        function isDoorAdjacent (tile) {
-            var adjacentLocations = tile.getAdjacentTiles();
-            var thisLocation;
-            var thisTile;
-
-            for (var location in adjacentLocations) {
-                thisLocation = deGlobalizeLocation(adjacentLocations[location]);
-                thisTile = room.tiles[thisLocation.y][thisLocation.x];
-                if (thisTile && thisTile.getType() === TileTypes.DoorClosed) {
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        function replaceRoomTile (oldTile, newTile) {
-            var location = deGlobalizeLocation(oldTile.location);
-            room.tiles[location.y][location.x] = newTile;
-        }
-
-        /**
-         * Picks a random number of doors and places them in the walls
-         */
-        function setDoors () {
-            var numDoors = Utilities.generateRandomNumber(minDoors, maxDoors);
-            var edgeTiles = gatherWallTiles();
-            var index;
-
-            for (var i = 0; i < numDoors; i++) {
-                index = Utilities.generateRandomNumber(0, edgeTiles.length-1);
-                var thisTile = edgeTiles[index];
-                if(index < edgeTiles.length && !isCornerTile(thisTile) && !isDoorAdjacent(thisTile)) {
-                    var door = new Door(thisTile.location.y, thisTile.location.x)
-                    replaceRoomTile(thisTile, door);
-                    room.doors.push(door);
-                    edgeTiles.splice(index, 1);
-                } else {
-                    i--;
-                }
-            }
-        }
-
-        constructor();
+        this.init();
     };
+
+    Room.prototype = Object.create(Feature.prototype);
+
+    /**
+     * Max and Min dimensions a room can have
+     * @private
+     * @type {number}
+     */
+    var minHeight = 5;
+    var minWidth = 10;
+    var maxHeight = 5;
+    var maxWidth = 10;
+
+    /**
+     * Max and Min number of doors a room can have
+     * @private
+     * @type {number}
+     */
+    var minDoors = 1;
+    var maxDoors = 1;
+
+    /**
+     * Initializes the room dimensions and builds its tiles
+     */
+    Room.prototype.init = function () {
+        this.setDimensions();
+        this.buildTiles();
+        this.setDoors();
+    };
+
+    /**
+     * Prints a Room
+     */
+    Room.prototype.printRoom = function () {
+        var row;
+        for (var i = 0; i < this.height; i++) {
+            row = '';
+            for (var j = 0; j < this.width; j++) {
+                row += this.tiles[i][j].getSymbol() + ' ';
+            }
+            console.log(row);
+        }
+        console.log('');
+    };
+
+    /**
+     * Sets the maximum height and width of the room
+     */
+    Room.prototype.setDimensions = function () {
+        this.setHeight();
+        this.setWidth();
+    };
+
+    /**
+     * Sets the room height to be a random number between minHeight and maxHeight
+     */
+    Room.prototype.setHeight = function () {
+        this.height = Utilities.generateRandomNumber(minHeight, maxHeight);
+    };
+
+    /**
+     * Sets the room width to be a random number between minWidth and maxWidth
+     */
+    Room.prototype.setWidth = function () {
+        this.width = Utilities.generateRandomNumber(minWidth, maxWidth);
+    };
+
+    /**
+     * Builds the tiles for the room
+     */
+    Room.prototype.buildTiles = function () {
+        for (var i = 0; i < this.height; i++) {
+            this.tiles[i] = [];
+            for (var j = 0; j < this.width; j++) {
+
+                var globalLocation = this.globalizeLocation(i, j);
+                if(this.isPerimeter(i,j)) {
+                    this.tiles[i][j] = new Tile(TileTypes.Blank, globalLocation.y, globalLocation.x);
+                }
+                else if (this.isInnerPerimeter(i,j)) {
+                    this.tiles[i][j] = new Tile(TileTypes.Wall, globalLocation.y, globalLocation.x);
+                } else {
+                    this.tiles[i][j] = new Tile(TileTypes.Floor, globalLocation.y, globalLocation.x);
+                }
+            }
+        }
+    };
+
+    /**
+     * Converts local tile location to global map tile location
+     * @param i
+     * @param j
+     * @returns {{x: *, y: *}}
+     */
+    Room.prototype.globalizeLocation = function (i, j) {
+        return {
+            x: j + this.location.x,
+            y: i + this.location.y
+        }
+    };
+
+    /**
+     * Converts global tile location to local room tile location
+     * @param tileLocation
+     * @returns {{x: number, y: number}}
+     */
+    Room.prototype.deGlobalizeLocation = function (tileLocation) {
+        return {
+            x: tileLocation.x - this.location.x,
+            y: tileLocation.y - this.location.y
+        };
+    };
+
+    /**
+     * Returns true if the tile should be a wall tile
+     * @param y
+     * @param x
+     * @returns {boolean}
+     */
+    Room.prototype.isPerimeter = function (y, x) {
+        return y === 0 || x === 0 || y === this.height - 1 || x === this.width-1;
+    };
+
+    Room.prototype.isInnerPerimeter = function (y, x) {
+        var notOutsideX = (x > 0 && x < this.width - 1);
+        var notOutsideY = (y > 0 && y < this.height - 1);
+
+        var firstRow = (y === 1 && notOutsideX);
+        var lastRow = (y === this.height - 2 && notOutsideX);
+        var firstCol = (x === 1 && notOutsideY);
+        var lastCol = (x === this.width - 2 && notOutsideY);
+
+        return firstRow || lastRow || firstCol || lastCol;
+    };
+
+    /**
+     * Picks a random number of doors and places them in the walls
+     */
+    Room.prototype.setDoors = function () {
+        var numDoors = Utilities.generateRandomNumber(minDoors, maxDoors);
+        var edgeTiles = this.gatherWallTiles();
+        var index;
+
+        for (var i = 0; i < numDoors; i++) {
+            index = Utilities.generateRandomNumber(0, edgeTiles.length-1);
+            var thisTile = edgeTiles[index];
+            if(index < edgeTiles.length && !this.isCornerTile(thisTile) && !this.isDoorAdjacent(thisTile)) {
+                var door = new Door(thisTile.location.y, thisTile.location.x);
+                this.replaceRoomTile(thisTile, door);
+                this.doors.push(door);
+                edgeTiles.splice(index, 1);
+            } else {
+                i--;
+            }
+        }
+    };
+
+    /**
+     * Collects all edge tiles in a room in an array
+     * @returns {Array}
+     */
+    Room.prototype.gatherWallTiles = function () {
+        var edgeTiles = [];
+        for (var i = 0; i < this.height; i++) {
+            for (var j = 0; j < this.width; j++) {
+                if(this.isInnerPerimeter(i,j)) {
+                    edgeTiles.push(this.tiles[i][j]);
+                }
+            }
+        }
+        return edgeTiles;
+    };
+
+    Room.prototype.isCornerTile = function (tile) {
+        var location = this.deGlobalizeLocation(tile.location);
+        var x = location.x;
+        var y = location.y;
+        var maxX = this.tiles[0].length-2;
+        var maxY = this.tiles.length-2;
+
+        var topLeftCorner = (x === 1 && y === 1);
+        var topRightCorner = (x === maxX && y === 1);
+        var bottomLeftCorner = (x === 1 && y === maxY);
+        var bottomRightCorner = (x === maxX && y === maxY);
+
+        return topLeftCorner || topRightCorner || bottomLeftCorner || bottomRightCorner;
+    };
+
+    Room.prototype.isDoorAdjacent = function (tile) {
+        var adjacentLocations = tile.getAdjacentTiles();
+        var thisLocation;
+        var thisTile;
+
+        for (var location in adjacentLocations) {
+            thisLocation = this.deGlobalizeLocation(adjacentLocations[location]);
+            thisTile = this.tiles[thisLocation.y][thisLocation.x];
+            if (thisTile && thisTile.getType() === TileTypes.DoorClosed) {
+                return true;
+            }
+        }
+        return false;
+    };
+
+    Room.prototype.replaceRoomTile = function (oldTile, newTile) {
+        var location = this.deGlobalizeLocation(oldTile.location);
+        this.tiles[location.y][location.x] = newTile;
+    };
+
     return Room;
 });

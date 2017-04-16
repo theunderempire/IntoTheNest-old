@@ -2,10 +2,11 @@
  * @module Hallway
  */
 define([
-    'Map/Pathfinder/Pathfinder',
+    'Feature',
+    'Pathfinder',
     'Tile',
     'TileTypes'
-], function (Pathfinder, Tile, TileTypes) {
+], function (Feature, Pathfinder, Tile, TileTypes) {
     /**
      * @alias module: Hallway
      * @param start
@@ -14,55 +15,54 @@ define([
      * @constructor
      */
     var Hallway = function (start, end, map) {
-        var hallway = this;
-        hallway.start = start;
-        hallway.end = end;
-        hallway.location = {x: 0, y: 0};
-        hallway.tiles = getNullMap();
+        this.start = start;
+        this.end = end;
+        this.map = map;
+        this.tiles = this.getNullMap();
 
-        function constructor () {
-            generatePathway();
-        }
-
-        function generatePathway () {
-            var path = new Pathfinder(hallway.start, hallway.end, map).findPath();
-            setTiles(path);
-        }
-
-        function getNullMap () {
-            var tiles = [];
-            for (var i = 0; i < map.length; i++) {
-                tiles[i] = [];
-            }
-            return tiles;
-        }
-
-        function printHallway () {
-            var row;
-            for (var i = 0; i < map.length; i++) {
-                row = '';
-                for (var j = 0; j < map[0].length; j++) {
-                    if(hallway.tiles[i][j]) {
-                        row += hallway.tiles[i][j].getSymbol() + ' ';
-                    }
-                    else {
-                        row += '  ';
-                    }
-                }
-                console.log(row);
-            }
-            console.log('');
-        }
-
-        function setTiles (path) {
-            for (var pathTile in path) {
-                var tile = path[pathTile];
-                var location = tile.location;
-                hallway.tiles[location.y][location.x] = new Tile(TileTypes.Hallway, location.y, location.x);
-            }
-        }
-
-        constructor();
+        Feature.call(this, {y:0, x:0});
+        this.generatePathway();
     };
+
+    Hallway.prototype = Object.create(Feature.prototype);
+
+    Hallway.prototype.generatePathway = function () {
+        var path = new Pathfinder(this.start, this.end, this.map).findPath();
+        this.setTiles(path);
+    };
+    
+    Hallway.prototype.getNullMap = function () {
+        var tiles = [];
+        for (var i = 0; i < this.map.length; i++) {
+            tiles[i] = [];
+        }
+        return tiles;
+    };
+
+    Hallway.prototype.printHallway = function () {
+        var row;
+        for (var i = 0; i < this.map.length; i++) {
+            row = '';
+            for (var j = 0; j < this.map[0].length; j++) {
+                if(this.tiles[i][j]) {
+                    row += this.tiles[i][j].getSymbol() + ' ';
+                }
+                else {
+                    row += '  ';
+                }
+            }
+            console.log(row);
+        }
+        console.log('');
+    };
+
+    Hallway.prototype.setTiles = function (path) {
+        for (var pathTile in path) {
+            var tile = path[pathTile];
+            var location = tile.location;
+            this.tiles[location.y][location.x] = new Tile(TileTypes.Hallway, location.y, location.x);
+        }
+    };
+
     return Hallway;
 });
