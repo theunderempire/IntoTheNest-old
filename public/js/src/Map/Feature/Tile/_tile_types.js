@@ -1,11 +1,11 @@
-define([], function() {
+define(['TileType'], function(TileType) {
     var TileTypes = {
-        Blank: '.',
-        DoorClosed: 'D',
-        DoorOpen: 'O',
-        Floor: '_',
-        Hallway: 'H',
-        Wall: '#'
+        Blank: new TileType('.', true),
+        DoorClosed: new TileType('D', false),
+        DoorOpen: new TileType('O', true),
+        Floor: new TileType('_', true),
+        Hallway: new TileType('H', true),
+        Wall: new TileType('#', false)
     };
 
     return TileTypes

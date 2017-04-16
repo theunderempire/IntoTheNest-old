@@ -43,7 +43,7 @@ define([
                 row = '';
                 for (var j = 0; j < map[0].length; j++) {
                     if(hallway.tiles[i][j]) {
-                        row += hallway.tiles[i][j].type + ' ';
+                        row += hallway.tiles[i][j].getSymbol() + ' ';
                     }
                     else {
                         row += '  ';

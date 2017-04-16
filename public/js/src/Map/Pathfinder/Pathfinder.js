@@ -2,10 +2,9 @@
  * @module Pathfinder
  */
 define([
-    'PassableTileTypes',
     'Utilities',
     'VisitedMap'
-], function (PassableTileTypes, Utilities, VisitedMap) {
+], function (Utilities, VisitedMap) {
     /**
      * @alias module: Pathfinder
      * @param start - The start tile
@@ -100,12 +99,7 @@ define([
          * @returns {number}
          */
         function tileIsPassable (tile) {
-            for( var type in PassableTileTypes ) {
-                if (tile.type === PassableTileTypes[type]) {
-                    return 1;
-                }
-            }
-            return 0;
+            return tile.isPassable();
         }
 
         /**

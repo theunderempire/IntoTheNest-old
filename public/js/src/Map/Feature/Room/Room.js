@@ -54,7 +54,7 @@ define([
             for (var i = 0; i < room.height; i++) {
                 row = '';
                 for (var j = 0; j < room.width; j++) {
-                    row += room.tiles[i][j].type + ' ';
+                    row += room.tiles[i][j].getSymbol() + ' ';
                 }
                 console.log(row);
             }
@@ -188,7 +188,7 @@ define([
             for (var location in adjacentLocations) {
                 thisLocation = deGlobalizeLocation(adjacentLocations[location]);
                 thisTile = room.tiles[thisLocation.y][thisLocation.x];
-                if (thisTile && thisTile.type === TileTypes.DoorClosed) {
+                if (thisTile && thisTile.getType() === TileTypes.DoorClosed) {
                     return true;
                 }
             }
@@ -206,7 +206,7 @@ define([
             for (var i = 0; i < numDoors; i++) {
                 index = Utilities.generateRandomNumber(0, edgeTiles.length-1);
                 if(index < edgeTiles.length && !isCornerTile(edgeTiles[index]) && !isDoorAdjacent(edgeTiles[index])) {
-                    edgeTiles[index].type = TileTypes.DoorClosed;
+                    edgeTiles[index].setType(TileTypes.DoorClosed);
                     room.doors.push(edgeTiles[index]);
                     edgeTiles.splice(index, 1);
                 } else {

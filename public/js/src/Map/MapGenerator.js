@@ -28,9 +28,8 @@ define(
         var rooms = [];
 
         this.getRandomMap = function () {
-            var map = getNullMap();
+            getNullMap();
             generateRooms();
-            this.printMap();
             generateHallways();
         };
 
@@ -40,7 +39,7 @@ define(
                 row = '';
                 for(var j = -1; j < maxWidth; j++) {
                     if(i !== -1 && j !== -1) {
-                        row += map[i][j].type + ' ';
+                        row += map[i][j].getSymbol() + ' ';
                     } else if (j === -1 ) {
                         if(i === -1 ) {
                             row += '  ';
@@ -113,7 +112,7 @@ define(
                 var yPosition = location.y + i;
                 for (var j = 0; j < tiles[i].length; j++) {
                     var xPosition = location.x + j;
-                    if(isOverlappingTile(map[yPosition][xPosition].type)) {
+                    if(isOverlappingTile(map[yPosition][xPosition].getType())) {
                         return true;
                     }
                 }

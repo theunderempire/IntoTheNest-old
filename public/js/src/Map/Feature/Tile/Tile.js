@@ -1,12 +1,29 @@
 define([], function () {
     var count = 0;
 
-    var Tile = function (type, y, x) {
+    var Tile = function (newType, y, x) {
         this.id = count;
-        this.type = type;
+        var type = newType;
+
         this.location = {
             x: x,
             y: y
+        };
+
+        this.setType = function (newType) {
+            type = newType;
+        };
+
+        this.getType = function () {
+            return type;
+        };
+
+        this.getSymbol = function () {
+                return type.symbol;
+        };
+
+        this.isPassable = function () {
+            return type.passable;
         };
         
         this.getAdjacentTiles = function () {
