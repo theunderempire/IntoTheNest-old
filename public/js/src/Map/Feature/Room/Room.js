@@ -3,10 +3,12 @@
  */
 
 define([
+    'Door',
     'Tile',
     'TileTypes',
     'Utilities'
 ], function (
+    Door,
     Tile,
     TileTypes,
     Utilities
@@ -195,6 +197,11 @@ define([
             return false;
         }
 
+        function replaceRoomTile (oldTile, newTile) {
+            var location = deGlobalizeLocation(oldTile.location);
+            room.tiles[location.y][location.x] = newTile;
+        }
+
         /**
          * Picks a random number of doors and places them in the walls
          */
@@ -205,9 +212,11 @@ define([
 
             for (var i = 0; i < numDoors; i++) {
                 index = Utilities.generateRandomNumber(0, edgeTiles.length-1);
-                if(index < edgeTiles.length && !isCornerTile(edgeTiles[index]) && !isDoorAdjacent(edgeTiles[index])) {
-                    edgeTiles[index].setType(TileTypes.DoorClosed);
-                    room.doors.push(edgeTiles[index]);
+                var thisTile = edgeTiles[index];
+                if(index < edgeTiles.length && !isCornerTile(thisTile) && !isDoorAdjacent(thisTile)) {
+                    var door = new Door(thisTile.location.y, thisTile.location.x)
+                    replaceRoomTile(thisTile, door);
+                    room.doors.push(door);
                     edgeTiles.splice(index, 1);
                 } else {
                     i--;

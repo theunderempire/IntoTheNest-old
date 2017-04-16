@@ -1,4 +1,4 @@
-define(['TileType'], function(TileType) {
+define(['Map/Tile/TileType'], function(TileType) {
     var TileTypes = {
         Blank: new TileType('.', true),
         DoorClosed: new TileType('D', false),
