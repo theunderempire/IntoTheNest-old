@@ -1,0 +1,19 @@
+{
+  "name": "intothenest",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://thestablesonfire@bitbucket.org/thestablesonfire/intothenest.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "homepage": "https://bitbucket.org/thestablesonfire/intothenest#readme",
+  "devDependencies": {
+    "jsdoc": "^3.4.3"
+  }
+}

@@ -2,7 +2,7 @@
  * @module Hallway
  */
 define([
-    'Pathfinder',
+    'Map/Pathfinder/Pathfinder',
     'Tile',
     'TileTypes'
 ], function (Pathfinder, Tile, TileTypes) {
@@ -25,7 +25,7 @@ define([
         }
 
         function generatePathway () {
-            var path = new Pathfinder(hallway.start, hallway.end, map);
+            var path = new Pathfinder(hallway.start, hallway.end, map).findPath();
             setTiles(path);
         }
 

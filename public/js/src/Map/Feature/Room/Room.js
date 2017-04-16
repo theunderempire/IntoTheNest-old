@@ -43,8 +43,8 @@ define([
          * @private
          * @type {number}
          */
-        var minDoors = 2;
-        var maxDoors = 2;
+        var minDoors = 1;
+        var maxDoors = 1;
 
         /**
          * Prints a Room
@@ -162,7 +162,6 @@ define([
                     }
                 }
             }
-            console.log('');
             return edgeTiles;
         }
 
