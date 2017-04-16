@@ -19,7 +19,7 @@ define([], function () {
         };
 
         this.getSymbol = function () {
-                return type.symbol;
+            return type.symbol;
         };
 
         this.isPassable = function () {
