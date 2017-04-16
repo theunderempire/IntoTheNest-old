@@ -2,60 +2,57 @@ define([], function () {
     var count = 0;
 
     var Tile = function (newType, y, x) {
-        this.id = count;
-        var type = newType;
-
+        this.id = count++;
+        this.type = newType;
         this.location = {
             x: x,
             y: y
         };
+    };
 
-        this.setType = function (newType) {
-            type = newType;
+    Tile.prototype.setType = function (newType) {
+        this.type = newType;
+    };
+
+    Tile.prototype.getSymbol = function () {
+        return this.type.symbol;
+    };
+
+    Tile.prototype.getType = function () {
+        return this.type;
+    };
+
+    Tile.prototype.isPassable = function () {
+        return this.type.passable;
+    };
+
+    Tile.prototype.getAdjacentTiles = function () {
+        var topLocation = {
+            x: this.location.x,
+            y: this.location.y - 1
         };
 
-        this.getType = function () {
-            return type;
+        var rightLocation = {
+            x: this.location.x + 1,
+            y: this.location.y
         };
 
-        this.getSymbol = function () {
-            return type.symbol;
+        var bottomLocation = {
+            x: this.location.x,
+            y: this.location.y + 1
         };
 
-        this.isPassable = function () {
-            return type.passable;
+        var leftLocation = {
+            x: this.location.x - 1,
+            y: this.location.y
         };
-        
-        this.getAdjacentTiles = function () {
-            var topLocation = {
-                x: this.location.x,
-                y: this.location.y - 1
-            };
 
-            var rightLocation = {
-                x: this.location.x + 1,
-                y: this.location.y
-            };
-
-            var bottomLocation = {
-                x: this.location.x,
-                y: this.location.y + 1
-            };
-
-            var leftLocation = {
-                x: this.location.x - 1,
-                y: this.location.y
-            };
-
-            return [
-                topLocation,
-                rightLocation,
-                bottomLocation,
-                leftLocation
-            ];
-        };
-        
-        count++;
+        return [
+            topLocation,
+            rightLocation,
+            bottomLocation,
+            leftLocation
+        ];
     };
 
     return Tile;
