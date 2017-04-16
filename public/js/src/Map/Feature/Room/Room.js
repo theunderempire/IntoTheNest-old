@@ -15,19 +15,38 @@ define([
     TileTypes,
     Utilities
 ) {
-    var count = 0;
     /**
      * A very basic square room
-     * @init
      * @alias module: Room
+     * @param location
+     * @param height
+     * @param width
+     * @constructor
      */
-    var Room = function (location) {
-        var room = this;
-        room.height = 0;
-        room.width = 0;
+    var Room = function (location, height, width) {
+        /**
+         * Room height
+         * @type {number}
+         */
+        this.height = 0;
 
-        room.tiles = [];
-        room.doors = [];
+        /**
+         * Room width
+         * @type {number}
+         */
+        this.width = 0;
+
+        /**
+         * The local tiles of the room
+         * @type {Array}
+         */
+        this.tiles = [];
+
+        /**
+         * All the doors in the room
+         * @type {Array}
+         */
+        this.doors = [];
 
         Feature.call(this, location);
 
