@@ -7,6 +7,7 @@ define(['Map/Tile/TileType'], function(TileType) {
         StairsDown: new TileType('v', true),
         StairsUp: new TileType('^', true),
         Hallway: new TileType('H', true),
+        NaturalWall: new TileType(',', false),
         Wall: new TileType('#', false)
     };
 

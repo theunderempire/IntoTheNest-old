@@ -34,6 +34,7 @@ define(
             generateRooms();
             placeStairs();
             generateHallways();
+            updateBlankTiles();
             return createMap();
         };
 
@@ -51,6 +52,16 @@ define(
                 }
             }
             map = newMap;
+        }
+
+        function updateBlankTiles () {
+            for (var i = 0; i < height; i ++) {
+                for (var j = 0; j < width; j++) {
+                    if( map[i][j].getType() === TileTypes.Blank ) {
+                        map[i][j].setType(TileTypes.NaturalWall);
+                    }
+                }
+            }
         }
 
         function generateRandomPointOnMap () {

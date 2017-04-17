@@ -32,25 +32,24 @@ define(['MapGenerator'], function (MapGenerator) {
         var $inputSource = input;
         var $outputDisplay = output;
 
-        /**
-         * @public
-         */
-        this.startGameLoop = function () {
-            gameInterval = setInterval(function () {
-                console.log('period');
-            }, gameIntervalPeriod);
-        };
-
-        /**
-         * @public
-         */
-        this.stopGameLoop = function () {
-            clearInterval(gameInterval);
-        };
+        // /**
+        //  * @public
+        //  */
+        // this.startGameLoop = function () {
+        //     gameInterval = setInterval(function () {
+        //         console.log('period');
+        //     }, gameIntervalPeriod);
+        // };
+        //
+        // /**
+        //  * @public
+        //  */
+        // this.stopGameLoop = function () {
+        //     clearInterval(gameInterval);
+        // };
 
         this.input = function () {
             var value = $inputSource.val();
-            console.log(value);
             writeToOutput('Response');
         };
 
