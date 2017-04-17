@@ -6,7 +6,7 @@ define(['MapGenerator'], function (Map) {
      * @alias module:TwilightStruggle
      * @constructor
      */
-    var IntoTheNest = function () {
+    var IntoTheNest = function (input, outputDisplay) {
         /**
          * @private
          * @type number
@@ -28,6 +28,9 @@ define(['MapGenerator'], function (Map) {
             map.printMap();
         };
 
+        var $inputSource = input;
+        var $outputDisplay = output;
+
         /**
          * @public
          */
@@ -43,6 +46,16 @@ define(['MapGenerator'], function (Map) {
         this.stopGameLoop = function () {
             clearInterval(gameInterval);
         };
+
+        this.input = function () {
+            var value = $inputSource.val();
+            console.log(value);
+            writeToOutput('Response');
+        };
+
+        function writeToOutput (outputMsg) {
+            $outputDisplay.append(outputMsg);
+        }
     };
 
     return IntoTheNest;

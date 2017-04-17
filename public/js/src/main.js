@@ -4,7 +4,7 @@ requirejs.config({
         Door: 'Map/Tile/Door/Door',
         Feature: 'Map/Feature/Feature',
         Hallway: 'Map/Feature/Hallway/Hallway',
-        jquery: '../vendor/jquery-3.2.1.min',
+        InputHandler: 'InputHandler/InputHandler',
         MapGenerator: 'Map/MapGenerator',
         Pathfinder: 'Map/Pathfinder/PathFinder',
         Room: 'Map/Feature/Room/Room',
@@ -16,12 +16,20 @@ requirejs.config({
     }
 });
 
-var ITN;
+var input = $("#command");
+var output = $("#response");
+
+function registerEventListeners (ITN) {
+    input.keypress(function (e) {
+        if(e.keyCode === 13) {
+            var content = $(this).val();
+            var response = ITN.input();
+        }
+    });
+}
 
 requirejs(['IntoTheNest'], function(IntoTheNest) {
-    start(IntoTheNest);
+    var ITN = new IntoTheNest(input, output);
+    registerEventListeners(ITN);
+    ITN.init();
 });
-
-function start(IntoTheNest) {
-    ITN = new IntoTheNest().init();
-}
