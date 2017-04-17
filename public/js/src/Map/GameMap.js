@@ -1,12 +1,27 @@
+/**
+ * Holds one level of the game map
+ * @module GameMap
+ */
 define([], function () {
-    var Map = function (width, height, tiles, rooms) {
+    /**
+     * @alias module: GameMap
+     * @param width {number}
+     * @param height {number}
+     * @param tiles {Array.Tile[]}
+     * @param rooms {Room[]}
+     * @constructor
+     */
+    var GameMap = function (width, height, tiles, rooms) {
         this.width = width;
         this.height = height;
         this.tiles = tiles;
         this.rooms = rooms;
     };
 
-    Map.prototype.print = function () {
+    /**
+     * Prints the game map to console
+     */
+    GameMap.prototype.print = function () {
         var row;
         for(var i = -1; i < this.height; i++) {
             row = '';
@@ -28,5 +43,5 @@ define([], function () {
         console.log('');
     };
 
-    return Map;
+    return GameMap;
 });
