@@ -3,64 +3,50 @@
  */
 define(
     [
+        'GameMap',
         'Hallway',
         'Room',
+        'Staircase',
         'Tile',
         'TileTypes',
         'Utilities'
     ],
-    function (Hallway, Room, Tile, TileTypes, Utilities) {
+    function (GameMap, Hallway, Room, Staircase, Tile, TileTypes, Utilities) {
     /**
      * @alias module:Map
      * @constructor
      */
-    var Map = function () {
+    var MapGenerator = function () {
         var map;
-        var maxHeight = 25;
-        var maxWidth = 25;
-        var numberOfRooms = 2;
+        var height = 25;
+        var width = 25;
+        var numberOfRooms = 5;
 
         var minX = 1;
         var minY = 1;
-        var maxX = maxWidth - 1;
-        var maxY = maxHeight - 1;
+        var maxX = width - 1;
+        var maxY = height - 1;
 
         var rooms = [];
 
         this.getRandomMap = function () {
             getNullMap();
             generateRooms();
+            placeStairs();
             generateHallways();
+            return createMap();
         };
 
-        this.printMap = function () {
-            var row;
-            for(var i = -1; i < maxHeight; i++) {
-                row = '';
-                for(var j = -1; j < maxWidth; j++) {
-                    if(i !== -1 && j !== -1) {
-                        row += map[i][j].getSymbol() + ' ';
-                    } else if (j === -1 ) {
-                        if(i === -1 ) {
-                            row += '  ';
-                        } else {
-                            row += i%10 + ' ';
-                        }
-                    } else {
-                        row += j%10 + ' ';
-                    }
-                }
-                console.log(row);
-            }
-            console.log('');
-        };
+        function createMap () {
+            return new GameMap(height, width, map, rooms);
+        }
 
         function getNullMap () {
             var newMap = [];
 
-            for (var i = 0; i < maxHeight; i++) {
+            for (var i = 0; i < height; i++) {
                 newMap[i] = [];
-                for (var j = 0; j < maxWidth; j++) {
+                for (var j = 0; j < width; j++) {
                     newMap[i][j] = new Tile(TileTypes.Blank, i, j);
                 }
             }
@@ -180,7 +166,27 @@ define(
                 }
             }
         }
+
+        function getRandomEntryFromArray (array) {
+            var index = Utilities.generateRandomNumber(0, array.length-1);
+            return array[index];
+        }
+
+        /**
+         * Places one up stair and one down stair in a room on the map
+         */
+        function placeStairs () {
+            var subRooms = rooms.slice(0);
+            var startRoom = getRandomEntryFromArray(subRooms);
+            var index = subRooms.indexOf(startRoom);
+            subRooms.splice(index, 1);
+            var endRoom = getRandomEntryFromArray(subRooms);
+            startRoom.addUpStaircase();
+            placeFeature(startRoom);
+            endRoom.addDownStaircase();
+            placeFeature(endRoom);
+        }
     };
 
-    return Map;
+    return MapGenerator;
 });

@@ -5,12 +5,14 @@
 define([
     'Door',
     'Feature',
+    'Staircase',
     'Tile',
     'TileTypes',
     'Utilities'
 ], function (
     Door,
     Feature,
+    Staircase,
     Tile,
     TileTypes,
     Utilities
@@ -61,8 +63,8 @@ define([
      * @type {number}
      */
     var minHeight = 5;
-    var minWidth = 10;
-    var maxHeight = 5;
+    var minWidth = 5;
+    var maxHeight = 10;
     var maxWidth = 10;
 
     /**
@@ -71,7 +73,7 @@ define([
      * @type {number}
      */
     var minDoors = 1;
-    var maxDoors = 1;
+    var maxDoors = 3;
 
     /**
      * Initializes the room dimensions and builds its tiles
@@ -258,6 +260,36 @@ define([
     Room.prototype.replaceRoomTile = function (oldTile, newTile) {
         var location = this.deGlobalizeLocation(oldTile.location);
         this.tiles[location.y][location.x] = newTile;
+    };
+
+    function floorTileFilter (tile) {
+        return tile.getType() === TileTypes.Floor;
+    }
+
+    Room.prototype.getFloorTiles = function () {
+        var tiles = [];
+        for (var i = 0; i < this.tiles.length; i++) {
+            tiles = tiles.concat(this.tiles[i]);
+        }
+        return tiles.filter(floorTileFilter);
+    };
+
+    Room.prototype.getRandomFloorTile = function () {
+        var floorTiles = this.getFloorTiles();
+        var staircaseIndex = Utilities.generateRandomNumber(0, floorTiles.length - 1);
+        return floorTiles[staircaseIndex];
+    };
+
+    Room.prototype.addUpStaircase = function () {
+        var tile = this.getRandomFloorTile();
+        var stair = new Staircase(TileTypes.StairsUp, tile.location.y, tile.location.x);
+        this.replaceRoomTile(tile, stair);
+    };
+
+    Room.prototype.addDownStaircase = function () {
+        var tile = this.getRandomFloorTile();
+        var stair = new Staircase(TileTypes.StairsDown, tile.location.y, tile.location.x);
+        this.replaceRoomTile(tile, stair);
     };
 
     return Room;

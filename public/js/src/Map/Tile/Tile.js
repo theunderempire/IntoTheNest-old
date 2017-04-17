@@ -8,51 +8,51 @@ define([], function () {
             x: x,
             y: y
         };
-    };
 
-    Tile.prototype.setType = function (newType) {
-        this.type = newType;
-    };
-
-    Tile.prototype.getSymbol = function () {
-        return this.type.symbol;
-    };
-
-    Tile.prototype.getType = function () {
-        return this.type;
-    };
-
-    Tile.prototype.isPassable = function () {
-        return this.type.passable;
-    };
-
-    Tile.prototype.getAdjacentTiles = function () {
-        var topLocation = {
-            x: this.location.x,
-            y: this.location.y - 1
+        this.setType = function (newType) {
+            this.type = newType;
         };
 
-        var rightLocation = {
-            x: this.location.x + 1,
-            y: this.location.y
+        this.getSymbol = function () {
+            return this.type.symbol;
         };
 
-        var bottomLocation = {
-            x: this.location.x,
-            y: this.location.y + 1
+        this.getType = function () {
+            return this.type;
         };
 
-        var leftLocation = {
-            x: this.location.x - 1,
-            y: this.location.y
+        this.isPassable = function () {
+            return this.type.passable;
         };
 
-        return [
-            topLocation,
-            rightLocation,
-            bottomLocation,
-            leftLocation
-        ];
+        this.getAdjacentTiles = function () {
+            var topLocation = {
+                x: this.location.x,
+                y: this.location.y - 1
+            };
+
+            var rightLocation = {
+                x: this.location.x + 1,
+                y: this.location.y
+            };
+
+            var bottomLocation = {
+                x: this.location.x,
+                y: this.location.y + 1
+            };
+
+            var leftLocation = {
+                x: this.location.x - 1,
+                y: this.location.y
+            };
+
+            return [
+                topLocation,
+                rightLocation,
+                bottomLocation,
+                leftLocation
+            ];
+        };
     };
 
     return Tile;

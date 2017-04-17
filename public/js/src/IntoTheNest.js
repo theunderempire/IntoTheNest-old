@@ -1,7 +1,7 @@
 /**
  * @module IntoTheNest
  */
-define(['MapGenerator'], function (Map) {
+define(['MapGenerator'], function (MapGenerator) {
     /**
      * @alias module:TwilightStruggle
      * @constructor
@@ -19,13 +19,14 @@ define(['MapGenerator'], function (Map) {
          */
         var gameInterval;
 
+        var mapGenerator = new MapGenerator();
+
         /**
          * @public
          */
         this.init = function () {
-            var map = new Map();
-            map.getRandomMap();
-            map.printMap();
+            var curMap = mapGenerator.getRandomMap();
+             curMap.print();
         };
 
         var $inputSource = input;

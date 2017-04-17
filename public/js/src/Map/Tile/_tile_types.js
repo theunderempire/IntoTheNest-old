@@ -4,6 +4,8 @@ define(['Map/Tile/TileType'], function(TileType) {
         DoorClosed: new TileType('D', false),
         DoorOpen: new TileType('O', true),
         Floor: new TileType('_', true),
+        StairsDown: new TileType('v', true),
+        StairsUp: new TileType('^', true),
         Hallway: new TileType('H', true),
         Wall: new TileType('#', false)
     };
