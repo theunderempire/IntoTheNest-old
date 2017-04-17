@@ -6,7 +6,7 @@ requirejs.config({
         Hallway: 'Map/Feature/Hallway/Hallway',
         InputHandler: 'InputHandler/InputHandler',
         MapGenerator: 'Map/MapGenerator',
-        Pathfinder: 'Map/Pathfinder/PathFinder',
+        Pathfinder: 'Map/Pathfinder/Pathfinder',
         Room: 'Map/Feature/Room/Room',
         Tile: 'Map/Tile/Tile',
         TileType: 'Map/Tile/TileType',
