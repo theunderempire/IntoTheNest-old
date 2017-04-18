@@ -1,6 +1,7 @@
 define([], function () {
-    var Player = function (location) {
-        this.location = location;
+    var Player = function () {
+        this.location = null;
     };
+
     return Player;
 });

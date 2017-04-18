@@ -8,6 +8,7 @@ requirejs.config({
         GameMap: 'Map/GameMap',
         MapGenerator: 'Map/MapGenerator',
         Pathfinder: 'Map/Pathfinder/Pathfinder',
+        Player: 'Player/Player',
         Room: 'Map/Feature/Room/Room',
         Staircase: 'Map/Tile/Staircase/Staircase',
         Tile: 'Map/Tile/Tile',

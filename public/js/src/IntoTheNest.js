@@ -1,7 +1,7 @@
 /**
  * @module IntoTheNest
  */
-define(['MapGenerator'], function (MapGenerator) {
+define(['MapGenerator', 'Player'], function (MapGenerator, Player) {
     /**
      * The main game container
      * @alias module:IntoTheNest
@@ -26,7 +26,8 @@ define(['MapGenerator'], function (MapGenerator) {
 
         this.init = function () {
             var curMap = mapGenerator.getRandomMap();
-             curMap.print();
+            var player = new Player();
+            curMap.print();
         };
 
         /**
