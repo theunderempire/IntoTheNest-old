@@ -15,6 +15,7 @@
   "homepage": "https://bitbucket.org/thestablesonfire/intothenest#readme",
   "devDependencies": {
     "jsdoc": "^3.4.3",
+    "mocha": "^3.2.0",
     "unit.js": "^2.0.0"
   }
 }
