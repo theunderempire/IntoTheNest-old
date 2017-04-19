@@ -12,7 +12,7 @@ define(['MapGenerator', 'Player'], function (MapGenerator, Player) {
         /**
          * @type {MapGenerator}
          */
-        var mapGenerator = new MapGenerator();
+        var mapGenerator = new MapGenerator(25, 25);
 
         /**
          * @type {{jQuery}}

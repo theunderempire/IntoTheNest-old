@@ -16,10 +16,10 @@ define(
      * @alias module:Map
      * @constructor
      */
-    var MapGenerator = function () {
+    var MapGenerator = function (_height, _width) {
         var map;
-        var height = 25;
-        var width = 25;
+        var height = _height;
+        var width = _width;
         var numberOfRooms = 5;
 
         var minX = 1;
@@ -53,6 +53,11 @@ define(
             }
             map = newMap;
         }
+
+        this.getNullMap = function () {
+            getNullMap();
+            return map;
+        };
 
         function updateBlankTiles () {
             for (var i = 0; i < height; i ++) {

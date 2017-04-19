@@ -11,6 +11,7 @@ requirejs.config({
         Player: 'Player/Player',
         Room: 'Map/Feature/Room/Room',
         Staircase: 'Map/Tile/Staircase/Staircase',
+        Tests: 'Tests/',
         Tile: 'Map/Tile/Tile',
         TileType: 'Map/Tile/TileType',
         TileTypes: 'Map/Tile/_tile_types',
@@ -31,8 +32,11 @@ function registerEventListeners (ITN) {
     });
 }
 
-requirejs(['IntoTheNest'], function(IntoTheNest) {
-    var ITN = new IntoTheNest(input, output);
-    registerEventListeners(ITN);
-    ITN.init();
+requirejs(['Tests/Pathfinder'], function() {
+    if (window.mochaPhantomJS) {
+        mochaPhantomJS.run();
+    } else {
+        // Start mocha
+        mocha.run();
+    }
 });
