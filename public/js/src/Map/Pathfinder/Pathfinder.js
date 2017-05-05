@@ -56,28 +56,11 @@ define([
          */
         this.findPath  = function () {
             var startTile = tiles[start.location.y][start.location.x];
-            var startTiles = getEligibleSurroundingTiles(startTile);
-            var paths = [];
-
-            console.log(startTiles);
-
-            for (var i = 0; i < startTiles.length; i++) {
-                visitedMap = new VisitedMap(tiles);
-                queue = [];
-                addToQueue(startTiles[i]);
-                startTiles[i].previous = startTile;
-                if(breadthFirstSearch()) {
-                    paths.push(tracePath());
-                }
+            startTile.pathLength = 0;
+            addToQueue(startTile);
+            if(breadthFirstSearch()) {
+                return tracePath();
             }
-
-            console.log(paths);
-
-            paths.sort(function (a, b) {
-                return a.length < b.length;
-            });
-
-            return paths[0];
         };
 
         /**
@@ -87,10 +70,9 @@ define([
          */
         function addToQueue (tile) {
             setTileVisited(tile);
-            if (isEndTile(tile)) {
-                tile.previous = previousActiveTile;
-            } else {
+            if(activeTile) {
                 tile.previous = activeTile;
+                tile.pathLength = tile.previous.pathLength + 1;
             }
             queue.push(tile);
         }
@@ -133,7 +115,7 @@ define([
          * @private
          */
         function addTiles () {
-            var eligibleTiles = getEligibleSurroundingTiles(activeTile);
+            var eligibleTiles = getEligibleSurroundingTiles(activeTile, false);
             var thisTile;
 
             for (var tile in eligibleTiles) {
@@ -182,16 +164,19 @@ define([
          * @private
          * @returns {Array}
          */
-        function getEligibleSurroundingTiles (tile) {
+        function getEligibleSurroundingTiles (tile, canBeVisited) {
             var walkableSurroundingTiles = [];
             var locations = tile.getAdjacentTiles();
             var thisLocation;
+            var pushTile;
 
             for ( var location in locations ) {
                 thisLocation = locations[location];
-                if(locationIsOnMap(thisLocation) && checkTile(thisLocation)) {
-                    var tile = tiles[thisLocation.y][thisLocation.x];
-                    walkableSurroundingTiles.push(tile);
+                if(locationIsOnMap(thisLocation) ) {
+                    if(canBeVisited || (!canBeVisited && checkTile(thisLocation))) {
+                        pushTile = tiles[thisLocation.y][thisLocation.x];
+                        walkableSurroundingTiles.push(pushTile);
+                    }
                 }
             }
             return walkableSurroundingTiles;
@@ -209,22 +194,36 @@ define([
             console.log(row);
         }
 
+        function getShortestPathTile(tile) {
+            var surroundingTiles = getEligibleSurroundingTiles(tile, true);
+
+            surroundingTiles = surroundingTiles.filter(function (tile) {
+                return (!tile.traced && tile.hasOwnProperty('pathLength'));
+            });
+
+            surroundingTiles.sort(function (a,b) {
+                return a.pathLength > b.pathLength;
+            });
+
+            return surroundingTiles[0];
+        }
+
         /**
          * Returns an array of tiles from end to start
          * @private
          * @returns {Array}
          */
         function tracePath () {
-            console.log('START: ', start.location, 'END:', end.location);
-            var currentStep = tiles[end.location.y][end.location.x].previous;
+            var currentStep = tiles[end.location.y][end.location.x];
             var path = [];
+
             do {
-                console.log(currentStep.location);
+                currentStep.traced = true;
                 path.push(currentStep);
-                currentStep = currentStep.previous;
+                currentStep = getShortestPathTile(currentStep);
             } while (!currentStep.hasSameLocation(start));
 
-            console.log(start.location);
+            path.shift();
             return path;
         }
 
