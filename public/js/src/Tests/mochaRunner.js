@@ -16,7 +16,7 @@ requirejs.config({
         TileTypes: 'Map/Tile/_tile_types',
         UnitJS: '../../../node_modules/unit.js/browser/dist/unit',
         Utilities: 'Utilities/Utilities',
-        VisitedMap: 'Map/Pathfinder/VisitedMap/VisitedMap'
+        VisitedMap: 'Map/Pathfinder/VisitedMap/VisitedMap',
     }
 });
 require([
@@ -25,7 +25,6 @@ require([
     if (window.mochaPhantomJS) {
         mochaPhantomJS.run();
     } else {
-        // Start mocha
         mocha.run();
     }
 });
