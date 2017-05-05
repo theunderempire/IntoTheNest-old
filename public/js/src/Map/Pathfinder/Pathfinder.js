@@ -58,8 +58,12 @@ define([
             var startTile = tiles[start.location.y][start.location.x];
             startTile.pathLength = 0;
             addToQueue(startTile);
+
+
             if(breadthFirstSearch()) {
-                return tracePath();
+                var path = tracePath();
+                clearTiles();
+                return path;
             }
         };
 
@@ -75,6 +79,18 @@ define([
                 tile.pathLength = tile.previous.pathLength + 1;
             }
             queue.push(tile);
+        }
+
+        function clearTiles () {
+            var row;
+            for(var i = 0; i < mapHeight; i++) {
+                row = '';
+                for(var j = 0; j < mapWidth; j++) {
+                    delete tiles[i][j].previous;
+                    delete tiles[i][j].pathLength;
+                    delete tiles[i][j].traced;
+                }
+            }
         }
 
         /**
@@ -187,13 +203,20 @@ define([
          * @private
          */
         function printQueue () {
-            var row = '';
-            for (var tile in queue) {
-                row += queue[tile].location.x + ', ' + queue[tile].location.y + '  ';
-            }
-            console.log(row);
+            printTileArray(queue, 'Q');
         }
 
+        function printTileArray(arr, symbol) {
+            for (var tile in arr) {
+                console.log(arr[tile].location, arr[tile].pathLength, symbol);
+            }
+        }
+
+        /**
+         * Returns the Tile adjacent to tile that has the shortest path value
+         * @param tile
+         * @returns Array.Tile
+         */
         function getShortestPathTile(tile) {
             var surroundingTiles = getEligibleSurroundingTiles(tile, true);
 
@@ -202,7 +225,7 @@ define([
             });
 
             surroundingTiles.sort(function (a,b) {
-                return a.pathLength > b.pathLength;
+                return a.pathLength - b.pathLength;
             });
 
             return surroundingTiles[0];

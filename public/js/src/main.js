@@ -20,8 +20,17 @@ requirejs.config({
     }
 });
 
-var input = $("#command");
-var output = $("#response");
+var input;
+var output;
+
+requirejs(['IntoTheNest'], function(IntoTheNest) {
+    input = $("#command");
+    output = $("#response");
+
+    var ITN = new IntoTheNest(input, output);
+    registerEventListeners(ITN);
+    ITN.init();
+});
 
 function registerEventListeners (ITN) {
     input.keypress(function (e) {
@@ -31,12 +40,3 @@ function registerEventListeners (ITN) {
         }
     });
 }
-
-requirejs(['Tests/Pathfinder'], function() {
-    if (window.mochaPhantomJS) {
-        mochaPhantomJS.run();
-    } else {
-        // Start mocha
-        mocha.run();
-    }
-});

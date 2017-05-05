@@ -1,5 +1,5 @@
 requirejs.config({
-    baseUrl: '../',
+    baseUrl: '../src/',
     paths: {
         Door: 'Map/Tile/Door/Door',
         Feature: 'Map/Feature/Feature',
@@ -19,9 +19,7 @@ requirejs.config({
         VisitedMap: 'Map/Pathfinder/VisitedMap/VisitedMap',
     }
 });
-require([
-    'Map/Pathfinder/Pathfinder.spec.js'
-], function() {
+require(['Map/Pathfinder/Pathfinder.spec.js'], function() {
     if (window.mochaPhantomJS) {
         mochaPhantomJS.run();
     } else {

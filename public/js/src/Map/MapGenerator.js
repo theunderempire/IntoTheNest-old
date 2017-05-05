@@ -179,6 +179,7 @@ define(
                     otherDoors.slice(randomDoorIndex);
                     hallway = new Hallway(theseDoors[j], endDoor, map);
                     placeFeature(hallway);
+                    console.log(map);
                 }
             }
         }
