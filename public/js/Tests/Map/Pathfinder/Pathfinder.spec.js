@@ -24,6 +24,15 @@ define(['MapGenerator','Pathfinder', 'Tile', 'TileTypes'], function (MapGenerato
             testPath({x:10, y:10}, {x:10, y: 0}, 9);
         });
 
+        it('should find a path through the wall ', function () {
+            var map = generateTestMap();
+            var startTile = map.tiles[23][22];
+            var endTile = map.tiles[1][21];
+            var pathFinder = new Pathfinder(startTile, endTile, map.tiles);
+            var path = pathFinder.findPath();
+            unitjs.assert(path);
+        });
+
         function testPath (startLocation, endLocation, length) {
             var generator = new MapGenerator(24, 25);
             var blankMap = generator.getBlankMap();
@@ -33,6 +42,19 @@ define(['MapGenerator','Pathfinder', 'Tile', 'TileTypes'], function (MapGenerato
             var pathFinder = new Pathfinder(startTile, endTile, blankMap.tiles);
             var path = pathFinder.findPath();
             unitjs.assert(path.length === length);
+        }
+
+        function generateTestMap() {
+            var width = 25;
+            var height = 25;
+            var testMap = new MapGenerator(height, width).getBlankMap();
+            var wallHeight = Math.floor(height/2);
+
+            for(var i = 0; i < width; i++) {
+                testMap.tiles[wallHeight][i].setType(TileTypes.Wall);
+            }
+            testMap.tiles[wallHeight][2].setType(TileTypes.Blank);
+            return testMap;
         }
     });
 });
