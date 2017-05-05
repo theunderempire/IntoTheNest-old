@@ -2,7 +2,7 @@ define(['MapGenerator','Pathfinder', 'Tile', 'TileTypes'], function (MapGenerato
     describe('Checks pathfinder path', function () {
         it('should find shortest path ', function () {
 
-            testPath({x:0, y:0}, {x:10, y: 0}, 8);
+            // testPath({x:0, y:0}, {x:10, y: 0}, 8);
             testPath({x:0, y:0}, {x:0, y: 10}, 8);
 
             function testPath (startLocation, endLocation, length) {

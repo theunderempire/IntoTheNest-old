@@ -56,12 +56,28 @@ define([
          */
         this.findPath  = function () {
             var startTile = tiles[start.location.y][start.location.x];
-            addToQueue(startTile);
-            if(breadthFirstSearch()) {
-                return tracePath();
-            } else {
-                return false;
+            var startTiles = getEligibleSurroundingTiles(startTile);
+            var paths = [];
+
+            console.log(startTiles);
+
+            for (var i = 0; i < startTiles.length; i++) {
+                visitedMap = new VisitedMap(tiles);
+                queue = [];
+                addToQueue(startTiles[i]);
+                startTiles[i].previous = startTile;
+                if(breadthFirstSearch()) {
+                    paths.push(tracePath());
+                }
             }
+
+            console.log(paths);
+
+            paths.sort(function (a, b) {
+                return a.length < b.length;
+            });
+
+            return paths[0];
         };
 
         /**
@@ -227,7 +243,6 @@ define([
                     }
                     addTiles();
                 } else {
-                    console.error('error: path not found');
                     return false;
                 }
             }
