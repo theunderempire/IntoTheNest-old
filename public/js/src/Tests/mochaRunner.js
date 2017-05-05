@@ -14,6 +14,7 @@ requirejs.config({
         Tile: 'Map/Tile/Tile',
         TileType: 'Map/Tile/TileType',
         TileTypes: 'Map/Tile/_tile_types',
+        UnitJS: '../../../node_modules/unit.js/browser/dist/unit',
         Utilities: 'Utilities/Utilities',
         VisitedMap: 'Map/Pathfinder/VisitedMap/VisitedMap'
     }

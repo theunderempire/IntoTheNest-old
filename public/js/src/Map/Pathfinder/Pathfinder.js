@@ -37,6 +37,13 @@ define([
         var activeTile = null;
 
         /**
+         * Used when the end tile is found, it gives the last visited tile to track back to
+         * @private
+         * @type {Tile}
+         */
+        var previousActiveTile = null;
+
+        /**
          * The VisitedMap for this search
          * @private
          * @type VisitedMap
@@ -48,9 +55,8 @@ define([
          * @returns {Array|boolean}
          */
         this.findPath  = function () {
-            setTileVisited(start);
-            addToQueue(start);
-
+            var startTile = tiles[start.location.y][start.location.x];
+            addToQueue(startTile);
             if(breadthFirstSearch()) {
                 return tracePath();
             } else {
@@ -65,7 +71,11 @@ define([
          */
         function addToQueue (tile) {
             setTileVisited(tile);
-            tile.previous = activeTile;
+            if (isEndTile(tile)) {
+                tile.previous = previousActiveTile;
+            } else {
+                tile.previous = activeTile;
+            }
             queue.push(tile);
         }
 
@@ -107,7 +117,7 @@ define([
          * @private
          */
         function addTiles () {
-            var eligibleTiles = getEligibleSurroundingTiles();
+            var eligibleTiles = getEligibleSurroundingTiles(activeTile);
             var thisTile;
 
             for (var tile in eligibleTiles) {
@@ -124,7 +134,7 @@ define([
          */
         function locationIsOnMap (location) {
             return (location.y >= 0 && location.y < mapHeight-1) &&
-            (location.x >= 0 && location.x < mapWidth-1);
+                (location.x >= 0 && location.x < mapWidth-1);
         }
 
         /**
@@ -136,7 +146,6 @@ define([
         function checkTile (location) {
             var tile = tiles[location.y][location.x];
             if (isEndTile(tile)) {
-                tile.previous = activeTile;
                 return true;
             }
             return (tileIsPassable(tile) && !tileHasBeenVisited(tile));
@@ -149,7 +158,7 @@ define([
          * @returns {boolean}
          */
         function isEndTile (tile) {
-            return (tile.location === end.location);
+            return end.hasSameLocation(tile);
         }
 
         /**
@@ -157,9 +166,9 @@ define([
          * @private
          * @returns {Array}
          */
-        function getEligibleSurroundingTiles () {
+        function getEligibleSurroundingTiles (tile) {
             var walkableSurroundingTiles = [];
-            var locations = activeTile.getAdjacentTiles();
+            var locations = tile.getAdjacentTiles();
             var thisLocation;
 
             for ( var location in locations ) {
@@ -190,13 +199,16 @@ define([
          * @returns {Array}
          */
         function tracePath () {
-            var currentStep = end.previous;
+            console.log('START: ', start.location, 'END:', end.location);
+            var currentStep = tiles[end.location.y][end.location.x].previous;
             var path = [];
             do {
+                console.log(currentStep.location);
                 path.push(currentStep);
                 currentStep = currentStep.previous;
-            } while (currentStep !== start);
+            } while (!currentStep.hasSameLocation(start));
 
+            console.log(start.location);
             return path;
         }
 
@@ -207,10 +219,11 @@ define([
          */
         function breadthFirstSearch () {
             for (var count = 0; count < 50000; count++) {
+                previousActiveTile = activeTile;
                 activeTile = queue.shift();
                 if (activeTile) {
                     if(isEndTile(activeTile)) {
-                        return tracePath();
+                        return true;
                     }
                     addTiles();
                 } else {

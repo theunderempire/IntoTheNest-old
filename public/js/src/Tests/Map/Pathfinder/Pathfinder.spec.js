@@ -1,41 +1,21 @@
-define(['Pathfinder'], function (Pathfinder) {
-    describe('Learning by the example', function(){
-        it('example variable', function(){
-            // just for example of tested value
-            var example = 'hello world';
-            unitjs
-                .string(example)
-                .startsWith('hello')
-                .match(/[a-z]/)
-                .given(example = 'you are welcome')
-                .string(example)
-                .endsWith('welcome')
-                .contains('you')
-                .when('"example" becomes an object', function(){
-                    example = {
-                        message: 'hello world',
-                        name: 'Nico',
-                        job: 'developper',
-                        from: 'France'
-                    };
-                })
-                .then('test the "example" object', function(){
-                    unitjs
-                        .object(example)
-                        .hasValue('developper')
-                        .hasProperty('name')
-                        .hasProperty('from', 'France')
-                        .contains({message: 'hello world'})
-                    ;
-                })
-                .if(example = 'bad value')
-                .error(function(){
-                    example.badMethod();
-                })
-            ;
-        });
-        it('other test case', function(){
-            // other tests ...
+define(['MapGenerator','Pathfinder', 'Tile', 'TileTypes'], function (MapGenerator, Pathfinder, Tile, TileTypes) {
+    describe('Checks pathfinder path', function () {
+        it('should find shortest path ', function () {
+
+            testPath({x:0, y:0}, {x:10, y: 0}, 8);
+            testPath({x:0, y:0}, {x:0, y: 10}, 8);
+
+            function testPath (startLocation, endLocation, length) {
+                var generator = new MapGenerator(24, 25);
+                var blankMap = generator.getBlankMap();
+                var startTile = new Tile(TileTypes.Floor, startLocation.y, startLocation.x);
+                var endTile = new Tile(TileTypes.Floor, endLocation.y, endLocation.x);
+
+                var pathFinder = new Pathfinder(startTile, endTile, blankMap.tiles);
+                var path = pathFinder.findPath();
+                unitjs.assert(path.length === length);
+            }
+
         });
     });
 });

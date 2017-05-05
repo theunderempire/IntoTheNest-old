@@ -30,7 +30,7 @@ define(
         var rooms = [];
 
         this.getRandomMap = function () {
-            getNullMap();
+            getBlankMap();
             generateRooms();
             placeStairs();
             generateHallways();
@@ -42,7 +42,7 @@ define(
             return new GameMap(height, width, map, rooms);
         }
 
-        function getNullMap () {
+        function getBlankMap () {
             var newMap = [];
 
             for (var i = 0; i < height; i++) {
@@ -54,9 +54,9 @@ define(
             map = newMap;
         }
 
-        this.getNullMap = function () {
-            getNullMap();
-            return map;
+        this.getBlankMap = function () {
+            getBlankMap();
+            return new GameMap(width, height, map, 0);
         };
 
         function updateBlankTiles () {

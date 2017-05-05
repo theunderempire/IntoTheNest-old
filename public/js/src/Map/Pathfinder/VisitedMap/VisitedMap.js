@@ -19,5 +19,6 @@ define([], function () {
         }
         return vMap;
     };
+
     return VisitedMap;
 });

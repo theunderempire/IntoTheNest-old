@@ -25,6 +25,10 @@ define([], function () {
             return this.type.passable;
         };
 
+        this.hasSameLocation = function (tile) {
+            return (this.location.x === tile.location.x) && (this.location.y === tile.location.y);
+        };
+
         this.getAdjacentTiles = function () {
             var topLocation = {
                 x: this.location.x,
