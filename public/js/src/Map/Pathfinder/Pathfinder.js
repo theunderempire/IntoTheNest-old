@@ -209,15 +209,18 @@ define([
 	 * A debug method that prints the queue from front to back
 	 * @private
 	 */
-	Pathfinder.prototype.printQueue = function () {
-		printTileArray(queue, 'Q');
-	}
+	// Pathfinder.prototype.printQueue = function () {
+		// printTileArray(queue, 'Q');
+	// }
 
-	Pathfinder.prototype.printTileArray = function (arr, symbol) {
-		for (var tile in arr) {
-			console.log(arr[tile].location, arr[tile].pathLength, symbol);
-		}
-	}
+	/**
+	* A debug method that prints an array of tiles with a symbol after each one
+	*/
+	// Pathfinder.prototype.printTileArray = function (arr, symbol) {
+		// for (var tile in arr) {
+			// console.log(arr[tile].location, arr[tile].pathLength, symbol);
+		// }
+	// }
 
 	/**
 	 * Returns the Tile adjacent to tile that has the shortest path value
