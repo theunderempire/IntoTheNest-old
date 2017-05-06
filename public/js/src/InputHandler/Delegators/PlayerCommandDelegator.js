@@ -13,6 +13,16 @@ define([], function () {
         var move = this.player.moveRight();
         return this.printMoveResponse('right', move);
     };
+	
+	PlayerDelegator.prototype.down = function () {
+		var move = this.player.moveDown();
+		return this.printMoveResponse('down', move);
+	};
+	
+	PlayerDelegator.prototype.left = function () {
+		var move = this.player.moveLeft();
+		return this.printMoveResponse('left', move);
+	};
 
     PlayerDelegator.prototype.printMoveResponse = function (dir, move) {
         if(move === true) {

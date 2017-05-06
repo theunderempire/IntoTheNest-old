@@ -60,6 +60,22 @@ define([], function () {
 		};
 		return this.move(change);
 	};
+	
+	Player.prototype.moveDown = function () {
+		var change = {
+			x: 0,
+			y: 1
+		};
+		return this.move(change);
+	};
+	
+	Player.prototype.moveLeft = function () {
+		var change = {
+			x: -1,
+			y: 0
+		};
+		return this.move(change);
+	};
     
     return Player;
 });
