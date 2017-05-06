@@ -35,7 +35,7 @@ define([], function () {
         if(this.locationIsOnMap(newLocation)) {
             var locationIsWalkable = this.tileIsPassable(newLocation);
             if (locationIsWalkable === true) {
-                this.location.y--;
+                this.location = newLocation;
                 return true;
             } else {
                 return locationIsWalkable + ' blocking your way';
@@ -52,6 +52,14 @@ define([], function () {
         };
         return this.move(change);
     };
+	
+	Player.prototype.moveRight = function () {
+		var change = {
+			x: 1,
+			y: 0
+		};
+		return this.move(change);
+	};
     
     return Player;
 });

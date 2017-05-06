@@ -42,9 +42,10 @@ define([
     * @returns {boolean}
     */
     InputHandler.prototype.isPlayerCommand = function (cmd) {
+		var inputRegex = '^' + cmd + '$'
         for (command in PlayerCommands) {
             for(var option in PlayerCommands[command]) {
-                if(~PlayerCommands[command][option].indexOf(cmd)) {
+                if(PlayerCommands[command][option].match(inputRegex)) {
                     this.currentCommand = command;
                     return true;
                 }
