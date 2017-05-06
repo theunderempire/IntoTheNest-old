@@ -3,6 +3,8 @@
  * @module GameMap
  */
 define([], function () {
+    "use strict";
+
     /**
      * @alias module: GameMap
      * @param width {number}
@@ -21,27 +23,27 @@ define([], function () {
     /**
      * Prints the game map to console
      */
-    GameMap.prototype.print = function () {
-        var row;
-        for(var i = -1; i < this.height; i++) {
-            row = '';
-            for(var j = -1; j < this.width; j++) {
-                if(i !== -1 && j !== -1) {
-                    row += this.tiles[i][j].getSymbol() + ' ';
-                } else if (j === -1 ) {
-                    if(i === -1 ) {
-                        row += '  ';
-                    } else {
-                        row += i%10 + ' ';
-                    }
-                } else {
-                    row += j%10 + ' ';
-                }
-            }
-            console.log(row);
-        }
-        console.log('');
-    };
+    // GameMap.prototype.print = function () {
+    //     var row;
+    //     for(var i = -1; i < this.height; i++) {
+    //         row = '';
+    //         for(var j = -1; j < this.width; j++) {
+    //             if(i !== -1 && j !== -1) {
+    //                 row += this.tiles[i][j].getSymbol() + ' ';
+    //             } else if (j === -1 ) {
+    //                 if(i === -1 ) {
+    //                     row += '  ';
+    //                 } else {
+    //                     row += i%10 + ' ';
+    //                 }
+    //             } else {
+    //                 row += j%10 + ' ';
+    //             }
+    //         }
+    //         console.log(row);
+    //     }
+    //     console.log('');
+    // };
 
     return GameMap;
 });

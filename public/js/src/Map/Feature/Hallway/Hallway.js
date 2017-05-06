@@ -39,22 +39,22 @@ define([
         return tiles;
     };
 
-    Hallway.prototype.printHallway = function () {
-        var row;
-        for (var i = 0; i < this.map.length; i++) {
-            row = '';
-            for (var j = 0; j < this.map[0].length; j++) {
-                if(this.tiles[i][j]) {
-                    row += this.tiles[i][j].getSymbol() + ' ';
-                }
-                else {
-                    row += '  ';
-                }
-            }
-            console.log(row);
-        }
-        console.log('');
-    };
+    // Hallway.prototype.printHallway = function () {
+    //     var row;
+    //     for (var i = 0; i < this.map.length; i++) {
+    //         row = '';
+    //         for (var j = 0; j < this.map[0].length; j++) {
+    //             if(this.tiles[i][j]) {
+    //                 row += this.tiles[i][j].getSymbol() + ' ';
+    //             }
+    //             else {
+    //                 row += '  ';
+    //             }
+    //         }
+    //         console.log(row);
+    //     }
+    //     console.log('');
+    // };
 
     Hallway.prototype.setTiles = function (path) {
         for (var pathTile in path) {

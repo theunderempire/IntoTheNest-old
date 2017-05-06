@@ -25,7 +25,7 @@ define([
      * @param width
      * @constructor
      */
-    var Room = function (location, height, width) {
+    var Room = function (location) {
         /**
          * Room height
          * @type {number}

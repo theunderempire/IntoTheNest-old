@@ -19,7 +19,10 @@ requirejs.config({
         VisitedMap: 'Map/Pathfinder/VisitedMap/VisitedMap',
     }
 });
-require(['Map/Pathfinder/Pathfinder.spec.js'], function() {
+require([
+    'Map/Pathfinder/Pathfinder.spec.js',
+    'Map/MapGenerator.spec.js'
+    ], function() {
     if (window.mochaPhantomJS) {
         mochaPhantomJS.run();
     } else {

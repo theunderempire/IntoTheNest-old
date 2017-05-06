@@ -25,7 +25,7 @@ define(['MapGenerator', 'Player'], function (MapGenerator, Player) {
         var $outputDisplay = output;
 
         this.init = function () {
-            var curMap = mapGenerator.getRandomMap();
+            var curMap = mapGenerator.getRandomMap(9);
             var player = new Player();
             curMap.print();
         };
