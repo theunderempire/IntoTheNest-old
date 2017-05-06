@@ -1,14 +1,13 @@
 /**
  * @module IntoTheNest
  */
-define(['MapGenerator', 'Player'], function (MapGenerator, Player) {
+define(['InputHandler', 'MapGenerator', 'Player'], function (InputHandler, MapGenerator, Player) {
     /**
      * The main game container
      * @alias module:IntoTheNest
      * @constructor
      */
     var IntoTheNest = function (input, output) {
-
         /**
          * @type {MapGenerator}
          */
@@ -24,9 +23,14 @@ define(['MapGenerator', 'Player'], function (MapGenerator, Player) {
          */
         var $outputDisplay = output;
 
+        var curMap = null;
+
         this.init = function () {
-            var curMap = mapGenerator.getRandomMap(9);
+            curMap = mapGenerator.getRandomMap(5);
             var player = new Player();
+            player.setMap(curMap);
+            this.InputHandler = new InputHandler(player, writeToOutput);
+            curMap.setPlayer(player);
             curMap.print();
         };
 
@@ -35,8 +39,14 @@ define(['MapGenerator', 'Player'], function (MapGenerator, Player) {
          */
         this.input = function () {
             var value = $inputSource.val();
-            writeToOutput('Response');
+            this.InputHandler.submitInput(value);
+            clearInputField();
+            curMap.print();
         };
+
+        function clearInputField() {
+            $inputSource.val('');
+        }
 
         /**
          * Writes outputMsg to $outputDisplay

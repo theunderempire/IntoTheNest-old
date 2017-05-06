@@ -9,6 +9,7 @@ define(['MapGenerator'], function (MapGenerator) {
                 var gen = new MapGenerator(50,20);
                 var map = gen.getRandomMap(numRooms);
                 unitjs.assert(map.rooms.length === numRooms);
+                map.print();
             });
         }
     });

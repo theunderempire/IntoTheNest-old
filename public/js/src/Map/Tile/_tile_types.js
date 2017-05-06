@@ -1,14 +1,14 @@
 define(['Map/Tile/TileType'], function(TileType) {
     var TileTypes = {
-        Blank: new TileType('.', true),
-        DoorClosed: new TileType('D', false),
-        DoorOpen: new TileType('O', true),
-        Floor: new TileType('_', true),
-        StairsDown: new TileType('v', true),
-        StairsUp: new TileType('^', true),
-        Hallway: new TileType('H', true),
-        NaturalWall: new TileType(',', false),
-        Wall: new TileType('#', false)
+        Blank: new TileType('.', true, 'an empty void'),
+        DoorClosed: new TileType('D', false, 'a closed door'),
+        DoorOpen: new TileType('O', true, 'an open door'),
+        Floor: new TileType('_', true, 'an empty, floored space'),
+        StairsDown: new TileType('v', true, 'a downward staircase'),
+        StairsUp: new TileType('^', true, 'an upward staircase'),
+        Hallway: new TileType('H', true, 'a hallway'),
+        NaturalWall: new TileType(',', false, 'a natural stone wall'),
+        Wall: new TileType('#', false, 'a smoothed stone wall')
     };
 
     return TileTypes

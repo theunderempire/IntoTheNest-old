@@ -38,6 +38,8 @@ define([
          */
         this.width = 0;
 
+        this.staircases = [];
+
         /**
          * The local tiles of the room
          * @type {Array}
@@ -276,19 +278,21 @@ define([
 
     Room.prototype.getRandomFloorTile = function () {
         var floorTiles = this.getFloorTiles();
-        var staircaseIndex = Utilities.generateRandomNumber(0, floorTiles.length - 1);
-        return floorTiles[staircaseIndex];
+        var randomTileIndex = Utilities.generateRandomNumber(0, floorTiles.length - 1);
+        return floorTiles[randomTileIndex];
     };
 
     Room.prototype.addUpStaircase = function () {
         var tile = this.getRandomFloorTile();
         var stair = new Staircase(TileTypes.StairsUp, tile.location.y, tile.location.x);
+        this.staircases.push(stair);
         this.replaceRoomTile(tile, stair);
     };
 
     Room.prototype.addDownStaircase = function () {
         var tile = this.getRandomFloorTile();
         var stair = new Staircase(TileTypes.StairsDown, tile.location.y, tile.location.x);
+        this.staircases.push(stair);
         this.replaceRoomTile(tile, stair);
     };
 
