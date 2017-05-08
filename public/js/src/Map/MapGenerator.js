@@ -23,7 +23,7 @@ define(
          * The actual map that will be returned
          * @type {GameMap}
          */
-        this.map;
+        this.map = null;
 
         /**
          * Dimensions of the GameMap to be made
@@ -75,7 +75,7 @@ define(
 	 */
 	MapGenerator.prototype.createMap = function () {
 		return new GameMap(this.width, this.height, this.map, this.rooms);
-	}
+	};
 
 	/**
 	 * Returns a 2D array of tiles with the dimensions this.height and this.width
@@ -91,15 +91,14 @@ define(
 			}
 		}
 		this.map = newMap;
-	}
+	};
 
 	/**
 	 * Returns a blank GameMap with the dimensions this.height and this.width
 	 */
 	MapGenerator.prototype.getBlankMap = function () {
 		this.getBlankMapTiles();
-		var map = new GameMap(this.width, this.height, this.map, 0);
-		return map;
+		return new GameMap(this.width, this.height, this.map, 0);
 	};
 
 	/**
@@ -113,17 +112,17 @@ define(
 				}
 			}
 		}
-	}
+	};
 
 	/**
 	 * Generates a random point on the map
-	 * @returns {number,number}
+	 * @returns {{number}}
 	 */
 	MapGenerator.prototype.generateRandomPointOnMap = function () {
 		var x = Utilities.generateRandomNumber(this.minX, this.maxX);
 		var y = Utilities.generateRandomNumber(this.minY, this.maxY);
 		return {x: x, y: y};
-	}
+	};
 
 	/**
 	 * Returns whether a room fits in a location or not
@@ -136,11 +135,11 @@ define(
 		else {
 			return false;
 		}
-	}
+	};
 
 	MapGenerator.prototype.fitsOnMap = function (room, location) {
 		return (((room.width + location.x) < this.maxX) && ((room.height + location.y) < this.maxY));
-	}
+	};
 
 	MapGenerator.prototype.generateRooms = function () {
 		for (var i = 0; i < this.numberOfRooms; i++) {
@@ -155,11 +154,11 @@ define(
 			this.rooms.push(room);
 			this.placeFeature(room);
 		}
-	}
+	};
 
 	MapGenerator.prototype.isOverlappingTile = function (tileType) {
 		return (tileType === TileTypes.Floor || tileType === TileTypes.Wall);
-	}
+	};
 
 	MapGenerator.prototype.isOverlappingRoom = function (room, location) {
 		var tiles = room.tiles;
@@ -174,7 +173,7 @@ define(
 			}
 		}
 		return false;
-	}
+	};
 
 	MapGenerator.prototype.placeFeature = function (feature) {
 		var tiles = feature.tiles;
@@ -189,7 +188,7 @@ define(
 				}
 			}
 		}
-	}
+	};
 
 	MapGenerator.prototype.getAllDoors = function () {
 		var allDoors = [];
@@ -198,18 +197,18 @@ define(
 			allDoors.push.apply(allDoors, this.rooms[i].doors);
 		}
 		return allDoors;
-	}
+	};
 
 	MapGenerator.prototype.filterTheseDoors = function (theseDoors) {
 		return function (door) {
 			for (var thisDoor in theseDoors) {
-				if (theseDoors[thisDoor] === door) {
+				if (theseDoors.hasOwnProperty(thisDoor) && theseDoors[thisDoor] === door) {
 					return false;
 				}
 			}
 			return true;
 		}
-	}
+	};
 
 	/**
 	 * Will connect every door in a room to another door in another room
@@ -235,12 +234,12 @@ define(
 				this.placeFeature(hallway);
 			}
 		}
-	}
+	};
 
 	MapGenerator.prototype.getRandomEntryFromArray = function (array) {
 		var index = Utilities.generateRandomNumber(0, array.length-1);
 		return array[index];
-	}
+	};
 
 	/**
 	 * Places one up stair and one down stair in a room on the map
@@ -255,7 +254,7 @@ define(
 		this.placeFeature(startRoom);
 		endRoom.addDownStaircase();
 		this.placeFeature(endRoom);
-	}
+	};
 
     return MapGenerator;
 });

@@ -14,18 +14,50 @@ define(['TileTypes'], function (TileTypes) {
      * @constructor
      */
     var GameMap = function (width, height, tiles, rooms) {
+        /**
+         * The height of the map
+         * @type {number}
+         */
         this.height = height;
+
+        /**
+         * The Player currently on the map
+         * @type {null}
+         */
         this.player = null;
+
+        /**
+         * Array of Rooms on the map
+         * @type {Room[]}
+         */
         this.rooms = rooms;
+
+        /**
+         * Tiles that make up the GameMap
+         * @type {Array.Tile[]}
+         */
         this.tiles = tiles;
+
+        /**
+         * The width of the map
+         * @type {number}
+         */
         this.width = width;
     };
 
+    /**
+     * Sets the player for this GameMap
+     * @param player
+     */
     GameMap.prototype.setPlayer = function (player) {
         this.player = player;
         player.setLocation(this.getUpStair().location);
     };
 
+    /**
+     * Returns the location of the up stair on this map
+     * @returns {{number}}
+     */
     GameMap.prototype.getUpStair = function () {
         for (var i = 0; i < this.rooms.length; i++) {
             for (var j = 0; j < this.rooms[i].staircases.length; j++) {
@@ -34,18 +66,34 @@ define(['TileTypes'], function (TileTypes) {
                 }
             }
         }
-        return null;
+        return {location: {x:0, y:0}};
     };
 
+    /**
+     * Returns whether the tile is passable or not
+     * @param location
+     * @returns {boolean}
+     */
     GameMap.prototype.tileIsPassable = function (location) {
-        var tile = this.tiles[location.y][location.x];
-        if(tile.isPassable()) {
-            return true;
-        } else {
-            return tile.type.description;
+        return this.getTile(location).isPassable();
+    };
+
+    /**
+     * Returns the Tile object at the location specified
+     * @param location
+     * @returns {*}
+     */
+    GameMap.prototype.getTile = function (location) {
+        if (this.locationIsOnMap(location)) {
+            return this.tiles[location.y][location.x];
         }
     };
 
+    /**
+     * Returns true if the location passed exists on this GameMap
+     * @param location
+     * @returns {boolean}
+     */
     GameMap.prototype.locationIsOnMap = function (location) {
         var locX = location.x;
         var locY = location.y;

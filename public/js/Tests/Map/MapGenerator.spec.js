@@ -10,7 +10,6 @@ define(['MapGenerator', 'Player'], function (MapGenerator, Player) {
                 var map = gen.getRandomMap(numRooms);
 				map.setPlayer(new Player());
                 unitjs.assert(map.rooms.length === numRooms);
-                map.print();
             });
         }
     });

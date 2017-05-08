@@ -9,6 +9,9 @@ requirejs.config({
         MapGenerator: 'Map/MapGenerator',
         Pathfinder: 'Map/Pathfinder/Pathfinder',
         Player: 'Player/Player',
+        PlayerCommands: 'InputHandler/Commands/_player_commands',
+        PlayerCommandDelegator: 'InputHandler/Delegators/PlayerCommandDelegator',
+        ResponseFactory: 'InputHandler/ResponseFactory',
         Room: 'Map/Feature/Room/Room',
         Staircase: 'Map/Tile/Staircase/Staircase',
         Tile: 'Map/Tile/Tile',
@@ -16,12 +19,13 @@ requirejs.config({
         TileTypes: 'Map/Tile/_tile_types',
         UnitJS: '../../../node_modules/unit.js/browser/dist/unit',
         Utilities: 'Utilities/Utilities',
-        VisitedMap: 'Map/Pathfinder/VisitedMap/VisitedMap',
+        VisitedMap: 'Map/Pathfinder/VisitedMap/VisitedMap'
     }
 });
 require([
     'Map/Pathfinder/Pathfinder.spec.js',
-    'Map/MapGenerator.spec.js'
+    'Map/MapGenerator.spec.js',
+    'Player/Player.spec.js'
     ], function() {
     if (window.mochaPhantomJS) {
         mochaPhantomJS.run();
