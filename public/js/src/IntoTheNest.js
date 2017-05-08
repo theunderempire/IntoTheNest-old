@@ -23,6 +23,17 @@ define(['InputHandler', 'MapGenerator', 'Player'], function (InputHandler, MapGe
          */
         var $outputDisplay = output;
 
+        /**
+         * The container for the output list, needed to scroll to new response
+         * @type {jQuery}
+         */
+        var $outputContainer = $($outputDisplay).parent();
+
+        /**
+         * The current, active map
+         * @todo: will probably be replaced with an array of maps
+         * @type {null}
+         */
         var curMap = null;
 
         this.init = function () {
@@ -44,8 +55,18 @@ define(['InputHandler', 'MapGenerator', 'Player'], function (InputHandler, MapGe
             curMap.print();
         };
 
+        /**
+         * Clears the input field after a command is submitted
+         */
         function clearInputField() {
             $inputSource.val('');
+        }
+
+        /**
+         * Scrolls the output list to the newest response at the bottom
+         */
+        function scrollResponseList() {
+            $($outputContainer).scrollTop( $($outputDisplay).height() );
         }
 
         /**
@@ -54,6 +75,7 @@ define(['InputHandler', 'MapGenerator', 'Player'], function (InputHandler, MapGe
          */
         function writeToOutput (outputMsg) {
             $outputDisplay.append(outputMsg);
+            scrollResponseList();
         }
     };
 

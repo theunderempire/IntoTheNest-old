@@ -87,7 +87,7 @@ define([], function () {
      * Gets the most recent player action failure string, clears it, then returns it
      * @returns {string}
      */
-    Player.prototype.getFailureReason = function () {
+    Player.prototype.getResultMessage = function () {
         var reason = this.failureReason;
         this.failureReason = '';
         return reason;

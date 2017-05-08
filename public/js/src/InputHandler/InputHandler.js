@@ -26,7 +26,8 @@ define([
     */
     InputHandler.prototype.submitInput = function (input) {
         if(this.isPlayerCommand(input)) {
-            this.respond(this.playerDelegator[this.currentCommand]());
+            this.playerDelegator[this.currentCommand]();
+            this.respond(this.playerDelegator.getResultMessage());
         } else {
             this.respond('Command not recognized.');
         }

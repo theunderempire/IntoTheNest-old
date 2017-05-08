@@ -1,0 +1,51 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #242424;
+    font-family: Lucida Console,Lucida Sans Typewriter,monaco,Bitstream Vera Sans Mono,monospace;
+    font-size: 16px;
+}
+
+.form_container {
+    max-width: 500px;
+    padding: 20px;
+}
+
+.response_container {
+    border: 5px solid #666;
+    height: 400px;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    margin-bottom: 40px;
+}
+
+ul {
+    font-size: .688em;
+    list-style: none;
+    padding: 0;
+    vertical-align: bottom;
+}
+
+li {
+    padding-bottom: 8px;
+}
+
+#response {
+    color: #0F0;
+    margin: 0;
+    padding: 10px;
+}
+
+#command {
+    background: #242424;
+    border: 2px solid #666;
+    color: #0F0;
+    font-family: inherit;
+    font-size: .75em;
+    height: 2.5em;
+    line-height: 2.5em;
+    padding: 0 0 0 6px;
+    width: 100%;
+}
