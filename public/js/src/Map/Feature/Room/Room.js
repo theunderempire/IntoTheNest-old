@@ -66,16 +66,16 @@ define([
      */
     var minHeight = 5;
     var minWidth = 5;
-    var maxHeight = 10;
-    var maxWidth = 10;
+    var maxHeight = 5;
+    var maxWidth = 5;
 
     /**
      * Max and Min number of doors a room can have
      * @private
      * @type {number}
      */
-    var minDoors = 1;
-    var maxDoors = 3;
+    var minDoors = 2;
+    var maxDoors = 2;
 
     /**
      * Initializes the room dimensions and builds its tiles

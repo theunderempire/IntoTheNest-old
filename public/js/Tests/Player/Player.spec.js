@@ -19,35 +19,35 @@ define([
         testMap.setPlayer(player);
 
         it('should be unable to move up ', function () {
-            unitjs.assert(!delegator.up());
+            unitjs.assert(!delegator.up(["w"]));
         });
 
         it('should be unable to move left ', function () {
-            unitjs.assert(!delegator.left());
+            unitjs.assert(!delegator.left(["a"]));
         });
 
         it('should be able to move down ', function () {
-            unitjs.assert(delegator.down());
+            unitjs.assert(delegator.down(["s"]));
         });
 
         it('should be able to move right ', function () {
-            unitjs.assert(delegator.right());
+            unitjs.assert(delegator.right(["d"]));
         });
 
         it('should be unable to move down ', function () {
-            unitjs.assert(!delegator.down());
+            unitjs.assert(!delegator.down(["s"]));
         });
 
         it('should be unable to move right ', function () {
-            unitjs.assert(!delegator.right());
+            unitjs.assert(!delegator.right(["d"]));
         });
 
         it('should be able to move up ', function () {
-            unitjs.assert(delegator.up());
+            unitjs.assert(delegator.up(["w"]));
         });
 
         it('should be able to move left ', function () {
-            unitjs.assert(delegator.left());
+            unitjs.assert(delegator.left(["a"]));
         });
     });
 
@@ -70,10 +70,10 @@ define([
         player.setLocation({x: 1, y: 1});
 
         it('should be unable to move in any direction ', function () {
-            unitjs.assert(!delegator.up());
-            unitjs.assert(!delegator.right());
-            unitjs.assert(!delegator.down());
-            unitjs.assert(!delegator.left());
+            unitjs.assert(!delegator.up(["w"]));
+            unitjs.assert(!delegator.right(["d"]));
+            unitjs.assert(!delegator.down(["s"]));
+            unitjs.assert(!delegator.left(["a"]));
         });
     });
 });

@@ -49,7 +49,7 @@ define(['InputHandler', 'MapGenerator', 'Player'], function (InputHandler, MapGe
          * Gets value from input
          */
         this.input = function () {
-            var value = $inputSource.val();
+            var value = $inputSource.val().split(' ');
             this.InputHandler.submitInput(value);
             clearInputField();
             curMap.print();

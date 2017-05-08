@@ -7,6 +7,7 @@ requirejs.config({
         InputHandler: 'InputHandler/InputHandler',
         GameMap: 'Map/GameMap',
         MapGenerator: 'Map/MapGenerator',
+        Openables: 'Map/Tile/_openables',
         Pathfinder: 'Map/Pathfinder/Pathfinder',
         Player: 'Player/Player',
         PlayerCommands: 'InputHandler/Commands/_player_commands',

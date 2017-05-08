@@ -25,14 +25,18 @@ define([
     * Handles input submissions
     */
     InputHandler.prototype.submitInput = function (input) {
-        if(this.isPlayerCommand(input)) {
-            this.playerDelegator[this.currentCommand]();
+        if(this.isPlayerCommand(input[0])) {
+            this.playerDelegator[this.currentCommand](input);
             this.respond(this.playerDelegator.getResultMessage());
         } else {
             this.respond('Command not recognized.');
         }
     };
-    
+
+    /**
+     * Writes a response to the output display
+     * @param msg
+     */
     InputHandler.prototype.respond = function (msg) {
         this.output(this.responseFactory.buildResponse(msg));
     };

@@ -36,7 +36,7 @@ define(
          * Number of rooms the GameMap will have
          * @type {number}
          */
-        this.numberOfRooms = 5;
+        this.numberOfRooms = 2;
 
         /**
          * The min and max dimensions of the GameMap

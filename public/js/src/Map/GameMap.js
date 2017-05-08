@@ -90,6 +90,32 @@ define(['TileTypes'], function (TileTypes) {
     };
 
     /**
+     * Returns the Tiles adjacent to location
+     * @param location
+     * @returns {[Tile]}
+     */
+    GameMap.prototype.getAdjacentTiles = function (location) {
+        var thisTile = this.tiles[location.y][location.x];
+        return thisTile.getAdjacentTiles().map(this.getTileFromLocation, this);
+    };
+
+    GameMap.prototype.getAdjacentOpenables = function (location) {
+        var adjacentTiles = this.getAdjacentTiles(location);
+        return adjacentTiles.filter(function (tile) {
+            return tile.isOpenable;
+        });
+    };
+
+    /**
+     * Returns single Tile at location
+     * @param location
+     * @returns {Tile}
+     */
+    GameMap.prototype.getTileFromLocation = function (location) {
+        return this.tiles[location.y][location.x];
+    };
+
+    /**
      * Returns true if the location passed exists on this GameMap
      * @param location
      * @returns {boolean}

@@ -1,4 +1,4 @@
-define([], function () {
+define(['Openables'], function (Openables) {
     "use strict";
 
     var Player = function () {
@@ -11,13 +11,23 @@ define([], function () {
          * The string describing the most recent player failed action
          * @type {string}
          */
-        this.failureReason = '';
+        this.resultsMessage = '';
 
         /**
          * The GameMap that this player is on
          * @type {GameMap | null}
          */
         this.map = null;
+    };
+
+    /**
+     * Gets the most recent player action failure string, clears it, then returns it
+     * @returns {string}
+     */
+    Player.prototype.getResultMessage = function () {
+        var reason = this.resultsMessage;
+        this.resultsMessage = '';
+        return reason;
     };
 
     /**
@@ -53,53 +63,6 @@ define([], function () {
      */
     Player.prototype.locationIsOnMap = function (location) {
         return this.map.locationIsOnMap(location);
-    };
-
-    /**
-     * Attempts to move the player, returns true if successful, if unsuccessful sets a failure reason and returns false
-     * @param change
-     * @returns {*}
-     */
-    Player.prototype.move = function (change) {
-        var newLocation = {
-            x: this.location.x + change.x,
-            y: this.location.y + change.y
-        };
-        if(this.locationIsOnMap(newLocation)) {
-            if (this.tileIsPassable(newLocation)) {
-                // Tile exists and is passable
-                this.location = newLocation;
-                return true;
-            } else {
-                // Tile is not passable
-                var tileDescription = this.getTileDescription(newLocation);
-                this.failureReason = tileDescription + ' blocking your way';
-                return false;
-            }
-        } else {
-            // Tile does not exist
-            this.failureReason = 'being at the edge of the map.';
-            return false;
-        }
-    };
-
-    /**
-     * Gets the most recent player action failure string, clears it, then returns it
-     * @returns {string}
-     */
-    Player.prototype.getResultMessage = function () {
-        var reason = this.failureReason;
-        this.failureReason = '';
-        return reason;
-    };
-
-    /**
-     * Gets the description of a tile from a location
-     * @param location
-     */
-    Player.prototype.getTileDescription = function (location) {
-        var tile = this.map.getTile(location);
-        return tile.type.description;
     };
 
     /**
@@ -149,6 +112,130 @@ define([], function () {
 		};
 		return this.move(change);
 	};
+
+    /**
+     * Attempts to move the player, returns true if successful, if unsuccessful sets a failure reason and returns false
+     * @param change
+     * @returns {*}
+     */
+    Player.prototype.move = function (change) {
+        var newLocation = {
+            x: this.location.x + change.x,
+            y: this.location.y + change.y
+        };
+        if(this.locationIsOnMap(newLocation)) {
+            if (this.tileIsPassable(newLocation)) {
+                // Tile exists and is passable
+                this.location = newLocation;
+                return true;
+            } else {
+                // Tile is not passable
+                var tileDescription = this.map.getTile(newLocation).type.description;
+                this.resultsMessage = tileDescription + ' blocking your way.';
+                return false;
+            }
+        } else {
+            // Tile does not exist
+            this.resultsMessage = 'being at the edge of the map.';
+            return false;
+        }
+    };
+
+    Player.prototype.tileIsOfType = function (type) {
+        return function (tile) {
+            return tile.className === type;
+        };
+    };
+
+    Player.prototype.checkOpen = function (type, direction) {
+        var adjacentOpenables = this.map.getAdjacentOpenables(this.location);
+        if(!adjacentOpenables.length) {
+            // If no openables adjacent
+            this.resultsMessage = 'There is nothing to open.';
+            return false;
+        } else if (adjacentOpenables.length === 1) {
+            // If 1 openable adjacent
+            this.resultsMessage = adjacentOpenables[0].open();
+            return true;
+        } else {
+            return this.checkOpenType(type, direction, adjacentOpenables);
+        }
+    };
+
+    Player.prototype.checkOpenType = function (type, direction, adjacentOpenables) {
+        if(!type) {
+            this.resultsMessage = 'More than one openable object nearby. Please specify a type.';
+            return false;
+        } else {
+            var openable = Openables[type];
+            if(openable) {
+                var filterFn = this.tileIsOfType(openable);
+                adjacentOpenables = adjacentOpenables.filter(filterFn);
+                if(!adjacentOpenables.length) {
+                    this.resultsMessage = 'There are no ' + type + 's to open.';
+                } else if (adjacentOpenables.length === 1) {
+                    this.resultsMessage = adjacentOpenables[0].open();
+                } else {
+                    this.checkOpenDirection(type, direction, adjacentOpenables);
+                }
+            } else {
+                this.resultsMessage = 'Object type passed cannot be opened.';
+                return false;
+            }
+        }
+    };
+
+    Player.prototype.checkOpenDirection = function (type, direction, adjacentOpenables) {
+        if (!direction) {
+            this.resultsMessage = 'More than one ' + type + ' nearby. Please specify a direction.';
+        } else {
+            this.resultsMessage = 'TODO';
+            return true;
+        }
+    };
+
+    /**
+     * Opens the specified thing adjacent to the player
+     * @returns {boolean}
+     */
+	Player.prototype.open = function (type, direction) {
+        var adjacentOpenables = this.map.getAdjacentOpenables(this.location);
+        if(!adjacentOpenables.length) {
+            // If no openables adjacent
+            this.resultsMessage = 'There is nothing to open.';
+            return false;
+        } else if (adjacentOpenables.length === 1) {
+            // If 1 openable adjacent
+            this.resultsMessage = adjacentOpenables[0].open();
+            return true;
+        } else {
+            // If more than 1 openable adjacent
+            if(!type) {
+                this.resultsMessage = 'More than one openable object nearby. Please specify a type.';
+                return false;
+            } else {
+                var openable = Openables[type];
+                if(openable) {
+                    var filterFn = this.tileIsOfType(openable);
+                    adjacentOpenables = adjacentOpenables.filter(filterFn);
+                    if(!adjacentOpenables.length) {
+                        this.resultsMessage = 'There are no ' + type + 's to open.';
+                    } else if (adjacentOpenables.length === 1) {
+                        this.resultsMessage = adjacentOpenables[0].open();
+                    } else {
+                        if (!direction) {
+                            this.resultsMessage = 'More than one ' + type + ' nearby. Please specify a direction.';
+                        } else {
+                            console.log('TODO');
+                        }
+                    }
+                } else {
+                    this.resultsMessage = 'Object type passed cannot be opened.';
+                    return false;
+                }
+            }
+        }
+    };
     
     return Player;
 });
