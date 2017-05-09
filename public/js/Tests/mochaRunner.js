@@ -1,6 +1,7 @@
 requirejs.config({
     baseUrl: '../src/',
     paths: {
+        Directions: 'InputHandler/Commands/_directions',
         Door: 'Map/Tile/Door/Door',
         Feature: 'Map/Feature/Feature',
         Hallway: 'Map/Feature/Hallway/Hallway',

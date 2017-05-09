@@ -1,4 +1,4 @@
-define(['Openables'], function (Openables) {
+define(['Directions','Openables', 'Utilities'], function (Directions, Openables, Utilities) {
     "use strict";
 
     var Player = function () {
@@ -147,8 +147,7 @@ define(['Openables'], function (Openables) {
         };
     };
 
-    Player.prototype.checkOpen = function (type, direction) {
-        var adjacentOpenables = this.map.getAdjacentOpenables(this.location);
+    Player.prototype.checkOpen = function (type, direction, adjacentOpenables) {
         if(!adjacentOpenables.length) {
             // If no openables adjacent
             this.resultsMessage = 'There is nothing to open.';
@@ -176,7 +175,7 @@ define(['Openables'], function (Openables) {
                 } else if (adjacentOpenables.length === 1) {
                     this.resultsMessage = adjacentOpenables[0].open();
                 } else {
-                    this.checkOpenDirection(type, direction, adjacentOpenables);
+                    this.checkOpenDirection(direction, adjacentOpenables);
                 }
             } else {
                 this.resultsMessage = 'Object type passed cannot be opened.';
@@ -185,11 +184,17 @@ define(['Openables'], function (Openables) {
         }
     };
 
-    Player.prototype.checkOpenDirection = function (type, direction, adjacentOpenables) {
+    Player.prototype.checkOpenDirection = function (direction, adjacentOpenables) {
         if (!direction) {
             this.resultsMessage = 'More than one ' + type + ' nearby. Please specify a direction.';
         } else {
-            this.resultsMessage = 'TODO';
+            var tile = this.map.getTileFromDirection(this.location, direction);
+            if(tile && tile.isOpenable) {
+                this.resultsMessage = tile.open();
+                return true;
+            } else {
+                this.resultsMessage = 'There is nothing to open to the ' + direction;
+            }
             return true;
         }
     };
@@ -198,42 +203,27 @@ define(['Openables'], function (Openables) {
      * Opens the specified thing adjacent to the player
      * @returns {boolean}
      */
-	Player.prototype.open = function (type, direction) {
+	Player.prototype.open = function (arg1, arg2) {
+        var direction = null;
+        var object = null;
         var adjacentOpenables = this.map.getAdjacentOpenables(this.location);
-        if(!adjacentOpenables.length) {
-            // If no openables adjacent
-            this.resultsMessage = 'There is nothing to open.';
-            return false;
-        } else if (adjacentOpenables.length === 1) {
-            // If 1 openable adjacent
-            this.resultsMessage = adjacentOpenables[0].open();
-            return true;
+
+        // Determine if a direction was passed
+        direction = Utilities.stringIsInObject(arg1, Directions);
+        if (!direction) {
+            direction = Utilities.stringIsInObject(arg2, Directions)
+        }
+
+        // Determine if an object type was passed
+        object = Utilities.stringIsInObject(arg1, Openables);
+        if(!object) {
+            object = Utilities.stringIsInObject(arg2, Openables);
+        }
+
+        if(direction) {
+            return this.checkOpenDirection(direction, adjacentOpenables);
         } else {
-            // If more than 1 openable adjacent
-            if(!type) {
-                this.resultsMessage = 'More than one openable object nearby. Please specify a type.';
-                return false;
-            } else {
-                var openable = Openables[type];
-                if(openable) {
-                    var filterFn = this.tileIsOfType(openable);
-                    adjacentOpenables = adjacentOpenables.filter(filterFn);
-                    if(!adjacentOpenables.length) {
-                        this.resultsMessage = 'There are no ' + type + 's to open.';
-                    } else if (adjacentOpenables.length === 1) {
-                        this.resultsMessage = adjacentOpenables[0].open();
-                    } else {
-                        if (!direction) {
-                            this.resultsMessage = 'More than one ' + type + ' nearby. Please specify a direction.';
-                        } else {
-                            console.log('TODO');
-                        }
-                    }
-                } else {
-                    this.resultsMessage = 'Object type passed cannot be opened.';
-                    return false;
-                }
-            }
+            return this.checkOpen(object, direction, adjacentOpenables);
         }
     };
     

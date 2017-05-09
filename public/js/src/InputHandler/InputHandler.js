@@ -4,11 +4,13 @@
 define([
     'PlayerCommands',
     'PlayerCommandDelegator',
-    'ResponseFactory'
+    'ResponseFactory',
+    'Utilities'
 ], function (
     PlayerCommands,
     PlayerCommandDelegator,
-    ResponseFactory
+    ResponseFactory,
+    Utilities
 ) {
     /**
     * @alias module: InputHandler
@@ -46,17 +48,13 @@ define([
     * @returns {boolean}
     */
     InputHandler.prototype.isPlayerCommand = function (cmd) {
-		var inputRegex = '^' + cmd + '$'
-        for (command in PlayerCommands) {
-            for(var option in PlayerCommands[command]) {
-                if(PlayerCommands[command][option].match(inputRegex)) {
-                    this.currentCommand = command;
-                    return true;
-                }
-            }
+        var prop = Utilities.stringIsInObject(cmd, PlayerCommands);
+        if (prop) {
+            this.currentCommand = prop;
+            return true;
+        } else {
+            return false;
         }
-        this.currentCommand = null;
-        return false;
     };
     
     return InputHandler;

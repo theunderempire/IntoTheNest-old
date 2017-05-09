@@ -1,6 +1,6 @@
 define([], function () {
     var Openables = {
-        'door': 'Door'
+        'Door': ['door', 'Door']
     }
 
     return Openables;

@@ -2,7 +2,7 @@
  * Holds one level of the game map
  * @module GameMap
  */
-define(['TileTypes'], function (TileTypes) {
+define(['Directions','TileTypes'], function (Directions,TileTypes) {
     "use strict";
 
     /**
@@ -43,6 +43,11 @@ define(['TileTypes'], function (TileTypes) {
          * @type {number}
          */
         this.width = width;
+
+        this.DIRECTION_NORTH = 'North';
+        this.DIRECTION_EAST = 'East';
+        this.DIRECTION_SOUTH = 'South';
+        this.DIRECTION_WEST = 'West';
     };
 
     /**
@@ -87,6 +92,25 @@ define(['TileTypes'], function (TileTypes) {
         if (this.locationIsOnMap(location)) {
             return this.tiles[location.y][location.x];
         }
+    };
+
+    GameMap.prototype.getTileFromDirection = function (location, direction) {
+        var change = {
+            x: location.x,
+            y: location.y
+        };
+
+        if (direction === this.DIRECTION_NORTH) {
+            change.y--;
+        } else if (direction === this.DIRECTION_EAST) {
+            change.x++;
+        } else if (direction === this.DIRECTION_SOUTH) {
+            change.y++;
+        } else if (direction === this.DIRECTION_WEST) {
+            change.x--;
+        }
+
+        return this.tiles[change.y][change.x];
     };
 
     /**

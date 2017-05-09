@@ -87,6 +87,7 @@ define([], function () {
      * @param args
      */
     PlayerDelegator.prototype.open = function (args) {
+
         this.player.open(args[1], args[2]);
         this.resultMessage = this.player.getResultMessage();
     };
@@ -111,6 +112,10 @@ define([], function () {
      */
     PlayerDelegator.prototype.correctNumberOfArgs = function (expected, array) {
         return array.length === expected;
+    };
+
+    PlayerDelegator.prototype.isDirection = function (arg) {
+        
     };
 
     return PlayerDelegator;
