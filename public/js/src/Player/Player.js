@@ -143,6 +143,7 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
 
     Player.prototype.tileIsOfType = function (type) {
         return function (tile) {
+            console.log(tile.className, type);
             return tile.className === type;
         };
     };
@@ -163,19 +164,18 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
 
     Player.prototype.checkOpenType = function (type, direction, adjacentOpenables) {
         if(!type) {
-            this.resultsMessage = 'More than one openable object nearby. Please specify a type.';
+            this.resultsMessage = 'More than one openable object nearby. Please specify a type, direction, or both.';
             return false;
         } else {
-            var openable = Openables[type];
-            if(openable) {
-                var filterFn = this.tileIsOfType(openable);
+            if(type) {
+                var filterFn = this.tileIsOfType(type);
                 adjacentOpenables = adjacentOpenables.filter(filterFn);
                 if(!adjacentOpenables.length) {
                     this.resultsMessage = 'There are no ' + type + 's to open.';
                 } else if (adjacentOpenables.length === 1) {
                     this.resultsMessage = adjacentOpenables[0].open();
                 } else {
-                    this.checkOpenDirection(direction, adjacentOpenables);
+                    this.checkOpenDirection(type, direction, adjacentOpenables);
                 }
             } else {
                 this.resultsMessage = 'Object type passed cannot be opened.';
@@ -184,7 +184,8 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
         }
     };
 
-    Player.prototype.checkOpenDirection = function (direction, adjacentOpenables) {
+    Player.prototype.checkOpenDirection = function (type, direction, adjacentOpenables) {
+        console.log(type, direction);
         if (!direction) {
             this.resultsMessage = 'More than one ' + type + ' nearby. Please specify a direction.';
         } else {
@@ -220,8 +221,10 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
             object = Utilities.stringIsInObject(arg2, Openables);
         }
 
+        console.log(direction, object);
+
         if(direction) {
-            return this.checkOpenDirection(direction, adjacentOpenables);
+            return this.checkOpenDirection(object, direction, adjacentOpenables);
         } else {
             return this.checkOpen(object, direction, adjacentOpenables);
         }

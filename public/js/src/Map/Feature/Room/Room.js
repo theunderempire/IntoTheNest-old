@@ -64,10 +64,10 @@ define([
      * @private
      * @type {number}
      */
-    var minHeight = 6;
-    var minWidth = 6;
-    var maxHeight = 6;
-    var maxWidth = 6;
+    var minHeight = 5;
+    var minWidth = 5;
+    var maxHeight = 5;
+    var maxWidth = 5;
 
     /**
      * Max and Min number of doors a room can have
