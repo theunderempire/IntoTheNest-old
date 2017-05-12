@@ -1,9 +1,9 @@
 define([], function () {
     var PlayerCommands = {
-        up: ['w'],
-		right: ['d'],
-		down: ['s'],
-		left: ['a'],
+        north: ['w'],
+		east: ['d'],
+		south: ['s'],
+		west: ['a'],
         open: ['o', 'open'], // open [openableType] [direction]
         close: ['c', 'close']
     };

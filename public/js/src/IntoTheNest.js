@@ -37,7 +37,7 @@ define(['InputHandler', 'MapGenerator', 'Player'], function (InputHandler, MapGe
         var curMap = null;
 
         this.init = function () {
-            curMap = mapGenerator.getRandomMap(5);
+            curMap = mapGenerator.getRandomMap(9);
             var player = new Player();
             player.setMap(curMap);
             this.InputHandler = new InputHandler(player, writeToOutput);

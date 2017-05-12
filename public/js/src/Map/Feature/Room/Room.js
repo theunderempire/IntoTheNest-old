@@ -66,8 +66,8 @@ define([
      */
     var minHeight = 5;
     var minWidth = 5;
-    var maxHeight = 5;
-    var maxWidth = 5;
+    var maxHeight = 10;
+    var maxWidth = 10;
 
     /**
      * Max and Min number of doors a room can have
