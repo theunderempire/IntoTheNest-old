@@ -20,6 +20,13 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
         this.map = null;
     };
 
+    // CONST
+    var NOTHING_TO_OPEN = 'There is nothing to open.';
+    var NOTHING_TO_CLOSE = 'There is nothing to close.';
+    var MULTIPLE_OPENABLES = 'More than one openable object nearby. Please specify a type, direction, or both.';
+    var TYPE_UNOPENABLE = 'Object type passed cannot be opened.';
+    var TYPE_UNCLOSABLE = 'Object type passed cannot be closed.';
+
     /**
      * Gets the most recent player action failure string, clears it, then returns it
      * @returns {string}
@@ -27,6 +34,7 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
     Player.prototype.getResultMessage = function () {
         var reason = this.resultsMessage;
         this.resultsMessage = '';
+
         return reason;
     };
 
@@ -66,10 +74,10 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
     };
 
     /**
-     * Attempts to move the player up 1 tile
+     * Attempts to move the player north 1 tile
      * @returns {boolean}
      */
-    Player.prototype.moveUp = function () {
+    Player.prototype.moveNorth = function () {
         var change = {
             x: 0,
             y: -1
@@ -78,40 +86,40 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
     };
 
     /**
-     * Attempts to move the player right 1 tile
+     * Attempts to move the player East 1 tile
      * @returns {boolean}
      */
-	Player.prototype.moveRight = function () {
-		var change = {
-			x: 1,
-			y: 0
-		};
-		return this.move(change);
-	};
+    Player.prototype.moveEast = function () {
+        var change = {
+            x: 1,
+            y: 0
+        };
+        return this.move(change);
+    };
 
     /**
-     * Attempts to move the player down 1 tile
+     * Attempts to move the player South 1 tile
      * @returns {boolean}
      */
-	Player.prototype.moveDown = function () {
-		var change = {
-			x: 0,
-			y: 1
-		};
-		return this.move(change);
-	};
+    Player.prototype.moveSouth = function () {
+        var change = {
+            x: 0,
+            y: 1
+        };
+        return this.move(change);
+    };
 
     /**
-     * Attempts to move the player left 1 tile
+     * Attempts to move the player West 1 tile
      * @returns {boolean}
      */
-	Player.prototype.moveLeft = function () {
-		var change = {
-			x: -1,
-			y: 0
-		};
-		return this.move(change);
-	};
+    Player.prototype.moveWest = function () {
+        var change = {
+            x: -1,
+            y: 0
+        };
+        return this.move(change);
+    };
 
     /**
      * Attempts to move the player, returns true if successful, if unsuccessful sets a failure reason and returns false
@@ -141,95 +149,186 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
         }
     };
 
+    /**
+     * Returns a function that returns true if the passed tile is equal to the initially set type
+     * @param type
+     * @returns {Function}
+     */
     Player.prototype.tileIsOfType = function (type) {
         return function (tile) {
-            console.log(tile.className, type);
             return tile.className === type;
         };
     };
 
-    Player.prototype.checkOpen = function (type, direction, adjacentOpenables) {
-        if(!adjacentOpenables.length) {
-            // If no openables adjacent
-            this.resultsMessage = 'There is nothing to open.';
-            return false;
-        } else if (adjacentOpenables.length === 1) {
-            // If 1 openable adjacent
-            this.resultsMessage = adjacentOpenables[0].open();
-            return true;
-        } else {
-            return this.checkOpenType(type, direction, adjacentOpenables);
-        }
-    };
+    /**
+     * Attempts to open an openable with no additional information
+     * @type {Function}
+     */
+    Player.prototype.checkOpen = openableCheckFactory('open', NOTHING_TO_OPEN, 'checkOpenType');
 
-    Player.prototype.checkOpenType = function (type, direction, adjacentOpenables) {
-        if(!type) {
-            this.resultsMessage = 'More than one openable object nearby. Please specify a type, direction, or both.';
-            return false;
-        } else {
-            if(type) {
-                var filterFn = this.tileIsOfType(type);
-                adjacentOpenables = adjacentOpenables.filter(filterFn);
-                if(!adjacentOpenables.length) {
-                    this.resultsMessage = 'There are no ' + type + 's to open.';
-                } else if (adjacentOpenables.length === 1) {
-                    this.resultsMessage = adjacentOpenables[0].open();
-                } else {
-                    this.checkOpenDirection(type, direction, adjacentOpenables);
-                }
-            } else {
-                this.resultsMessage = 'Object type passed cannot be opened.';
-                return false;
-            }
-        }
-    };
+    /**
+     * Attempts to open an openable with the type of openable
+     * @type {Function}
+     */
+    Player.prototype.checkOpenType = openableCheckTypeFactory('open', 'checkOpenDirection', MULTIPLE_OPENABLES, TYPE_UNOPENABLE);
 
-    Player.prototype.checkOpenDirection = function (type, direction, adjacentOpenables) {
-        console.log(type, direction);
-        if (!direction) {
-            this.resultsMessage = 'More than one ' + type + ' nearby. Please specify a direction.';
-        } else {
-            var tile = this.map.getTileFromDirection(this.location, direction);
-            if(tile && tile.isOpenable) {
-                this.resultsMessage = tile.open();
-                return true;
-            } else {
-                this.resultsMessage = 'There is nothing to open to the ' + direction;
-            }
-            return true;
-        }
+    /**
+     * Attempts to open an openable with the direction of the openable from the player
+     * @type {Function}
+     */
+    Player.prototype.checkOpenDirection = openableCheckDirectionFactory('open');
+
+    /**
+     * Attempts to close an openable with no additional information
+     * @type {Function}
+     */
+    Player.prototype.checkClose = openableCheckFactory('close', NOTHING_TO_CLOSE, 'checkCloseType');
+
+    /**
+     * Attempts to close an openable with the type of openable
+     * @type {Function}
+     */
+    Player.prototype.checkCloseType = openableCheckTypeFactory('close', 'checkCloseDirection', MULTIPLE_OPENABLES, TYPE_UNCLOSABLE);
+
+    /**
+     * Attempts to close an openable with the direction of the openable from the player
+     * @type {Function}
+     */
+    Player.prototype.checkCloseDirection = openableCheckDirectionFactory('close');
+
+    /**
+     * Returns true if the argument represents a direction
+     * @param arg
+     */
+    Player.prototype.getArgumentIsDirection = function (arg) {
+        return  Utilities.stringIsInObject(arg, Directions);
     };
 
     /**
-     * Opens the specified thing adjacent to the player
-     * @returns {boolean}
+     * Returns true if the argument represents a type of openable
+     * @param arg
      */
-	Player.prototype.open = function (arg1, arg2) {
-        var direction = null;
-        var object = null;
-        var adjacentOpenables = this.map.getAdjacentOpenables(this.location);
-
-        // Determine if a direction was passed
-        direction = Utilities.stringIsInObject(arg1, Directions);
-        if (!direction) {
-            direction = Utilities.stringIsInObject(arg2, Directions)
-        }
-
-        // Determine if an object type was passed
-        object = Utilities.stringIsInObject(arg1, Openables);
-        if(!object) {
-            object = Utilities.stringIsInObject(arg2, Openables);
-        }
-
-        console.log(direction, object);
-
-        if(direction) {
-            return this.checkOpenDirection(object, direction, adjacentOpenables);
-        } else {
-            return this.checkOpen(object, direction, adjacentOpenables);
-        }
+    Player.prototype.getArgumentIsOpenable = function (arg) {
+        return Utilities.stringIsInObject(arg, Openables);
     };
-    
+
+    /**
+     * Attempts to open the specified openable adjacent to the player
+     * @type {Function}
+     */
+    Player.prototype.open = openableActionFactory('checkOpenDirection', 'checkOpen');
+
+    /**
+     * Attempts to close the specified openable adjacent to the player
+     * @type {Function}
+     */
+    Player.prototype.close = openableActionFactory('checkCloseDirection', 'checkClose');
+
+    /**
+     * Creates a function that attempts to perform an action on an openable
+     * @param actionName
+     * @param failMessage
+     * @param nextMethod
+     * @returns {Function}
+     */
+    function openableCheckFactory(actionName, failMessage, nextMethod) {
+        return function (type, direction, adjacentOpenables) {
+            if(!adjacentOpenables.length) {
+                // If no openables adjacent
+                this.resultsMessage = failMessage;
+                return false;
+            } else if (adjacentOpenables.length === 1) {
+                // If 1 openable adjacent
+                var outcome = adjacentOpenables[0][actionName]();
+                this.resultsMessage = adjacentOpenables[0].getResultMessage();
+                return outcome;
+            } else {
+                return this[nextMethod](type, direction, adjacentOpenables);
+            }
+        };
+    }
+
+    /**
+     * Creates a function that attempts to perform an action on an openable of a certain type
+     * @param actionName
+     * @param nextMethod
+     * @param multipleMsg
+     * @param unopenableMsg
+     * @returns {Function}
+     */
+    function openableCheckTypeFactory(actionName, nextMethod, multipleMsg, unopenableMsg) {
+        return function (type, direction, adjacentOpenables) {
+            if(!type) {
+                this.resultsMessage = multipleMsg;
+                return false;
+            } else {
+                if(type) {
+                    var filterFn = this.tileIsOfType(type);
+                    adjacentOpenables = adjacentOpenables.filter(filterFn);
+                    if(!adjacentOpenables.length) {
+                        this.resultsMessage = 'There are no ' + type + 's to open.';
+                        return false;
+                    } else if (adjacentOpenables.length === 1) {
+                        var outcome = adjacentOpenables[0][actionName]();
+                        this.resultsMessage = adjacentOpenables[0].getResultMessage();
+                        return outcome;
+                    } else {
+                        return this[nextMethod](type, direction, adjacentOpenables);
+                    }
+                } else {
+                    this.resultsMessage = unopenableMsg;
+                    return false;
+                }
+            }
+        };
+    }
+
+    /**
+     * Attempts to perform an action on an openable in a certain direction
+     * @param actionName
+     * @returns {Function}
+     */
+    function openableCheckDirectionFactory(actionName) {
+        return function (type, direction) {
+            var tile = this.map.getTileFromDirection(this.location, direction);
+            if(tile && tile.isOpenable) {
+                var outcome = tile[actionName]();
+                this.resultsMessage = tile.getResultMessage();
+                return outcome;
+            } else {
+                this.resultsMessage = 'There is nothing to open to the ' + direction;
+                return false;
+            }
+        };
+    }
+
+    /**
+     * Function factory that produces a way to parse arguments and call methods for open/close
+     * @param directionMethod
+     * @param generalMethod
+     * @returns {Function}
+     */
+    function openableActionFactory(directionMethod, generalMethod) {
+        return function (arg1, arg2) {
+            var adjacentOpenables = this.map.getAdjacentOpenables(this.location);
+            var direction = this.getArgumentIsDirection(arg1);
+            var object = this.getArgumentIsOpenable(arg1);
+
+            if (!direction) {
+                direction = this.getArgumentIsDirection(arg2);
+            }
+            if (!object) {
+                object = this.getArgumentIsOpenable(arg2);
+            }
+
+            if(direction) {
+                return this[directionMethod](object, direction);
+            } else {
+                return this[generalMethod](object, direction, adjacentOpenables);
+            }
+        };
+    }
+
     return Player;
 });
 

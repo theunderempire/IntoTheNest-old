@@ -4,7 +4,8 @@ define([], function () {
 		right: ['d'],
 		down: ['s'],
 		left: ['a'],
-        open: ['o', 'open'] // open [openableType] [direction]
+        open: ['o', 'open'], // open [openableType] [direction]
+        close: ['c', 'close']
     };
 
     return PlayerCommands;

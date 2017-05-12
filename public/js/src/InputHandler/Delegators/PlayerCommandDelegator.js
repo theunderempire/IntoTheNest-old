@@ -9,39 +9,39 @@ define([], function () {
     // ===== Player movement ===== //
 
     /**
-     * Moves the player up one tile
+     * Moves the player North one tile
      * @param args
      * @returns {boolean}
      */
-    PlayerDelegator.prototype.up = function (args) {
-        return this.move(args, 'up', 'moveUp');
+    PlayerDelegator.prototype.north = function (args) {
+        return this.move(args, 'north', 'moveNorth');
     };
 
     /**
-     * Moves the player right one tile
+     * Moves the player East one tile
      * @param args
      * @returns {boolean}
      */
-    PlayerDelegator.prototype.right = function (args) {
-        return this.move(args, 'right', 'moveRight');
+    PlayerDelegator.prototype.east = function (args) {
+        return this.move(args, 'east', 'moveEast');
     };
 
     /**
-     * Moves the player down one tile
+     * Moves the player South one tile
      * @param args
      * @returns {boolean}
      */
-	PlayerDelegator.prototype.down = function (args) {
-        return this.move(args, 'down', 'moveDown');
+	PlayerDelegator.prototype.south = function (args) {
+        return this.move(args, 'south', 'moveSouth');
 	};
 
     /**
-     * Moves the player left one tile
+     * Moves the player West one tile
      * @param args
      * @returns {boolean}
      */
-	PlayerDelegator.prototype.left = function (args) {
-        return this.move(args, 'left', 'moveLeft');
+	PlayerDelegator.prototype.west = function (args) {
+        return this.move(args, 'west', 'moveWest');
 	};
 
     /**
@@ -81,14 +81,21 @@ define([], function () {
     // ===== Player Actions ===== //
 
     /**
-     * Attempts to open something for the player
-     * @todo: check for openable items, if only 1, we don't need any more arguments, if more than 1 type, need a
-     * second argument of object type, if more than one of object type, need a 3rd argument of direction
+     * Attempts to open an _openable for the player
      * @param args
      */
     PlayerDelegator.prototype.open = function (args) {
+        var outcome = this.player.open(args[1], args[2]);
+        this.resultMessage = this.player.getResultMessage();
+        return outcome;
+    };
 
-        this.player.open(args[1], args[2]);
+    /**
+     * Attempts to close an _openable for the player
+     * @param args
+     */
+    PlayerDelegator.prototype.close = function (args) {
+        this.player.close(args[1], args[2]);
         this.resultMessage = this.player.getResultMessage();
     };
 
@@ -112,10 +119,6 @@ define([], function () {
      */
     PlayerDelegator.prototype.correctNumberOfArgs = function (expected, array) {
         return array.length === expected;
-    };
-
-    PlayerDelegator.prototype.isDirection = function (arg) {
-        
     };
 
     return PlayerDelegator;

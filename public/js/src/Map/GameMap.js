@@ -120,7 +120,8 @@ define(['Directions','TileTypes'], function (Directions,TileTypes) {
      */
     GameMap.prototype.getAdjacentTiles = function (location) {
         var thisTile = this.tiles[location.y][location.x];
-        return thisTile.getAdjacentTiles().map(this.getTileFromLocation, this);
+        var adjacentExistingTiles = thisTile.getAdjacentTiles().filter(this.locationIsOnMap, this);
+        return adjacentExistingTiles.map(this.getTileFromLocation, this);
     };
 
     GameMap.prototype.getAdjacentOpenables = function (location) {
@@ -147,11 +148,7 @@ define(['Directions','TileTypes'], function (Directions,TileTypes) {
     GameMap.prototype.locationIsOnMap = function (location) {
         var locX = location.x;
         var locY = location.y;
-        if(locY < 0 || locY >= this.height ||
-            locX < 0 || locX >= this.width) {
-                return false;
-            }
-        return true;
+        return (locY >= 0 && locY < this.height && locX >= 0 && locX < this.width);
     };
 
     /**
