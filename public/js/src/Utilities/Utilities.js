@@ -24,6 +24,14 @@ define(['Tile'], function (Tile) {
         }
         return null;
     };
+
+    /**
+     * Returns true or false based on the probability passed in
+     * @param probability
+     */
+    Utilities.prototype.testWithProbability = function (probability) {
+        return this.generateRandomNumber(0,1) <= probability;
+    };
     
     return new Utilities();
 });

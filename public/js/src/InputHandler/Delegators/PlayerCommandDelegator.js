@@ -95,8 +95,9 @@ define([], function () {
      * @param args
      */
     PlayerDelegator.prototype.close = function (args) {
-        this.player.close(args[1], args[2]);
+        var outcome = this.player.close(args[1], args[2]);
         this.resultMessage = this.player.getResultMessage();
+        return outcome;
     };
 
     // ===== /Player Actions ===== //

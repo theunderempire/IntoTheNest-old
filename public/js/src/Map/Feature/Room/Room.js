@@ -3,6 +3,7 @@
  */
 
 define([
+    'Chest',
     'Door',
     'Feature',
     'Staircase',
@@ -10,6 +11,7 @@ define([
     'TileTypes',
     'Utilities'
 ], function (
+    Chest,
     Door,
     Feature,
     Staircase,
@@ -21,11 +23,11 @@ define([
      * A very basic square room
      * @alias module: Room
      * @param location
-     * @param height
-     * @param width
      * @constructor
      */
     var Room = function (location) {
+        "use strict";
+
         /**
          * Room height
          * @type {number}
@@ -38,6 +40,10 @@ define([
          */
         this.width = 0;
 
+        /**
+         * Holds the staircases (if any) in the room
+         * @type {Array}
+         */
         this.staircases = [];
 
         /**
@@ -52,6 +58,18 @@ define([
          */
         this.doors = [];
 
+        /**
+         * Holds the chests (if any) in the room
+         * @type {Array}
+         */
+        this.chests = [];
+
+        /**
+         * The probability that a chest will spawn in this room
+         * @type {number}
+         */
+        this.chestChance = .5;
+
         Feature.call(this, location);
 
         this.init();
@@ -64,8 +82,8 @@ define([
      * @private
      * @type {number}
      */
-    var minHeight = 5;
-    var minWidth = 5;
+    var minHeight = 6;
+    var minWidth = 6;
     var maxHeight = 10;
     var maxWidth = 10;
 
@@ -84,6 +102,8 @@ define([
         this.setDimensions();
         this.buildTiles();
         this.setDoors();
+        this.placeChests();
+        this.globalizeRoom();
     };
 
     /**
@@ -130,16 +150,27 @@ define([
         for (var i = 0; i < this.height; i++) {
             this.tiles[i] = [];
             for (var j = 0; j < this.width; j++) {
-
-                var globalLocation = this.globalizeLocation(i, j);
                 if(this.isPerimeter(i,j)) {
-                    this.tiles[i][j] = new Tile(TileTypes.Blank, globalLocation.y, globalLocation.x);
+                    this.tiles[i][j] = new Tile(TileTypes.Blank, i, j);
                 }
                 else if (this.isInnerPerimeter(i,j)) {
-                    this.tiles[i][j] = new Tile(TileTypes.Wall, globalLocation.y, globalLocation.x);
+                    this.tiles[i][j] = new Tile(TileTypes.Wall, i, j);
                 } else {
-                    this.tiles[i][j] = new Tile(TileTypes.Floor, globalLocation.y, globalLocation.x);
+                    this.tiles[i][j] = new Tile(TileTypes.Floor, i, j);
                 }
+            }
+        }
+    };
+
+    /**
+     * Converts all tile locations in this room from local room coordinates to global map coordinates
+     */
+    Room.prototype.globalizeRoom = function () {
+        for (var i = 0; i < this.height; i++) {
+            for (var  j = 0; j < this.width; j++) {
+                var thisTile = this.tiles[i][j];
+                var location = thisTile.location;
+                thisTile.location = this.globalizeLocation(location.y, location.x);
             }
         }
     };
@@ -148,7 +179,7 @@ define([
      * Converts local tile location to global map tile location
      * @param i
      * @param j
-     * @returns {{x: *, y: *}}
+     * @returns {{x: number, y: number}}
      */
     Room.prototype.globalizeLocation = function (i, j) {
         return {
@@ -179,6 +210,12 @@ define([
         return y === 0 || x === 0 || y === this.height - 1 || x === this.width-1;
     };
 
+    /**
+     * Returns true if the location passed is part of the inner perimeter of the room
+     * @param y
+     * @param x
+     * @returns {boolean}
+     */
     Room.prototype.isInnerPerimeter = function (y, x) {
         var notOutsideX = (x > 0 && x < this.width - 1);
         var notOutsideY = (y > 0 && y < this.height - 1);
@@ -204,7 +241,7 @@ define([
             var thisTile = edgeTiles[index];
             if(index < edgeTiles.length && !this.isCornerTile(thisTile) && !this.isDoorAdjacent(thisTile)) {
                 var door = new Door(thisTile.location.y, thisTile.location.x);
-                this.replaceRoomTile(thisTile, door);
+                this.replaceRoomTileLocal(thisTile, door);
                 this.doors.push(door);
                 edgeTiles.splice(index, 1);
             } else {
@@ -229,8 +266,13 @@ define([
         return edgeTiles;
     };
 
+    /**
+     * Returns true if tile is in the corner of the room
+     * @param tile
+     * @returns {boolean}
+     */
     Room.prototype.isCornerTile = function (tile) {
-        var location = this.deGlobalizeLocation(tile.location);
+        var location = tile.location;
         var x = location.x;
         var y = location.y;
         var maxX = this.tiles[0].length-2;
@@ -244,13 +286,18 @@ define([
         return topLeftCorner || topRightCorner || bottomLeftCorner || bottomRightCorner;
     };
 
+    /**
+     * Returns true if tile is adjacent to a door
+     * @param tile
+     * @returns {boolean}
+     */
     Room.prototype.isDoorAdjacent = function (tile) {
         var adjacentLocations = tile.getAdjacentTiles();
         var thisLocation;
         var thisTile;
 
         for (var location in adjacentLocations) {
-            thisLocation = this.deGlobalizeLocation(adjacentLocations[location]);
+            thisLocation = adjacentLocations[location];
             thisTile = this.tiles[thisLocation.y][thisLocation.x];
             if (thisTile && thisTile.getType() === TileTypes.DoorClosed) {
                 return true;
@@ -259,41 +306,86 @@ define([
         return false;
     };
 
-    Room.prototype.replaceRoomTile = function (oldTile, newTile) {
+    /**
+     * Replaces oldTile with newTile when oldTile has a local(room-based) location
+     * @param oldTile
+     * @param newTile
+     */
+    Room.prototype.replaceRoomTileLocal = function (oldTile, newTile) {
+        var location = oldTile.location;
+        this.tiles[location.y][location.x] = newTile;
+    };
+
+    /**
+     * Replaces oldTile with newTile when oldTile has a global location
+     * @param oldTile
+     * @param newTile
+     */
+    Room.prototype.replaceRoomTileGlobal = function (oldTile, newTile) {
         var location = this.deGlobalizeLocation(oldTile.location);
         this.tiles[location.y][location.x] = newTile;
     };
 
-    function floorTileFilter (tile) {
+    /**
+     * Returns whether the tile passed is a floor tile or not
+     * @param tile
+     * @returns {boolean}
+     */
+    Room.prototype.isFloorTile = function (tile) {
         return tile.getType() === TileTypes.Floor;
-    }
+    };
 
+    /**
+     * Returns all floor tiles in the room
+     * @returns {Array.<Tile>}
+     */
     Room.prototype.getFloorTiles = function () {
         var tiles = [];
         for (var i = 0; i < this.tiles.length; i++) {
             tiles = tiles.concat(this.tiles[i]);
         }
-        return tiles.filter(floorTileFilter);
+        return tiles.filter(this.isFloorTile);
     };
 
+    /**
+     * Returns a random floor Tile
+     * @returns {Tile}
+     */
     Room.prototype.getRandomFloorTile = function () {
         var floorTiles = this.getFloorTiles();
         var randomTileIndex = Utilities.generateRandomNumber(0, floorTiles.length - 1);
         return floorTiles[randomTileIndex];
     };
 
+    /**
+     * Adds an up staircase to this room. Location must be de-globalized because this happens after room generation
+     */
     Room.prototype.addUpStaircase = function () {
         var tile = this.getRandomFloorTile();
         var stair = new Staircase(TileTypes.StairsUp, tile.location.y, tile.location.x);
         this.staircases.push(stair);
-        this.replaceRoomTile(tile, stair);
+        this.replaceRoomTileGlobal(tile, stair);
     };
 
+    /**
+     * Adds a down staircase to this room. Location must be de-globalized because this happens after room generation
+     */
     Room.prototype.addDownStaircase = function () {
         var tile = this.getRandomFloorTile();
         var stair = new Staircase(TileTypes.StairsDown, tile.location.y, tile.location.x);
         this.staircases.push(stair);
-        this.replaceRoomTile(tile, stair);
+        this.replaceRoomTileGlobal(tile, stair);
+    };
+
+    /**
+     * If a chest is spawned, pick a tile and place it there
+     */
+    Room.prototype.placeChests = function () {
+        if(Utilities.testWithProbability(this.chestChance)) {
+            var chestTile = this.getRandomFloorTile();
+            var location = chestTile.location;
+            this.tiles[location.y][location.x] = new Chest(chestTile.location.y, chestTile.location.x);
+        }
     };
 
     return Room;

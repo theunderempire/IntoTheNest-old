@@ -1,4 +1,5 @@
 define([
+    'Chest',
     'Door',
     'GameMap',
     'MapGenerator',
@@ -7,6 +8,7 @@ define([
     'Tile',
     'TileTypes'
 ], function (
+    Chest,
     Door,
     GameMap,
     MapGenerator,
@@ -23,6 +25,10 @@ define([
 
         player.setMap(testMap);
         testMap.setPlayer(player);
+
+        it('should be unable to move up ', function () {
+            unitjs.assert(!delegator.north(["w", 'n']));
+        });
 
         it('should be unable to move up ', function () {
             unitjs.assert(!delegator.north(["w"]));
@@ -84,21 +90,18 @@ define([
     });
 
     describe('Player open doors', function () {
-        var door0 = new Door(0,0);
-        var door1 = new Door(0,2);
-        var door2 = new Door(0, 5);
-        var door3 = new Door(0, 8);
         var testTiles = [
             [
-                door0,
+                new Chest(0,0),
                 new Tile(TileTypes.Blank, 0, 1),
-                door1,
+                new Chest(0,2),
                 new Tile(TileTypes.Blank, 0, 3),
                 new Tile(TileTypes.Blank, 0, 4),
-                door2,
-                new Tile(TileTypes.Blank, 0, 6),
+                new Tile(TileTypes.Blank, 0, 5),
+                new Door(0, 6),
                 new Tile(TileTypes.Blank, 0, 7),
-                door3
+                new Tile(TileTypes.Blank, 0, 8),
+                new Door(0, 9)
             ]
         ];
         var testMap = new GameMap(testTiles[0].length, testTiles.length, testTiles, []);
@@ -110,26 +113,42 @@ define([
 
         it('should be unable to open the first door because there are multiple options', function () {
             unitjs.assert(!delegator.open(['o']));
+            unitjs.assert(!delegator.open(['o', 'chest']));
         });
 
-        it('should be able to open the door to the east', function () {
-            unitjs.assert(delegator.open(['o', 'e']));
+        it('should be able to open the chest to the west', function () {
+            unitjs.assert(delegator.open(['o', 'chest', 'west']));
+        });
+
+        it('should be able to close the chest to the west', function () {
+            unitjs.assert(delegator.close(['close', 'chest', 'west']));
+        });
+
+        it('should be able to open the chest', function () {
+            unitjs.assert(delegator.open(['open', 'chest', 'east']));
         });
 
         it('should fail because there is nothing to open', function () {
             delegator.east('d');
             unitjs.assert(!delegator.open(['open']));
+            unitjs.assert(!delegator.open(['open', 'door']));
+            unitjs.assert(!delegator.open(['open', 'chest']));
         });
 
-        it('should be unable to open the already-opened door', function () {
+        it('should be unable to open the already-opened chest', function () {
             delegator.east('d');
             unitjs.assert(!delegator.open(['o']));
             unitjs.assert(!delegator.open(['o', 'w']));
-            unitjs.assert(!delegator.open(['open', 'door']));
+            unitjs.assert(!delegator.open(['open', 'chest']));
+        });
+
+        it('should fail because there is no chest to open', function () {
+            delegator.east('d');
+            delegator.east('d');
+            unitjs.assert(!delegator.open(['o', 'chest']));
         });
 
         it('should be able to open door without any additional info', function () {
-            delegator.east('d');
             unitjs.assert(delegator.open(['open']));
         });
 

@@ -1,6 +1,16 @@
+/**
+ * @module Tile
+ */
 define([], function () {
     var count = 0;
 
+    /**
+     * @alias module: Tile
+     * @param newType
+     * @param y
+     * @param x
+     * @constructor
+     */
     var Tile = function (newType, y, x) {
         this.id = count++;
         this.type = newType;
@@ -8,55 +18,88 @@ define([], function () {
             x: x,
             y: y
         };
+    };
 
-        this.setType = function (newType) {
-            this.type = newType;
+    /**
+     * Returns a description of the TileType
+     * @returns {string}
+     */
+    Tile.prototype.getDescription = function () {
+        return this.type.description;
+    };
+
+    /**
+     * Returns the symbol for a tile type
+     * @returns {string}
+     */
+    Tile.prototype.getSymbol = function () {
+        return this.type.symbol;
+    };
+
+    /**
+     * Returns the TileType
+     * @returns {TileType}
+     */
+    Tile.prototype.getType = function () {
+        return this.type;
+    };
+
+    /**
+     * Returns true if passable
+     * @returns {boolean}
+     */
+    Tile.prototype.isPassable = function () {
+        return this.type.passable;
+    };
+
+    /**
+     * Returns the 4 Tile locations that are adjacent to this one
+     * @returns {[*,*,*,*]}
+     */
+    Tile.prototype.getAdjacentTiles = function () {
+        var topLocation = {
+            x: this.location.x,
+            y: this.location.y - 1
         };
 
-        this.getSymbol = function () {
-            return this.type.symbol;
+        var rightLocation = {
+            x: this.location.x + 1,
+            y: this.location.y
         };
 
-        this.getType = function () {
-            return this.type;
+        var bottomLocation = {
+            x: this.location.x,
+            y: this.location.y + 1
         };
 
-        this.isPassable = function () {
-            return this.type.passable;
+        var leftLocation = {
+            x: this.location.x - 1,
+            y: this.location.y
         };
 
-        this.hasSameLocation = function (tile) {
-            return (this.location.x === tile.location.x) && (this.location.y === tile.location.y);
-        };
+        return [
+            topLocation,
+            rightLocation,
+            bottomLocation,
+            leftLocation
+        ];
+    };
 
-        this.getAdjacentTiles = function () {
-            var topLocation = {
-                x: this.location.x,
-                y: this.location.y - 1
-            };
+    /**
+     * Sets a new TileType for this Tile
+     * @param newType
+     */
+    Tile.prototype.setType = function (newType) {
+        this.type = newType;
+    };
 
-            var rightLocation = {
-                x: this.location.x + 1,
-                y: this.location.y
-            };
-
-            var bottomLocation = {
-                x: this.location.x,
-                y: this.location.y + 1
-            };
-
-            var leftLocation = {
-                x: this.location.x - 1,
-                y: this.location.y
-            };
-
-            return [
-                topLocation,
-                rightLocation,
-                bottomLocation,
-                leftLocation
-            ];
-        };
+    /**
+     * Comparator function for tile locations
+     * @param tile
+     * @returns {boolean}
+     */
+    Tile.prototype.hasSameLocation = function (tile) {
+        return (this.location.x === tile.location.x) && (this.location.y === tile.location.y);
     };
 
     return Tile;

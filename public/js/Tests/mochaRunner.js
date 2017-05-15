@@ -1,14 +1,16 @@
 requirejs.config({
     baseUrl: '../src/',
     paths: {
+        Chest: 'Map/Tile/Openable/Chest/Chest',
         Directions: 'InputHandler/Commands/_directions',
-        Door: 'Map/Tile/Door/Door',
+        Door: 'Map/Tile/Openable/Door/Door',
         Feature: 'Map/Feature/Feature',
         Hallway: 'Map/Feature/Hallway/Hallway',
         InputHandler: 'InputHandler/InputHandler',
         GameMap: 'Map/GameMap',
         MapGenerator: 'Map/MapGenerator',
-        Openables: 'Map/Tile/_openables',
+        Openable: 'Map/Tile/Openable/Openable',
+        Openables: 'InputHandler/Commands/_openables',
         Pathfinder: 'Map/Pathfinder/Pathfinder',
         Player: 'Player/Player',
         PlayerCommands: 'InputHandler/Commands/_player_commands',

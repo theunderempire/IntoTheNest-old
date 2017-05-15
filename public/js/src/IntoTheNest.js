@@ -37,7 +37,7 @@ define(['InputHandler', 'MapGenerator', 'Player'], function (InputHandler, MapGe
         var curMap = null;
 
         this.init = function () {
-            curMap = mapGenerator.getRandomMap(9);
+            curMap = mapGenerator.getRandomMap(5);
             var player = new Player();
             player.setMap(curMap);
             this.InputHandler = new InputHandler(player, writeToOutput);
@@ -49,7 +49,7 @@ define(['InputHandler', 'MapGenerator', 'Player'], function (InputHandler, MapGe
          * Gets value from input
          */
         this.input = function () {
-            var value = $inputSource.val().split(' ');
+            var value = $inputSource.val().toLowerCase().split(' ');
             this.InputHandler.submitInput(value);
             clearInputField();
             curMap.print();

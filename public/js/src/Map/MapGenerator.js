@@ -39,6 +39,12 @@ define(
         this.numberOfRooms = 2;
 
         /**
+         * An array of rooms that will be placed on the GameMap
+         * @type {Array.Room}
+         */
+        this.rooms = [];
+
+        /**
          * The min and max dimensions of the GameMap
          * @type {number}
          */
@@ -46,12 +52,6 @@ define(
         this.minY = 1;
         this.maxX = this.width - 1;
         this.maxY = this.height - 1;
-
-		/**
-		 * An array of rooms that will be placed on the GameMap
-		 * @type {Array.Room}
-		 */
-        this.rooms = [];
     };
 	
 	/**
@@ -137,6 +137,12 @@ define(
 		}
 	};
 
+	/**
+	 * Returns true if the passed room fits in the passed location
+	 * @param room
+	 * @param location
+	 * @returns {boolean}
+	 */
 	MapGenerator.prototype.fitsOnMap = function (room, location) {
 		return (((room.width + location.x) < this.maxX) && ((room.height + location.y) < this.maxY));
 	};

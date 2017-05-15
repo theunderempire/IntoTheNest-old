@@ -138,7 +138,7 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
                 return true;
             } else {
                 // Tile is not passable
-                var tileDescription = this.map.getTile(newLocation).type.description;
+                var tileDescription = this.map.getTile(newLocation).getDescription();
                 this.resultsMessage = tileDescription + ' blocking your way.';
                 return false;
             }
@@ -170,7 +170,7 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
      * Attempts to open an openable with the type of openable
      * @type {Function}
      */
-    Player.prototype.checkOpenType = openableCheckTypeFactory('open', 'checkOpenDirection', MULTIPLE_OPENABLES, TYPE_UNOPENABLE);
+    Player.prototype.checkOpenType = openableCheckTypeFactory('open', MULTIPLE_OPENABLES, TYPE_UNOPENABLE);
 
     /**
      * Attempts to open an openable with the direction of the openable from the player
@@ -188,7 +188,7 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
      * Attempts to close an openable with the type of openable
      * @type {Function}
      */
-    Player.prototype.checkCloseType = openableCheckTypeFactory('close', 'checkCloseDirection', MULTIPLE_OPENABLES, TYPE_UNCLOSABLE);
+    Player.prototype.checkCloseType = openableCheckTypeFactory('close', MULTIPLE_OPENABLES, TYPE_UNCLOSABLE);
 
     /**
      * Attempts to close an openable with the direction of the openable from the player
@@ -230,6 +230,7 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
      * @param failMessage
      * @param nextMethod
      * @returns {Function}
+     * @todo: If there is an openable but it is NOT of the type passed, don't open it
      */
     function openableCheckFactory(actionName, failMessage, nextMethod) {
         return function (type, direction, adjacentOpenables) {
@@ -237,7 +238,7 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
                 // If no openables adjacent
                 this.resultsMessage = failMessage;
                 return false;
-            } else if (adjacentOpenables.length === 1) {
+            } else if (adjacentOpenables.length === 1 && !type) {
                 // If 1 openable adjacent
                 var outcome = adjacentOpenables[0][actionName]();
                 this.resultsMessage = adjacentOpenables[0].getResultMessage();
@@ -251,30 +252,25 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
     /**
      * Creates a function that attempts to perform an action on an openable of a certain type
      * @param actionName
-     * @param nextMethod
      * @param multipleMsg
      * @param unopenableMsg
      * @returns {Function}
      */
-    function openableCheckTypeFactory(actionName, nextMethod, multipleMsg, unopenableMsg) {
+    function openableCheckTypeFactory(actionName, multipleMsg, unopenableMsg) {
         return function (type, direction, adjacentOpenables) {
             if(!type) {
                 this.resultsMessage = multipleMsg;
                 return false;
             } else {
-                if(type) {
-                    var filterFn = this.tileIsOfType(type);
-                    adjacentOpenables = adjacentOpenables.filter(filterFn);
-                    if(!adjacentOpenables.length) {
-                        this.resultsMessage = 'There are no ' + type + 's to open.';
-                        return false;
-                    } else if (adjacentOpenables.length === 1) {
-                        var outcome = adjacentOpenables[0][actionName]();
-                        this.resultsMessage = adjacentOpenables[0].getResultMessage();
-                        return outcome;
-                    } else {
-                        return this[nextMethod](type, direction, adjacentOpenables);
-                    }
+                var filterFn = this.tileIsOfType(type);
+                adjacentOpenables = adjacentOpenables.filter(filterFn);
+                if(!adjacentOpenables.length) {
+                    this.resultsMessage = 'There are no ' + type + 's to open.';
+                    return false;
+                } else if (adjacentOpenables.length === 1) {
+                    var outcome = adjacentOpenables[0][actionName]();
+                    this.resultsMessage = adjacentOpenables[0].getResultMessage();
+                    return outcome;
                 } else {
                     this.resultsMessage = unopenableMsg;
                     return false;
