@@ -8,6 +8,7 @@ define([
     'Feature',
     'Staircase',
     'Tile',
+    'TileFactory',
     'TileTypes',
     'Utilities'
 ], function (
@@ -16,6 +17,7 @@ define([
     Feature,
     Staircase,
     Tile,
+    TileFactory,
     TileTypes,
     Utilities
 ) {
@@ -69,6 +71,8 @@ define([
          * @type {number}
          */
         this.chestChance = .5;
+
+        this.tileFactory = new TileFactory();
 
         Feature.call(this, location);
 
@@ -151,12 +155,12 @@ define([
             this.tiles[i] = [];
             for (var j = 0; j < this.width; j++) {
                 if(this.isPerimeter(i,j)) {
-                    this.tiles[i][j] = new Tile(TileTypes.Blank, i, j);
+                    this.tiles[i][j] = this.tileFactory.getBlankTile(i,j);
                 }
                 else if (this.isInnerPerimeter(i,j)) {
-                    this.tiles[i][j] = new Tile(TileTypes.Wall, i, j);
+                    this.tiles[i][j] = this.tileFactory.getWallTile(i, j);
                 } else {
-                    this.tiles[i][j] = new Tile(TileTypes.Floor, i, j);
+                    this.tiles[i][j] = this.tileFactory.getFloorTile(i,j);
                 }
             }
         }

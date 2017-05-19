@@ -5,7 +5,7 @@ define([
     'MapFactory',
     'Player',
     'PlayerCommandDelegator',
-    'Tile',
+    'TileFactory',
     'TileTypes'
 ], function (
     Chest,
@@ -14,7 +14,7 @@ define([
     MapFactory,
     Player,
     PlayerCommandDelegator,
-    Tile,
+    TileFactory,
     TileTypes
 ) {
     describe('Player blank map', function () {
@@ -90,17 +90,19 @@ define([
     });
 
     describe('Player open doors', function () {
+        var tileFactory = new TileFactory();
+
         var testTiles = [
             [
                 new Chest(0,0),
-                new Tile(TileTypes.Blank, 0, 1),
+                tileFactory.getBlankTile(0,1),
                 new Chest(0,2),
-                new Tile(TileTypes.Blank, 0, 3),
-                new Tile(TileTypes.Blank, 0, 4),
-                new Tile(TileTypes.Blank, 0, 5),
+                tileFactory.getBlankTile(0,3),
+                tileFactory.getBlankTile(0,4),
+                tileFactory.getBlankTile(0,5),
                 new Door(0, 6),
-                new Tile(TileTypes.Blank, 0, 7),
-                new Tile(TileTypes.Blank, 0, 8),
+                tileFactory.getBlankTile(0,7),
+                tileFactory.getBlankTile(0,8),
                 new Door(0, 9)
             ]
         ];

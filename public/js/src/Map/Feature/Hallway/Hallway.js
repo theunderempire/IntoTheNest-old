@@ -4,9 +4,9 @@
 define([
     'Feature',
     'Pathfinder',
-    'Tile',
+    'TileFactory',
     'TileTypes'
-], function (Feature, Pathfinder, Tile, TileTypes) {
+], function (Feature, Pathfinder, TileFactory, TileTypes) {
     /**
      * @alias module: Hallway
      * @param start
@@ -19,6 +19,8 @@ define([
         this.end = end;
         this.map = map;
         this.tiles = this.getNullMap();
+        this.tileFactory = new TileFactory();
+
 
         Feature.call(this, {y:0, x:0});
         this.generatePathway();
@@ -60,7 +62,7 @@ define([
         for (var pathTile in path) {
             var tile = path[pathTile];
             var location = tile.location;
-            this.tiles[location.y][location.x] = new Tile(TileTypes.Hallway, location.y, location.x);
+            this.tiles[location.y][location.x] = this.tileFactory.getHallwayTile(location.y, location.x);
         }
     };
 
