@@ -19,6 +19,7 @@ requirejs.config({
         Room: 'Map/Feature/Room/Room',
         Staircase: 'Map/Tile/Staircase/Staircase',
         Tile: 'Map/Tile/Tile',
+        TileFactory: 'Map/Tile/TileFactory',
         TileType: 'Map/Tile/TileType',
         TileTypes: 'Map/Tile/_tile_types',
         UnitJS: '../../../node_modules/unit.js/browser/dist/unit',
