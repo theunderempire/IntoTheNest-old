@@ -5,7 +5,7 @@ requirejs.config({
         Directions: 'InputHandler/Commands/_directions',
         Door: 'Map/Tile/Openable/Door/Door',
         Feature: 'Map/Feature/Feature',
-        Hallway: 'Map/Feature/Hallway/Hallway',
+        HallwayFactory: 'Map/Feature/Hallway/HallwayFactory',
         InputHandler: 'InputHandler/InputHandler',
         GameMap: 'Map/GameMap',
         MapFactory: 'Map/MapFactory',

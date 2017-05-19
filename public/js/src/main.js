@@ -20,6 +20,7 @@ requirejs.config({
         Staircase: 'Map/Tile/Staircase/Staircase',
         Tests: 'Tests/',
         Tile: 'Map/Tile/Tile',
+        TileFactory: 'Map/Tile/TileFactory',
         TileType: 'Map/Tile/TileType',
         TileTypes: 'Map/Tile/_tile_types',
         Utilities: 'Utilities/Utilities',

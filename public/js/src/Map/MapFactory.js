@@ -4,14 +4,14 @@
 define(
     [
         'GameMap',
-        'Hallway',
+        'HallwayFactory',
         'Room',
         'Staircase',
-        'Tile',
+        'TileFactory',
         'TileTypes',
         'Utilities'
     ],
-    function (GameMap, Hallway, Room, Staircase, Tile, TileTypes, Utilities) {
+    function (GameMap, HallwayFactory, Room, Staircase, TileFactory, TileTypes, Utilities) {
 		"use strict";
 		
     /**
@@ -52,6 +52,12 @@ define(
         this.minY = 1;
         this.maxX = this.width - 1;
         this.maxY = this.height - 1;
+
+        /**
+		 * Creates Tiles
+		 * @type {TileFactory}
+         */
+        this.tileFactory = new TileFactory();
     };
 	
 	/**
@@ -87,7 +93,7 @@ define(
 		for (var i = 0; i < this.height; i++) {
 			newMap[i] = [];
 			for (var j = 0; j < this.width; j++) {
-				newMap[i][j] = new Tile(TileTypes.Blank, i, j);
+				newMap[i][j] = this.tileFactory.getBlankTile(i, j);
 			}
 		}
 		this.map = newMap;
