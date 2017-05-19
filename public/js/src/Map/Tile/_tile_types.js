@@ -1,4 +1,11 @@
+/**
+ * @module TileTypes
+ */
 define(['Map/Tile/TileType'], function(TileType) {
+    /**
+     * An object containing the different TileTypes
+     * @type {{Blank: *, ChestClosed: *, ChestOpen: *, DoorClosed: *, DoorOpen: *, Floor: *, StairsDown: *, StairsUp: *, Hallway: *, NaturalWall: *, Wall: *}}
+     */
     var TileTypes = {
         Blank: new TileType('.', true, 'an empty void'),
         ChestClosed: new TileType('Ç', false, 'a small wooden chest'),

@@ -19,7 +19,7 @@ define([
 ) {
     /**
      * A very basic square room
-     * @alias module: Room
+     * @alias module:Room
      * @param location
      * @constructor
      */

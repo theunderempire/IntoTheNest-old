@@ -6,7 +6,7 @@ define(['Directions','TileTypes'], function (Directions,TileTypes) {
     "use strict";
 
     /**
-     * @alias module: GameMap
+     * @alias module:GameMap
      * @param width {number}
      * @param height {number}
      * @param tiles {Array.Tile[]}
@@ -116,7 +116,7 @@ define(['Directions','TileTypes'], function (Directions,TileTypes) {
     /**
      * Returns the Tiles adjacent to location
      * @param location
-     * @returns {[Tile]}
+     * @returns {Tile[]}
      */
     GameMap.prototype.getAdjacentTiles = function (location) {
         var thisTile = this.tiles[location.y][location.x];
@@ -124,6 +124,11 @@ define(['Directions','TileTypes'], function (Directions,TileTypes) {
         return adjacentExistingTiles.map(this.getTileFromLocation, this);
     };
 
+    /**
+     *
+     * @param location
+     * @returns {Tile[]}
+     */
     GameMap.prototype.getAdjacentOpenables = function (location) {
         var adjacentTiles = this.getAdjacentTiles(location);
         return adjacentTiles.filter(function (tile) {

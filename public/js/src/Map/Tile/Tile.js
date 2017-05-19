@@ -5,7 +5,7 @@ define([], function () {
     var count = 0;
 
     /**
-     * @alias module: Tile
+     * @alias module:Tile
      * @param newType
      * @param y
      * @param x
@@ -54,7 +54,7 @@ define([], function () {
 
     /**
      * Returns the 4 Tile locations that are adjacent to this one
-     * @returns {[*,*,*,*]}
+     * @returns {Array}
      */
     Tile.prototype.getAdjacentTiles = function () {
         var topLocation = {

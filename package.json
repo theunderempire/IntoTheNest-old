@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node ./node_modules/mocha-phantomjs/bin/mocha-phantomjs public/js/Tests/index.html"
+    "test": "node ./node_modules/mocha-phantomjs/bin/mocha-phantomjs public/js/Tests/index.html",
+    "docs": "jsdoc public/js/src/ -r -d ./public/docs"
   },
   "repository": {
     "type": "git",

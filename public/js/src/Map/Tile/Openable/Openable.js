@@ -3,7 +3,7 @@
  */
 define(['Tile'], function (Tile) {
     /**
-     * @alias module: Openable
+     * @alias module:Openable
      * @param type {TileType}
      * @param y {number}
      * @param x {number}

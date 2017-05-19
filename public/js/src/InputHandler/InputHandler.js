@@ -13,7 +13,7 @@ define([
     Utilities
 ) {
     /**
-    * @alias module: InputHandler
+    * @alias module:InputHandler
     * @constructor
     */
     var InputHandler = function (player, outputMethod) {

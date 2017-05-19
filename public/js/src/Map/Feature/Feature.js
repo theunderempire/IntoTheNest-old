@@ -4,7 +4,7 @@ var count = 0;
  */
 define([], function () {
     /**
-     * @alias module: Feature
+     * @alias module:Feature
      * @constructor
      */
     var Feature = function (location) {

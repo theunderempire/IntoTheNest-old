@@ -7,7 +7,7 @@ define([
 ], function (Utilities, VisitedMap) {
 	"use strict";
     /**
-     * @alias module: Pathfinder
+     * @alias module:Pathfinder
      * @param start - The start tile
      * @param end - The end tile
      * @param tiles - The 2D array to perform the search on

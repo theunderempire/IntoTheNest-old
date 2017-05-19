@@ -7,7 +7,7 @@ define([
     'TileFactory'
 ], function (Feature, Pathfinder, TileFactory) {
     /**
-     * @alias module: Hallway
+     * @alias module:Hallway
      * @param start
      * @param end
      * @param map
