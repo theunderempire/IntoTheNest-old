@@ -6,7 +6,6 @@ define([
     'Door',
     'Feature',
     'Staircase',
-    'Tile',
     'TileFactory',
     'TileTypes',
     'Utilities'
@@ -14,7 +13,6 @@ define([
     Door,
     Feature,
     Staircase,
-    Tile,
     TileFactory,
     TileTypes,
     Utilities

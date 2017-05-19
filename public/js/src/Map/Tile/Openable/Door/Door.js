@@ -1,7 +1,7 @@
 /**
  * @module Door
  */
-define(['Openable', 'Tile', 'TileTypes'], function (Openable, Tile, TileTypes) {
+define(['Openable', 'TileTypes'], function (Openable, TileTypes) {
     /**
      * @alias module:Door
      * @extends Tile

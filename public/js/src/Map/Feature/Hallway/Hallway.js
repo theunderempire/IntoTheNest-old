@@ -4,9 +4,8 @@
 define([
     'Feature',
     'Pathfinder',
-    'TileFactory',
-    'TileTypes'
-], function (Feature, Pathfinder, TileFactory, TileTypes) {
+    'TileFactory'
+], function (Feature, Pathfinder, TileFactory) {
     /**
      * @alias module: Hallway
      * @param start

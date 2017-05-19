@@ -1,7 +1,7 @@
 /**
  * @module Openable
  */
-define(['Tile', 'TileTypes'], function (Tile, TileTypes) {
+define(['Tile'], function (Tile) {
     /**
      * @alias module: Openable
      * @param type {TileType}

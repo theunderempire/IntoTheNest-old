@@ -1,7 +1,7 @@
 /**
 * @module Utilities
 */
-define(['Tile'], function (Tile) {
+define([], function () {
     /**
     * Generates a random number between min and max
     * @alias module:Utilities
