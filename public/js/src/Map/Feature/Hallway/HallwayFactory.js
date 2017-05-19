@@ -1,5 +1,5 @@
 /**
- * @module HallwayFactory
+ * @module Hallway
  */
 define([
     'Feature',
@@ -8,13 +8,13 @@ define([
     'TileTypes'
 ], function (Feature, Pathfinder, Tile, TileTypes) {
     /**
-     * @alias module: HallwayFactory
+     * @alias module: Hallway
      * @param start
      * @param end
      * @param map
      * @constructor
      */
-    var HallwayFactory = function (start, end, map) {
+    var Hallway = function (start, end, map) {
         this.start = start;
         this.end = end;
         this.map = map;
@@ -24,14 +24,14 @@ define([
         this.generatePathway();
     };
 
-    HallwayFactory.prototype = Object.create(Feature.prototype);
+    Hallway.prototype = Object.create(Feature.prototype);
 
-    HallwayFactory.prototype.generatePathway = function () {
+    Hallway.prototype.generatePathway = function () {
         var path = new Pathfinder(this.start, this.end, this.map).findPath();
         this.setTiles(path);
     };
     
-    HallwayFactory.prototype.getNullMap = function () {
+    Hallway.prototype.getNullMap = function () {
         var tiles = [];
         for (var i = 0; i < this.map.length; i++) {
             tiles[i] = [];
@@ -39,7 +39,7 @@ define([
         return tiles;
     };
 
-    // HallwayFactory.prototype.printHallway = function () {
+    // Hallway.prototype.printHallway = function () {
     //     var row;
     //     for (var i = 0; i < this.map.length; i++) {
     //         row = '';
@@ -56,13 +56,13 @@ define([
     //     console.log('');
     // };
 
-    HallwayFactory.prototype.setTiles = function (path) {
+    Hallway.prototype.setTiles = function (path) {
         for (var pathTile in path) {
             var tile = path[pathTile];
             var location = tile.location;
-            this.tiles[location.y][location.x] = new Tile(TileTypes.HallwayFactory, location.y, location.x);
+            this.tiles[location.y][location.x] = new Tile(TileTypes.Hallway, location.y, location.x);
         }
     };
 
-    return HallwayFactory;
+    return Hallway;
 });

@@ -4,14 +4,14 @@
 define(
     [
         'GameMap',
-        'HallwayFactory',
+        'Hallway',
         'Room',
         'Staircase',
         'TileFactory',
         'TileTypes',
         'Utilities'
     ],
-    function (GameMap, HallwayFactory, Room, Staircase, TileFactory, TileTypes, Utilities) {
+    function (GameMap, Hallway, Room, Staircase, TileFactory, TileTypes, Utilities) {
 		"use strict";
 		
     /**
