@@ -6,9 +6,10 @@ define(['Tile'], function (Tile) {
          */
         this.link = null;
 
-
         Tile.call(this, type, y, x);
     };
+
     Staircase.prototype = Object.create(Tile.prototype);
+
     return Staircase;
 });

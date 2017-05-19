@@ -17,16 +17,21 @@ define(['Tile'], function (Tile) {
 
     Openable.prototype = Object.create(Tile.prototype);
 
+    /**
+     * Returns a function that will set a tile to a new type
+     * @param newType
+     * @param failMessage
+     * @param successMessage
+     * @returns {Function}
+     */
     Openable.prototype.actionFactory = function(newType, failMessage, successMessage) {
         return function() {
             if(this.type === newType) {
                 this.resultsMessage = failMessage;
-
                 return false;
             }
             this.type = newType;
             this.resultsMessage = successMessage;
-
             return true;
         };
     };

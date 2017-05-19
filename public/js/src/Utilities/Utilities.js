@@ -8,11 +8,23 @@ define([], function () {
     * @constructor
     */
     var Utilities = function () {};
-    
+
+    /**
+     * Generates a random number between min and max
+     * @param min
+     * @param max
+     * @returns {*}
+     */
     Utilities.prototype.generateRandomNumber = function (min, max) {
         return Math.floor(Math.random() * (max - min)) + min;
     };
-    
+
+    /**
+     * Returns a property name if the string is in the array of a property in the object
+     * @param string
+     * @param object
+     * @returns {*}
+     */
     Utilities.prototype.stringIsInObject = function (string, object) {
 		var inputRegex = '^' + string + '$'
         for (property in object) {

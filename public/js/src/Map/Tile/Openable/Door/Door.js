@@ -10,7 +10,16 @@ define(['Openable', 'TileTypes'], function (Openable, TileTypes) {
      * @constructor
      */
     function Door (y,x) {
+        /**
+         * Used for type checks since JS inheritance is stupid
+         * @type {string}
+         */
         this.className = 'Door';
+
+        /**
+         * Message that describes the last action taken
+         * @type {string}
+         */
         this.resultsMessage = '';
 
         Openable.call(this, TileTypes.DoorClosed, y, x);
@@ -18,6 +27,10 @@ define(['Openable', 'TileTypes'], function (Openable, TileTypes) {
 
     Door.prototype = Object.create(Openable.prototype);
 
+    /**
+     * Messages that describe various results
+     * @type {string}
+     */
     var DOOR_OPENED_SUCCESS = 'The door was opened.';
     var DOOR_CLOSED_SUCCESS = 'The door was closed.';
     var DOOR_ALREADY_OPENED = 'This door is already open.';

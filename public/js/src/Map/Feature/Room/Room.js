@@ -68,6 +68,9 @@ define([
          */
         this.chestChance = .5;
 
+        /**
+         * Creates Tiles
+         */
         this.tileFactory = new TileFactory();
 
         Feature.call(this, location);
@@ -362,7 +365,7 @@ define([
      */
     Room.prototype.addUpStaircase = function () {
         var tile = this.getRandomFloorTile();
-        var stair = new Staircase(TileTypes.StairsUp, tile.location.y, tile.location.x);
+        var stair = this.tileFactory.getUpStair(tile.location.y, tile.location.x);
         this.staircases.push(stair);
         this.replaceRoomTileGlobal(tile, stair);
     };
@@ -372,7 +375,7 @@ define([
      */
     Room.prototype.addDownStaircase = function () {
         var tile = this.getRandomFloorTile();
-        var stair = new Staircase(TileTypes.StairsDown, tile.location.y, tile.location.x);
+        var stair = this.tileFactory.getDownStair(tile.location.y, tile.location.x);
         this.staircases.push(stair);
         this.replaceRoomTileGlobal(tile, stair);
     };

@@ -27,11 +27,18 @@ define([
 
     Hallway.prototype = Object.create(Feature.prototype);
 
+    /**
+     * Finds a path between this.start and this.end and sets this hallway's tiles to that path
+     */
     Hallway.prototype.generatePathway = function () {
         var path = new Pathfinder(this.start, this.end, this.map).findPath();
         this.setTiles(path);
     };
-    
+
+    /**
+     * Creates a blank 2d array the size of the passed map
+     * @returns {Array}
+     */
     Hallway.prototype.getNullMap = function () {
         var tiles = [];
         for (var i = 0; i < this.map.length; i++) {
@@ -57,6 +64,10 @@ define([
     //     console.log('');
     // };
 
+    /**
+     * Sets the map spaces to Hallway tiles if in the path
+     * @param path
+     */
     Hallway.prototype.setTiles = function (path) {
         for (var pathTile in path) {
             var tile = path[pathTile];
