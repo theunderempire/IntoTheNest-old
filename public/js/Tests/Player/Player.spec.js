@@ -1,6 +1,4 @@
 define([
-    'Chest',
-    'Door',
     'GameMap',
     'MapFactory',
     'Player',
@@ -8,8 +6,6 @@ define([
     'TileFactory',
     'TileTypes'
 ], function (
-    Chest,
-    Door,
     GameMap,
     MapFactory,
     Player,
@@ -94,16 +90,16 @@ define([
 
         var testTiles = [
             [
-                new Chest(0,0),
+                tileFactory.getChestTile(0,0),
                 tileFactory.getBlankTile(0,1),
-                new Chest(0,2),
+                tileFactory.getChestTile(0,2),
                 tileFactory.getBlankTile(0,3),
                 tileFactory.getBlankTile(0,4),
                 tileFactory.getBlankTile(0,5),
-                new Door(0, 6),
+                tileFactory.getDoorTile(0,6),
                 tileFactory.getBlankTile(0,7),
                 tileFactory.getBlankTile(0,8),
-                new Door(0, 9)
+                tileFactory.getDoorTile(0,9)
             ]
         ];
         var testMap = new GameMap(testTiles[0].length, testTiles.length, testTiles, []);

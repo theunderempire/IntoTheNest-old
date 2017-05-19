@@ -3,7 +3,6 @@
  */
 
 define([
-    'Chest',
     'Door',
     'Feature',
     'Staircase',
@@ -12,7 +11,6 @@ define([
     'TileTypes',
     'Utilities'
 ], function (
-    Chest,
     Door,
     Feature,
     Staircase,
@@ -244,7 +242,7 @@ define([
             index = Utilities.generateRandomNumber(0, edgeTiles.length-1);
             var thisTile = edgeTiles[index];
             if(index < edgeTiles.length && !this.isCornerTile(thisTile) && !this.isDoorAdjacent(thisTile)) {
-                var door = new Door(thisTile.location.y, thisTile.location.x);
+                var door = this.tileFactory.getDoorTile(thisTile.location.y, thisTile.location.x);
                 this.replaceRoomTileLocal(thisTile, door);
                 this.doors.push(door);
                 edgeTiles.splice(index, 1);
@@ -388,7 +386,7 @@ define([
         if(Utilities.testWithProbability(this.chestChance)) {
             var chestTile = this.getRandomFloorTile();
             var location = chestTile.location;
-            this.tiles[location.y][location.x] = new Chest(chestTile.location.y, chestTile.location.x);
+            this.tiles[location.y][location.x] = this.tileFactory.getChestTile(chestTile.location.y, chestTile.location.x);
         }
     };
 

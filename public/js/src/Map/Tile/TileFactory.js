@@ -1,4 +1,4 @@
-define(['Tile', 'TileTypes'], function (Tile, TileTypes) {
+define(['Chest', 'Door', 'Tile', 'TileTypes'], function (Chest, Door, Tile, TileTypes) {
     var TileFactory = function () {
 
     };
@@ -10,6 +10,14 @@ define(['Tile', 'TileTypes'], function (Tile, TileTypes) {
     TileFactory.prototype.getHallwayTile = tileGetterFactory(TileTypes.Hallway);
 
     TileFactory.prototype.getWallTile = tileGetterFactory(TileTypes.Wall);
+
+    TileFactory.prototype.getDoorTile = function (y, x) {
+        return new Door(y, x);
+    };
+
+    TileFactory.prototype.getChestTile = function (y, x) {
+        return new Chest(y, x);
+    };
 
     function tileGetterFactory(type) {
         return function (y, x) {
