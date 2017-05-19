@@ -1,7 +1,7 @@
 /**
  * @module IntoTheNest
  */
-define(['InputHandler', 'MapFactory', 'Player'], function (InputHandler, MapFactory, Player) {
+define(['InputHandler', 'MapGenerator', 'Player'], function (InputHandler, MapGenerator, Player) {
     /**
      * The main game container
      * @alias module:IntoTheNest
@@ -9,9 +9,9 @@ define(['InputHandler', 'MapFactory', 'Player'], function (InputHandler, MapFact
      */
     var IntoTheNest = function (input, output) {
         /**
-         * @type {MapFactory}
+         * @type {MapGenerator}
          */
-        var mapFactory = new MapFactory(25, 25);
+        var mapGenerator = new MapGenerator(25, 25);
 
         /**
          * @type {{jQuery}}
@@ -37,7 +37,7 @@ define(['InputHandler', 'MapFactory', 'Player'], function (InputHandler, MapFact
         var curMap = null;
 
         this.init = function () {
-            curMap = mapFactory.getRandomMap(5);
+            curMap = mapGenerator.getRandomMap(5);
             var player = new Player();
             player.setMap(curMap);
             this.InputHandler = new InputHandler(player, writeToOutput);

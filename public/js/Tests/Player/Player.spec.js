@@ -2,7 +2,7 @@ define([
     'Chest',
     'Door',
     'GameMap',
-    'MapFactory',
+    'MapGenerator',
     'Player',
     'PlayerCommandDelegator',
     'Tile',
@@ -11,14 +11,14 @@ define([
     Chest,
     Door,
     GameMap,
-    MapFactory,
+    MapGenerator,
     Player,
     PlayerCommandDelegator,
     Tile,
     TileTypes
 ) {
     describe('Player blank map', function () {
-        var gen = new MapFactory(2,2);
+        var gen = new MapGenerator(2,2);
         var testMap = gen.getBlankMap();
         var player = new Player();
         var delegator = new PlayerCommandDelegator(player);
@@ -64,7 +64,7 @@ define([
     });
 
     describe('Player wall map', function () {
-        var gen = new MapFactory(3,3);
+        var gen = new MapGenerator(3,3);
         var testMap = gen.getBlankMap();
         var player = new Player();
         var delegator = new PlayerCommandDelegator(player);

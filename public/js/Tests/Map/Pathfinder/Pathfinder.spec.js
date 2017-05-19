@@ -1,4 +1,4 @@
-define(['MapFactory','Pathfinder', 'Tile', 'TileTypes'], function (MapFactory, Pathfinder, Tile, TileTypes) {
+define(['MapGenerator','Pathfinder', 'Tile', 'TileTypes'], function (MapGenerator, Pathfinder, Tile, TileTypes) {
     describe('Pathfinder ', function () {
         it('should find shortest paths from [0, 0] ', function () {
             testPath({x:0, y:0}, {x:10, y: 0}, 9);
@@ -45,7 +45,7 @@ define(['MapFactory','Pathfinder', 'Tile', 'TileTypes'], function (MapFactory, P
 		}
 		
         function testPath (startLocation, endLocation, length) {
-            var generator = new MapFactory(24, 25);
+            var generator = new MapGenerator(24, 25);
             var blankMap = generator.getBlankMap();
             var startTile = new Tile(TileTypes.Floor, startLocation.y, startLocation.x);
             var endTile = new Tile(TileTypes.Floor, endLocation.y, endLocation.x);
@@ -58,7 +58,7 @@ define(['MapFactory','Pathfinder', 'Tile', 'TileTypes'], function (MapFactory, P
         function generateTestMap() {
             var width = 25;
             var height = 25;
-            var testMap = new MapFactory(height, width).getBlankMap();
+            var testMap = new MapGenerator(height, width).getBlankMap();
             var wallHeight = Math.floor(height/2);
 
             for(var i = 0; i < width; i++) {
