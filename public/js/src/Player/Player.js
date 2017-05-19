@@ -230,7 +230,6 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
      * @param failMessage
      * @param nextMethod
      * @returns {Function}
-     * @todo: If there is an openable but it is NOT of the type passed, don't open it
      */
     function openableCheckFactory(actionName, failMessage, nextMethod) {
         return function (type, direction, adjacentOpenables) {

@@ -8,7 +8,7 @@ requirejs.config({
         Hallway: 'Map/Feature/Hallway/Hallway',
         InputHandler: 'InputHandler/InputHandler',
         GameMap: 'Map/GameMap',
-        MapGenerator: 'Map/MapGenerator',
+        MapFactory: 'Map/MapFactory',
         Openable: 'Map/Tile/Openable/Openable',
         Openables: 'InputHandler/Commands/_openables',
         Pathfinder: 'Map/Pathfinder/Pathfinder',
@@ -28,7 +28,7 @@ requirejs.config({
 });
 require([
     'Map/Pathfinder/Pathfinder.spec.js',
-    'Map/MapGenerator.spec.js',
+    'Map/MapFactory.spec.js',
     'Player/Player.spec.js'
     ], function() {
     if (window.mochaPhantomJS) {
