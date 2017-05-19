@@ -4,6 +4,7 @@ var count = 0;
  */
 define([], function () {
     /**
+     * Abstract class that represents a collection of tiles with a location
      * @alias module:Feature
      * @constructor
      */

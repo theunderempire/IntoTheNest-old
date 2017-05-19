@@ -20,7 +20,6 @@ define([
 		
 	/**
 	 * Dimensions of the map
-	 * @private
 	 * @type {Number}
 	 */
 	this.mapHeight = this.tiles.length;
@@ -28,34 +27,22 @@ define([
 
 	/**
 	 * The queue of tiles to perform the search with
-	 * @private
 	 * @type {Array}
 	 */
 	this.queue = [];
 
 	/**
 	 * The current tile to get adjacent tiles from
-	 * @private
 	 * @type {Tile}
 	 */
 	this.activeTile = null;
 
 	/**
-	 * Used when the end tile is found, it gives the last visited tile to track back to
-	 * @private
-	 * @type {Tile}
-	 */
-	this.previousActiveTile = null;
-
-	/**
 	 * The VisitedMap for this search
-	 * @private
 	 * @type VisitedMap
 	 */
 	this.visitedMap = new VisitedMap(tiles);
     };
-	
-
 
 	/**
 	 * Adds the first tile to the queue and starts the search
@@ -76,7 +63,6 @@ define([
 
 	/**
 	 * Sets the tile to visited, sets the tile's previous tile and adds it to the queue
-	 * @private
 	 * @param tile
 	 */
 	Pathfinder.prototype.addToQueue = function (tile) {
@@ -86,8 +72,11 @@ define([
 			tile.pathLength = tile.previous.pathLength + 1;
 		}
 		this.queue.push(tile);
-	}
+	};
 
+    /**
+	 * Resets Tiles back to their initial state
+     */
 	Pathfinder.prototype.clearTiles = function () {
 		var row;
 		for(var i = 0; i < this.mapHeight; i++) {
@@ -98,22 +87,20 @@ define([
 				delete this.tiles[i][j].traced;
 			}
 		}
-	}
+	};
 
 	/**
 	 * Marks the tile as visited in the visitedMap
-	 * @private
 	 * @param tile
 	 */
 	Pathfinder.prototype.setTileVisited = function (tile) {
 		var x = tile.location.x;
 		var y = tile.location.y;
 		this.visitedMap[y][x] = true;
-	}
+	};
 
 	/**
 	 * Returns whether tile has been visited
-	 * @private
 	 * @param tile
 	 * @returns {boolean}
 	 */
@@ -121,21 +108,19 @@ define([
 		var x = tile.location.x;
 		var y = tile.location.y;
 		return this.visitedMap[y][x];
-	}
+	};
 
 	/**
 	 * Returns true if tile.type is a passable material
-	 * @private
 	 * @param tile
-	 * @returns {number}
+	 * @returns {boolean}
 	 */
 	Pathfinder.prototype.tileIsPassable = function (tile) {
 		return tile.isPassable();
-	}
+	};
 
 	/**
 	 * Gets activeTile's eligible surrounding tiles and adds them to the queue
-	 * @private
 	 */
 	Pathfinder.prototype.addTiles = function () {
 		var eligibleTiles = this.getEligibleSurroundingTiles(this.activeTile, false);
@@ -145,22 +130,20 @@ define([
 			thisTile = eligibleTiles[tile];
 			this.addToQueue(thisTile);
 		}
-	}
+	};
 
 	/**
 	 * Returns true if the location exists
-	 * @private
 	 * @param location
 	 * @returns {boolean}
 	 */
 	Pathfinder.prototype.locationIsOnMap = function (location) {
 		return (location.y >= 0 && location.y < this.mapHeight-1) &&
 			(location.x >= 0 && location.x < this.mapWidth-1);
-	}
+	};
 
 	/**
 	 * Returns true if tile at location is the end or if it is eligible to add to the queue
-	 * @private
 	 * @param location
 	 * @returns {boolean}
 	 */
@@ -170,21 +153,19 @@ define([
 			return true;
 		}
 		return (this.tileIsPassable(tile) && !this.tileHasBeenVisited(tile));
-	}
+	};
 
 	/**
 	 * Returns true if tile is end
-	 * @private
 	 * @param tile
 	 * @returns {boolean}
 	 */
 	Pathfinder.prototype.isEndTile = function (tile) {
 		return this.end.hasSameLocation(tile);
-	}
+	};
 
 	/**
 	 * Gets the active tile's adjacent tiles and returns only the eligible ones
-	 * @private
 	 * @returns {Array}
 	 */
 	Pathfinder.prototype.getEligibleSurroundingTiles = function (tile, canBeVisited) {
@@ -194,7 +175,9 @@ define([
 		var pushTile;
 
 		for ( var location in locations ) {
-			thisLocation = locations[location];
+			if(locations.hasOwnProperty(location)) {
+                thisLocation = locations[location];
+			}
 			if(this.locationIsOnMap(thisLocation) ) {
 				if(canBeVisited || (!canBeVisited && this.checkTile(thisLocation))) {
 					pushTile = this.tiles[thisLocation.y][thisLocation.x];
@@ -203,24 +186,25 @@ define([
 			}
 		}
 		return walkableSurroundingTiles;
-	}
-
-	/**
-	 * A debug method that prints the queue from front to back
-	 * @private
-	 */
+	};
+    //
+	// /**
+	//  * A debug method that prints the queue from front to back
+	//  */
 	// Pathfinder.prototype.printQueue = function () {
-		// printTileArray(queue, 'Q');
-	// }
-
-	/**
-	* A debug method that prints an array of tiles with a symbol after each one
-	*/
+	// 	printTileArray(queue, 'Q');
+	// };
+    //
+	// /**
+	// * A debug method that prints an array of tiles with a symbol after each one
+	// */
 	// Pathfinder.prototype.printTileArray = function (arr, symbol) {
-		// for (var tile in arr) {
-			// console.log(arr[tile].location, arr[tile].pathLength, symbol);
-		// }
-	// }
+	// 	for (var tile in arr) {
+	// 		if (arr.hasOwnProperty(tile)) {
+     //            console.log(arr[tile].location, arr[tile].pathLength, symbol);
+	// 		}
+	// 	}
+	// };
 
 	/**
 	 * Returns the Tile adjacent to tile that has the shortest path value
@@ -239,11 +223,10 @@ define([
 		});
 
 		return surroundingTiles[0];
-	}
+	};
 
 	/**
 	 * Returns an array of tiles from end to start
-	 * @private
 	 * @returns {Array}
 	 */
 	Pathfinder.prototype.tracePath = function () {
@@ -258,16 +241,14 @@ define([
 
 		path.shift();
 		return path;
-	}
+	};
 
 	/**
 	 * Performs a breadth-first search for the end
-	 * @private
 	 * @returns {Tile[]|boolean}
 	 */
 	Pathfinder.prototype.breadthFirstSearch = function () {
 		for (var count = 0; count < 50000; count++) {
-			this.previousActiveTile = this.activeTile;
 			this.activeTile = this.queue.shift();
 			if (this.activeTile) {
 				if(this.isEndTile(this.activeTile)) {
@@ -278,7 +259,7 @@ define([
 				return false;
 			}
 		}
-	}
+	};
 	
     return Pathfinder;
 });

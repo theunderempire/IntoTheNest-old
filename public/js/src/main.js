@@ -2,7 +2,7 @@ requirejs.config({
     baseUrl: 'public/js/src/',
     paths: {
         Chest: 'Map/Tile/Openable/Chest/Chest',
-        Directions: 'InputHandler/Commands/_directions',
+        Directions: 'InputHandler/Commands/directions',
         Door: 'Map/Tile/Openable/Door/Door',
         Feature: 'Map/Feature/Feature',
         Hallway: 'Map/Feature/Hallway/Hallway',
@@ -10,10 +10,10 @@ requirejs.config({
         GameMap: 'Map/GameMap',
         MapFactory: 'Map/MapFactory',
         Openable: 'Map/Tile/Openable/Openable',
-        Openables: 'InputHandler/Commands/_openables',
+        Openables: 'InputHandler/Commands/openables',
         Pathfinder: 'Map/Pathfinder/Pathfinder',
         Player: 'Player/Player',
-        PlayerCommands: 'InputHandler/Commands/_player_commands',
+        PlayerCommands: 'InputHandler/Commands/playerCommands',
         PlayerCommandDelegator: 'InputHandler/Delegators/PlayerCommandDelegator',
         ResponseFactory: 'InputHandler/ResponseFactory',
         Room: 'Map/Feature/Room/Room',
@@ -22,7 +22,7 @@ requirejs.config({
         Tile: 'Map/Tile/Tile',
         TileFactory: 'Map/Tile/TileFactory',
         TileType: 'Map/Tile/TileType',
-        TileTypes: 'Map/Tile/_tile_types',
+        TileTypes: 'Map/Tile/tileTypes',
         Utilities: 'Utilities/Utilities',
         VisitedMap: 'Map/Pathfinder/VisitedMap/VisitedMap'
     }

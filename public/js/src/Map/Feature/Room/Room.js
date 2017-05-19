@@ -82,7 +82,6 @@ define([
 
     /**
      * Max and Min dimensions a room can have
-     * @private
      * @type {number}
      */
     var minHeight = 6;
@@ -92,7 +91,6 @@ define([
 
     /**
      * Max and Min number of doors a room can have
-     * @private
      * @type {number}
      */
     var minDoors = 2;

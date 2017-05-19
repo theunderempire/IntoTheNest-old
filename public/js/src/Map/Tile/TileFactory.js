@@ -3,6 +3,7 @@
  */
 define(['Chest', 'Door', 'Staircase', 'Tile', 'TileTypes'], function (Chest, Door, Staircase, Tile, TileTypes) {
     /**
+     * Creates Tiles
      * @alias module:TileFactory
      * @constructor
      */

@@ -13,25 +13,29 @@ define([
     Utilities
 ) {
     /**
-    * @alias module:InputHandler
-    * @constructor
-    */
+     * Handles the input from the user
+     * @alias module:InputHandler
+     * @constructor
+     */
     var InputHandler = function (player, outputMethod) {
         this.currentCommand = null;
         this.playerDelegator = new PlayerCommandDelegator(player);
         this.output = outputMethod;
         this.responseFactory = new ResponseFactory();
+
+        this.ERROR_CLASS = 'error';
+        this.SUCCESS_CLASS = 'msg';
     };
     
-    /**
+   /**
     * Handles input submissions
     */
     InputHandler.prototype.submitInput = function (input) {
         if(this.isPlayerCommand(input[0])) {
-            this.playerDelegator[this.currentCommand](input);
-            this.respond(this.playerDelegator.getResultMessage());
+            var success = this.playerDelegator[this.currentCommand](input);
+            this.respond(this.playerDelegator.getResultMessage(), success);
         } else {
-            this.respond('Command not recognized.');
+            this.respond('Command not recognized.', false);
         }
     };
 
@@ -39,12 +43,14 @@ define([
      * Writes a response to the output display
      * @param msg
      */
-    InputHandler.prototype.respond = function (msg) {
-        this.output(this.responseFactory.buildResponse(msg));
+    InputHandler.prototype.respond = function (msg, success) {
+        var msgType;
+        success ? msgType = this.SUCCESS_CLASS : msgType = this.ERROR_CLASS;
+        this.output(this.responseFactory.buildResponse(msg, msgType));
     };
     
-    /**
-    * Determines wether or not the command is a player action
+   /**
+    * Determines whether or not the command is a player action
     * @returns {boolean}
     */
     InputHandler.prototype.isPlayerCommand = function (cmd) {

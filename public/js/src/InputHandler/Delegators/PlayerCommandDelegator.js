@@ -1,4 +1,13 @@
+/**
+ * @module PlayerCommandDelegator
+ */
 define([], function () {
+    /**
+     * Takes player commands and delegates them to the class that should handle them
+     * @alias module:PlayerCommandDelegator
+     * @param player
+     * @constructor
+     */
     var PlayerDelegator = function (player) {
         this.player = player;
         this.MOVE_FAIL = 'You were unable to move due to ';

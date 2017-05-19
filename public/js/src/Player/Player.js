@@ -1,6 +1,14 @@
+/**
+ * @module Player
+ */
 define(['Directions','Openables', 'Utilities'], function (Directions, Openables, Utilities) {
     "use strict";
 
+    /**
+     * The Player of the game
+     * @alias module:Player
+     * @constructor
+     */
     var Player = function () {
         this.location = {
             x: null,
@@ -20,7 +28,10 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
         this.map = null;
     };
 
-    // CONST
+    /**
+     * Action messages
+     * @type {string}
+     */
     var NOTHING_TO_OPEN = 'There is nothing to open.';
     var NOTHING_TO_CLOSE = 'There is nothing to close.';
     var MULTIPLE_OPENABLES = 'More than one openable object nearby. Please specify a type, direction, or both.';
@@ -230,7 +241,6 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
      * @param failMessage
      * @param nextMethod
      * @returns {Function}
-     * @todo: If there is an openable but it is NOT of the type passed, don't open it
      */
     function openableCheckFactory(actionName, failMessage, nextMethod) {
         return function (type, direction, adjacentOpenables) {

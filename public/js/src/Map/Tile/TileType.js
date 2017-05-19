@@ -3,6 +3,7 @@
  */
 define([], function () {
     /**
+     * Describes a Type of Tile
      * @param symbol
      * @param passable
      * @constructor

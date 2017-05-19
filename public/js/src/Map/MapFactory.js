@@ -12,261 +12,292 @@ define(
         'Utilities'
     ],
     function (GameMap, Hallway, Room, Staircase, TileFactory, TileTypes, Utilities) {
-		"use strict";
-		
-    /**
-     * @alias module:Map
-     * @constructor
-     */
-    var MapFactory = function (height, width) {
-        /**
-         * The actual map that will be returned
-         * @type {GameMap}
-         */
-        this.map = null;
+        "use strict";
 
         /**
-         * Dimensions of the GameMap to be made
-         * @type {number}
+         * Creates GameMaps
+         * @alias module:Map
+         * @constructor
          */
-        this.height = height;
-        this.width = width;
+        var MapFactory = function (height, width) {
+            /**
+             * The actual map that will be returned
+             * @type {GameMap}
+             */
+            this.map = null;
+
+            /**
+             * Dimensions of the GameMap to be made
+             * @type {number}
+             */
+            this.height = height;
+            this.width = width;
+
+            /**
+             * Number of rooms the GameMap will have
+             * @type {number}
+             */
+            this.numberOfRooms = 2;
+
+            /**
+             * An array of rooms that will be placed on the GameMap
+             * @type {Array.Room}
+             */
+            this.rooms = [];
+
+            /**
+             * The min and max dimensions of the GameMap
+             * @type {number}
+             */
+            this.minX = 1;
+            this.minY = 1;
+            this.maxX = this.width - 1;
+            this.maxY = this.height - 1;
+
+            /**
+             * Creates Tiles
+             * @type {TileFactory}
+             */
+            this.tileFactory = new TileFactory();
+        };
 
         /**
-         * Number of rooms the GameMap will have
-         * @type {number}
+         * Generates and returns a new GameMap
+         * @returns {GameMap}
          */
-        this.numberOfRooms = 2;
+        MapFactory.prototype.getRandomMap = function (rooms) {
+            this.numberOfRooms = rooms;
+
+            this.getBlankMap();
+            this.generateRooms();
+            this.placeStairs();
+            this.generateHallways();
+            this.updateBlankTiles();
+            return this.createMap();
+        };
 
         /**
-         * An array of rooms that will be placed on the GameMap
-         * @type {Array.Room}
+         * Invokes a new instantiation of GameMap with this MapFactory's params
+         * @returns {GameMap}
          */
-        this.rooms = [];
+        MapFactory.prototype.createMap = function () {
+            return new GameMap(this.width, this.height, this.map, this.rooms);
+        };
 
         /**
-         * The min and max dimensions of the GameMap
-         * @type {number}
+         * Returns a 2D array of tiles with the dimensions this.height and this.width
+         * @returns {Array.Tile}
          */
-        this.minX = 1;
-        this.minY = 1;
-        this.maxX = this.width - 1;
-        this.maxY = this.height - 1;
+        MapFactory.prototype.getBlankMapTiles = function () {
+            var newMap = [];
+
+            for (var i = 0; i < this.height; i++) {
+                newMap[i] = [];
+                for (var j = 0; j < this.width; j++) {
+                    newMap[i][j] = this.tileFactory.getBlankTile(i, j);
+                }
+            }
+            this.map = newMap;
+        };
 
         /**
-		 * Creates Tiles
-		 * @type {TileFactory}
+         * Returns a blank GameMap with the dimensions this.height and this.width
          */
-        this.tileFactory = new TileFactory();
-    };
-	
-	/**
-	 * Generates and returns a new GameMap
-	 * @returns {GameMap}
-	 */
-	MapFactory.prototype.getRandomMap = function (rooms) {
-		this.numberOfRooms = rooms;
+        MapFactory.prototype.getBlankMap = function () {
+            this.getBlankMapTiles();
+            return new GameMap(this.width, this.height, this.map, 0);
+        };
 
-		this.getBlankMap();
-		this.generateRooms();
-		this.placeStairs();
-		this.generateHallways();
-		this.updateBlankTiles();
-		return this.createMap();
-	};
+        /**
+         * After map generation is complete, updates Blank tiles to NaturalWall
+         */
+        MapFactory.prototype.updateBlankTiles = function () {
+            for (var i = 0; i < this.height; i ++) {
+                for (var j = 0; j < this.width; j++) {
+                    if( this.map[i][j].getType() === TileTypes.Blank ) {
+                        this.map[i][j].setType(TileTypes.NaturalWall);
+                    }
+                }
+            }
+        };
 
-	/**
-	 * Invokes a new instantiation of GameMap with this MapFactory's params
-	 * @returns {GameMap}
-	 */
-	MapFactory.prototype.createMap = function () {
-		return new GameMap(this.width, this.height, this.map, this.rooms);
-	};
+        /**
+         * Generates a random point on the map
+         * @returns {{number}}
+         */
+        MapFactory.prototype.generateRandomPointOnMap = function () {
+            var x = Utilities.generateRandomNumber(this.minX, this.maxX);
+            var y = Utilities.generateRandomNumber(this.minY, this.maxY);
+            return {x: x, y: y};
+        };
 
-	/**
-	 * Returns a 2D array of tiles with the dimensions this.height and this.width
-	 * @returns {Array.Tile}
-	 */
-	MapFactory.prototype.getBlankMapTiles = function () {
-		var newMap = [];
+        /**
+         * Returns whether a room fits in a location or not
+         * @returns {boolean}
+         */
+        MapFactory.prototype.roomFitsInLocation = function (room, location) {
+            if (this.fitsOnMap(room, location)) {
+                return !this.isOverlappingRoom(room, location);
+            }
+            else {
+                return false;
+            }
+        };
 
-		for (var i = 0; i < this.height; i++) {
-			newMap[i] = [];
-			for (var j = 0; j < this.width; j++) {
-				newMap[i][j] = this.tileFactory.getBlankTile(i, j);
-			}
-		}
-		this.map = newMap;
-	};
+        /**
+         * Returns true if the passed room fits in the passed location
+         * @param room
+         * @param location
+         * @returns {boolean}
+         */
+        MapFactory.prototype.fitsOnMap = function (room, location) {
+            return (((room.width + location.x) < this.maxX) && ((room.height + location.y) < this.maxY));
+        };
 
-	/**
-	 * Returns a blank GameMap with the dimensions this.height and this.width
-	 */
-	MapFactory.prototype.getBlankMap = function () {
-		this.getBlankMapTiles();
-		return new GameMap(this.width, this.height, this.map, 0);
-	};
+        MapFactory.prototype.generateRooms = function () {
+            for (var i = 0; i < this.numberOfRooms; i++) {
+                var room;
+                var location;
+                do {
+                    location = this.generateRandomPointOnMap();
+                    room = new Room(location);
+                }
+                while(!this.roomFitsInLocation(room, location));
 
-	/**
-	 * After map generation is complete, updates Blank tiles to NaturalWall
-	 */
-	MapFactory.prototype.updateBlankTiles = function () {
-		for (var i = 0; i < this.height; i ++) {
-			for (var j = 0; j < this.width; j++) {
-				if( this.map[i][j].getType() === TileTypes.Blank ) {
-					this.map[i][j].setType(TileTypes.NaturalWall);
-				}
-			}
-		}
-	};
+                this.rooms.push(room);
+                this.placeFeature(room);
+            }
+        };
 
-	/**
-	 * Generates a random point on the map
-	 * @returns {{number}}
-	 */
-	MapFactory.prototype.generateRandomPointOnMap = function () {
-		var x = Utilities.generateRandomNumber(this.minX, this.maxX);
-		var y = Utilities.generateRandomNumber(this.minY, this.maxY);
-		return {x: x, y: y};
-	};
+        /**
+         * Returns whether the passed TileType is an overlapping type
+         * @param tileType
+         * @returns {boolean}
+         */
+        MapFactory.prototype.isOverlappingTileType = function (tileType) {
+            return (tileType === TileTypes.Floor || tileType === TileTypes.Wall);
+        };
 
-	/**
-	 * Returns whether a room fits in a location or not
-	 * @returns {boolean}
-	 */
-	MapFactory.prototype.roomFitsInLocation = function (room, location) {
-		if (this.fitsOnMap(room, location)) {
-			return !this.isOverlappingRoom(room, location);
-		}
-		else {
-			return false;
-		}
-	};
+        /**
+		 * Returns true if a room at location is overlapping a pre-existing room
+         * @param room
+         * @param location
+         * @returns {boolean}
+         */
+        MapFactory.prototype.isOverlappingRoom = function (room, location) {
+            var tiles = room.tiles;
 
-	/**
-	 * Returns true if the passed room fits in the passed location
-	 * @param room
-	 * @param location
-	 * @returns {boolean}
-	 */
-	MapFactory.prototype.fitsOnMap = function (room, location) {
-		return (((room.width + location.x) < this.maxX) && ((room.height + location.y) < this.maxY));
-	};
+            for (var i = 0; i < tiles.length; i++) {
+                var yPosition = location.y + i;
+                for (var j = 0; j < tiles[i].length; j++) {
+                    var xPosition = location.x + j;
+                    if(this.isOverlappingTileType(this.map[yPosition][xPosition].getType())) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        };
 
-	MapFactory.prototype.generateRooms = function () {
-		for (var i = 0; i < this.numberOfRooms; i++) {
-			var room;
-			var location;
-			do {
-				location = this.generateRandomPointOnMap();
-				room = new Room(location);
-			}
-			while(!this.roomFitsInLocation(room, location));
+        /**
+		 * Places a Map Feature onto the GameMap
+         * @param feature
+         */
+        MapFactory.prototype.placeFeature = function (feature) {
+            var tiles = feature.tiles;
+            var location = feature.location;
 
-			this.rooms.push(room);
-			this.placeFeature(room);
-		}
-	};
+            for (var i = 0; i < tiles.length; i++) {
+                var yPosition = location.y + i;
+                for (var j = 0; j < tiles[i].length; j++) {
+                    var xPosition = location.x + j;
+                    if (feature.tiles[i][j]) {
+                        this.map[yPosition][xPosition] = tiles[i][j];
+                    }
+                }
+            }
+        };
 
-	MapFactory.prototype.isOverlappingTile = function (tileType) {
-		return (tileType === TileTypes.Floor || tileType === TileTypes.Wall);
-	};
+        /**
+		 * Returns all doors on the GameMap
+         * @returns {Array}
+         */
+        MapFactory.prototype.getAllDoors = function () {
+            var allDoors = [];
 
-	MapFactory.prototype.isOverlappingRoom = function (room, location) {
-		var tiles = room.tiles;
+            for (var i = 0; i < this.rooms.length; i++) {
+                allDoors.push.apply(allDoors, this.rooms[i].doors);
+            }
+            return allDoors;
+        };
 
-		for (var i = 0; i < tiles.length; i++) {
-			var yPosition = location.y + i;
-			for (var j = 0; j < tiles[i].length; j++) {
-				var xPosition = location.x + j;
-				if(this.isOverlappingTile(this.map[yPosition][xPosition].getType())) {
-					return true;
-				}
-			}
-		}
-		return false;
-	};
+        /**
+		 * Returns a function that returns false if the passed door is in theseDoors
+         * @param theseDoors
+         * @returns {Function}
+         */
+        MapFactory.prototype.filterTheseDoors = function (theseDoors) {
+            return function (door) {
+                for (var thisDoor in theseDoors) {
+                    if (theseDoors.hasOwnProperty(thisDoor) && theseDoors[thisDoor] === door) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+        };
 
-	MapFactory.prototype.placeFeature = function (feature) {
-		var tiles = feature.tiles;
-		var location = feature.location;
+        /**
+         * Will connect every door in a room to another door in another room
+         */
+        MapFactory.prototype.generateHallways = function () {
+            var theseDoors;
+            var otherDoors;
+            var thisRoom;
+            var allDoors = this.getAllDoors();
 
-		for (var i = 0; i < tiles.length; i++) {
-			var yPosition = location.y + i;
-			for (var j = 0; j < tiles[i].length; j++) {
-				var xPosition = location.x + j;
-				if (feature.tiles[i][j]) {
-					this.map[yPosition][xPosition] = tiles[i][j];
-				}
-			}
-		}
-	};
+            // For each room
+            for (var i = 0; i < this.rooms.length; i++) {
+                thisRoom = this.rooms[i];
+                theseDoors = thisRoom.doors;
+                otherDoors = allDoors.filter(this.filterTheseDoors(theseDoors));
 
-	MapFactory.prototype.getAllDoors = function () {
-		var allDoors = [];
+                var hallway;
+                for (var j = 0; j < theseDoors.length; j++) {
+                    var randomDoorIndex = Utilities.generateRandomNumber(0, otherDoors.length-1);
+                    var endDoor = otherDoors[randomDoorIndex];
+                    otherDoors.slice(randomDoorIndex);
+                    hallway = new Hallway(theseDoors[j], endDoor, this.map);
+                    this.placeFeature(hallway);
+                }
+            }
+        };
 
-		for (var i = 0; i < this.rooms.length; i++) {
-			allDoors.push.apply(allDoors, this.rooms[i].doors);
-		}
-		return allDoors;
-	};
+        /**
+		 * Returns a random entry in an array
+		 * @TODO: can be moved to Utilities
+         * @param array
+         * @returns {*}
+         */
+        MapFactory.prototype.getRandomEntryFromArray = function (array) {
+            var index = Utilities.generateRandomNumber(0, array.length-1);
+            return array[index];
+        };
 
-	MapFactory.prototype.filterTheseDoors = function (theseDoors) {
-		return function (door) {
-			for (var thisDoor in theseDoors) {
-				if (theseDoors.hasOwnProperty(thisDoor) && theseDoors[thisDoor] === door) {
-					return false;
-				}
-			}
-			return true;
-		}
-	};
+        /**
+         * Places one up stair and one down stair in a room on the map
+         */
+        MapFactory.prototype.placeStairs = function () {
+            var subRooms = this.rooms.slice(0);
+            var startRoom = this.getRandomEntryFromArray(subRooms);
+            var index = subRooms.indexOf(startRoom);
+            subRooms.splice(index, 1);
+            var endRoom = this.getRandomEntryFromArray(subRooms);
+            startRoom.addUpStaircase();
+            this.placeFeature(startRoom);
+            endRoom.addDownStaircase();
+            this.placeFeature(endRoom);
+        };
 
-	/**
-	 * Will connect every door in a room to another door in another room
-	 */
-	MapFactory.prototype.generateHallways = function () {
-		var theseDoors;
-		var otherDoors;
-		var thisRoom;
-		var allDoors = this.getAllDoors();
-
-		// For each room
-		for (var i = 0; i < this.rooms.length; i++) {
-			thisRoom = this.rooms[i];
-			theseDoors = thisRoom.doors;
-			otherDoors = allDoors.filter(this.filterTheseDoors(theseDoors));
-
-			var hallway;
-			for (var j = 0; j < theseDoors.length; j++) {
-				var randomDoorIndex = Utilities.generateRandomNumber(0, otherDoors.length-1);
-				var endDoor = otherDoors[randomDoorIndex];
-				otherDoors.slice(randomDoorIndex);
-				hallway = new Hallway(theseDoors[j], endDoor, this.map);
-				this.placeFeature(hallway);
-			}
-		}
-	};
-
-	MapFactory.prototype.getRandomEntryFromArray = function (array) {
-		var index = Utilities.generateRandomNumber(0, array.length-1);
-		return array[index];
-	};
-
-	/**
-	 * Places one up stair and one down stair in a room on the map
-	 */
-	MapFactory.prototype.placeStairs = function () {
-		var subRooms = this.rooms.slice(0);
-		var startRoom = this.getRandomEntryFromArray(subRooms);
-		var index = subRooms.indexOf(startRoom);
-		subRooms.splice(index, 1);
-		var endRoom = this.getRandomEntryFromArray(subRooms);
-		startRoom.addUpStaircase();
-		this.placeFeature(startRoom);
-		endRoom.addDownStaircase();
-		this.placeFeature(endRoom);
-	};
-
-    return MapFactory;
-});
+        return MapFactory;
+    });

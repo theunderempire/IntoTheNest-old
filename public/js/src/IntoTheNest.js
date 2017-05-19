@@ -36,6 +36,9 @@ define(['InputHandler', 'MapFactory', 'Player'], function (InputHandler, MapFact
          */
         var curMap = null;
 
+        /**
+         * Initialization method
+         */
         this.init = function () {
             curMap = mapFactory.getRandomMap(5);
             var player = new Player();

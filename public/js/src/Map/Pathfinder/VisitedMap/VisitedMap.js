@@ -3,7 +3,7 @@
  */
 define([], function () {
     /**
-     *
+     * A map of booleans that keeps track of whether a tile has been visited or not
      * @alias module:VisitedMap
      * @param mapTiles {Tile[][]}
      * @returns {boolean[][]}
