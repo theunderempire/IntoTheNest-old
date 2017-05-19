@@ -31,7 +31,7 @@ define(['InputHandler', 'MapFactory', 'Player'], function (InputHandler, MapFact
 
         /**
          * The current, active map
-         * @todo: will probably be replaced with an array of maps
+         * @todo: will probably be a reference to a GameMap in an array of maps
          * @type {null}
          */
         var curMap = null;
