@@ -23,7 +23,7 @@ define(['MapFactory'], function (MapFactory) {
          * Index indicating the current map
          * @type {number}
          */
-        this.curMap = -1;
+        this.curMapIndex = -1;
 
         /**
          * The Player obj
@@ -40,11 +40,14 @@ define(['MapFactory'], function (MapFactory) {
     GameDungeon.prototype.init = function () {
         var newMap = this.getNewMap();
         this.addMap(newMap);
-        this.curMap++;
+        this.curMapIndex++;
         this.setupPlayer();
         newMap.print();
     };
 
+    /**
+     * Runs the setup for the Player
+     */
     GameDungeon.prototype.setupPlayer = function () {
         this.updatePlayerLocation();
         this.player.setDungeonContext(this);
@@ -65,10 +68,11 @@ define(['MapFactory'], function (MapFactory) {
      * The Player has ascended a flight of stairs
      */
     GameDungeon.prototype.playerMovedUp = function () {
-        if(this.curMap - 1 >= 0) {
-            this.curMap--;
+        // If you're not on the top level
+        if(this.curMapIndex - 1 >= 0) {
+            this.curMapIndex--;
             this.updatePlayerLocation();
-            this.printCurrentMap();
+            this.player.setLocation(this.getCurrentMap().getDownStair().location);
             return true;
         }
         return false;
@@ -78,10 +82,21 @@ define(['MapFactory'], function (MapFactory) {
      * The Player has descended a flight of stairs
      */
     GameDungeon.prototype.playerMovedDown = function () {
-        this.addMap(this.getNewMap());
-        this.curMap++;
+        var newMap = this.playerIsOnLowestDiscoveredLevel();
+        this.curMapIndex++;
+        if(newMap) {
+            this.addMap(this.getNewMap());
+        }
         this.updatePlayerLocation();
         return true;
+    };
+
+    /**
+     * Returns whether the Player is on the lowest discovered level
+     * @returns {boolean}
+     */
+    GameDungeon.prototype.playerIsOnLowestDiscoveredLevel = function () {
+        return (this.curMapIndex === this.maps.length - 1);
     };
 
     /**
@@ -96,7 +111,8 @@ define(['MapFactory'], function (MapFactory) {
      * @returns {GameMap}
      */
     GameDungeon.prototype.getCurrentMap = function () {
-        return this.maps[this.curMap];
+        console.log(this.maps, this.curMapIndex);
+        return this.maps[this.curMapIndex];
     };
 
     /**
@@ -104,7 +120,7 @@ define(['MapFactory'], function (MapFactory) {
      * @returns {GameMap}
      */
     GameDungeon.prototype.getNewMap = function () {
-        return this.mapFactory.getRandomMap(2);
+        return this.mapFactory.getRandomMap(5);
     };
 
     /**
@@ -126,8 +142,13 @@ define(['MapFactory'], function (MapFactory) {
         if(oldIndex >= 0) {
             var newMap = this.maps[newIndex];
             var oldMap = this.maps[oldIndex];
-        }
 
+            var newStair = newMap.getUpStair();
+            var oldStair = oldMap.getDownStair();
+
+            newStair.link = oldStair;
+            oldStair.link = newStair;
+        }
     };
 
     return GameDungeon;

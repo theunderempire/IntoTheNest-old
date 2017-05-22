@@ -1,36 +1,36 @@
 requirejs.config({
     baseUrl: '../src/',
     paths: {
-        Chest: 'Map/Tile/Openable/Chest/Chest',
+        Chest: 'Dungeon/Map/Tile/Openable/Chest/Chest',
         Directions: 'InputHandler/Commands/directions',
-        Door: 'Map/Tile/Openable/Door/Door',
-        Dungeon: 'Map/Dungeon',
-        Feature: 'Map/Feature/Feature',
-        Hallway: 'Map/Feature/Hallway/Hallway',
+        Door: 'Dungeon/Map/Tile/Openable/Door/Door',
+        GameDungeon: 'Dungeon/GameDungeon',
+        Feature: 'Dungeon/Map/Feature/Feature',
+        Hallway: 'Dungeon/Map/Feature/Hallway/Hallway',
         InputHandler: 'InputHandler/InputHandler',
-        GameMap: 'Map/GameMap',
-        MapFactory: 'Map/MapFactory',
-        Openable: 'Map/Tile/Openable/Openable',
+        GameMap: 'Dungeon/Map/GameMap',
+        MapFactory: 'Dungeon/Map/MapFactory',
+        Openable: 'Dungeon/Map/Tile/Openable/Openable',
         Openables: 'InputHandler/Commands/openables',
-        Pathfinder: 'Map/Pathfinder/Pathfinder',
+        Pathfinder: 'Dungeon/Map/Pathfinder/Pathfinder',
         Player: 'Player/Player',
         PlayerCommands: 'InputHandler/Commands/playerCommands',
         PlayerCommandDelegator: 'InputHandler/Delegators/PlayerCommandDelegator',
         ResponseFactory: 'InputHandler/ResponseFactory',
-        Room: 'Map/Feature/Room/Room',
-        Staircase: 'Map/Tile/Staircase/Staircase',
-        Tile: 'Map/Tile/Tile',
-        TileFactory: 'Map/Tile/TileFactory',
-        TileType: 'Map/Tile/TileType',
-        TileTypes: 'Map/Tile/tileTypes',
-        UnitJS: '../../../node_modules/unit.js/browser/dist/unit',
+        Room: 'Dungeon/Map/Feature/Room/Room',
+        Staircase: 'Dungeon/Map/Tile/Staircase/Staircase',
+        Tests: 'Tests/',
+        Tile: 'Dungeon/Map/Tile/Tile',
+        TileFactory: 'Dungeon/Map/Tile/TileFactory',
+        TileType: 'Dungeon/Map/Tile/TileType',
+        TileTypes: 'Dungeon/Map/Tile/tileTypes',
         Utilities: 'Utilities/Utilities',
-        VisitedMap: 'Map/Pathfinder/VisitedMap/VisitedMap'
+        VisitedMap: 'Dungeon/Map/Pathfinder/VisitedMap/VisitedMap'
     }
 });
 require([
-    'Map/Pathfinder/Pathfinder.spec.js',
-    'Map/MapFactory.spec.js',
+    'Dungeon/Map/Pathfinder/Pathfinder.spec.js',
+    'Dungeon/Map/MapFactory.spec.js',
     'Player/Player.spec.js'
     ], function() {
     if (window.mochaPhantomJS) {

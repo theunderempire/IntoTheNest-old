@@ -67,12 +67,24 @@ define(['Directions','TileTypes'], function (Directions,TileTypes) {
     };
 
     /**
-     * Returns the location of the up stair on this map
+     * Returns the up stair on this map or a 0,0 location
      * @returns {{number}}
      */
     GameMap.prototype.getUpStair = function () {
         if(this.stairs.length) {
             return this.stairs[0];
+        } else {
+            return {location: {x:0, y:0}};
+        }
+    };
+
+    /**
+     * Returns the down stair on this map or a 0,0 location
+     * @returns {*}
+     */
+    GameMap.prototype.getDownStair = function () {
+        if(this.stairs.length) {
+            return this.stairs[1];
         } else {
             return {location: {x:0, y:0}};
         }
