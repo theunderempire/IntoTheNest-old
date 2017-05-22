@@ -1,7 +1,7 @@
 /**
  * @module _tileTypes
  */
-define(['Map/Tile/TileType'], function(TileType) {
+define(['TileType'], function(TileType) {
     /**
      * An object containing the different TileTypes
      * @alias module:_tileTypes

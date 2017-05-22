@@ -1,7 +1,7 @@
 /**
  * @module IntoTheNest
  */
-define(['Dungeon', 'InputHandler', 'MapFactory', 'Player'], function (Dungeon, InputHandler, MapFactory, Player) {
+define(['GameDungeon', 'InputHandler', 'MapFactory', 'Player'], function (Dungeon, InputHandler, MapFactory, Player) {
     /**
      * The main game container
      * @alias module:IntoTheNest

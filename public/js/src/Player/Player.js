@@ -29,7 +29,7 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
 
         /**
          * The context for the dungeon for callbacks
-         * @type {Dungeon}
+         * @type {GameDungeon}
          */
         this.dungeonContext = null;
 
@@ -233,11 +233,9 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
      */
     Player.prototype.checkSpecialTiles = function (location) {
         if(this.tileIsDownStair(location)) {
-            console.log('down');
             this.moveDownStairAction();
             return true;
         } else if(this.tileIsUpStair(location)) {
-            console.log('up');
             this.moveUpStairAction();
             return true;
         }

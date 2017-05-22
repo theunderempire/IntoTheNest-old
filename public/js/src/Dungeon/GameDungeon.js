@@ -1,12 +1,12 @@
 /**
- * @module Dungeon
+ * @module GameDungeon
  */
 define(['MapFactory'], function (MapFactory) {
     /**
      * The collection of GameMaps
      * @constructor
      */
-    var Dungeon = function (player) {
+    var GameDungeon = function (player) {
         /**
          * Generates GameMaps
          * @type {MapFactory}
@@ -37,7 +37,7 @@ define(['MapFactory'], function (MapFactory) {
     /**
      * Initialization
      */
-    Dungeon.prototype.init = function () {
+    GameDungeon.prototype.init = function () {
         var newMap = this.getNewMap();
         this.addMap(newMap);
         this.curMap++;
@@ -45,7 +45,7 @@ define(['MapFactory'], function (MapFactory) {
         newMap.print();
     };
 
-    Dungeon.prototype.setupPlayer = function () {
+    GameDungeon.prototype.setupPlayer = function () {
         this.updatePlayerLocation();
         this.player.setDungeonContext(this);
         this.player.setDownStairCallback(this.playerMovedDown);
@@ -55,7 +55,7 @@ define(['MapFactory'], function (MapFactory) {
     /**
      * Tells the current GameMap what the Player object is, and tells the Player what maps it is on
      */
-    Dungeon.prototype.updatePlayerLocation = function () {
+    GameDungeon.prototype.updatePlayerLocation = function () {
         var currentMap = this.getCurrentMap();
         this.player.setMap(currentMap);
         currentMap.setPlayer(this.player);
@@ -64,7 +64,7 @@ define(['MapFactory'], function (MapFactory) {
     /**
      * The Player has ascended a flight of stairs
      */
-    Dungeon.prototype.playerMovedUp = function () {
+    GameDungeon.prototype.playerMovedUp = function () {
         if(this.curMap - 1 >= 0) {
             this.curMap--;
             this.updatePlayerLocation();
@@ -77,7 +77,7 @@ define(['MapFactory'], function (MapFactory) {
     /**
      * The Player has descended a flight of stairs
      */
-    Dungeon.prototype.playerMovedDown = function () {
+    GameDungeon.prototype.playerMovedDown = function () {
         this.addMap(this.getNewMap());
         this.curMap++;
         this.updatePlayerLocation();
@@ -87,7 +87,7 @@ define(['MapFactory'], function (MapFactory) {
     /**
      * Prints the current GameMap
      */
-    Dungeon.prototype.printCurrentMap = function () {
+    GameDungeon.prototype.printCurrentMap = function () {
         this.getCurrentMap().print();
     };
 
@@ -95,7 +95,7 @@ define(['MapFactory'], function (MapFactory) {
      * Returns the current GameMap
      * @returns {GameMap}
      */
-    Dungeon.prototype.getCurrentMap = function () {
+    GameDungeon.prototype.getCurrentMap = function () {
         return this.maps[this.curMap];
     };
 
@@ -103,7 +103,7 @@ define(['MapFactory'], function (MapFactory) {
      * Creates a new GameMap
      * @returns {GameMap}
      */
-    Dungeon.prototype.getNewMap = function () {
+    GameDungeon.prototype.getNewMap = function () {
         return this.mapFactory.getRandomMap(2);
     };
 
@@ -111,7 +111,7 @@ define(['MapFactory'], function (MapFactory) {
      * Adds a new GameMap to this.maps
      * @param map {GameMap}
      */
-    Dungeon.prototype.addMap = function (map) {
+    GameDungeon.prototype.addMap = function (map) {
         this.maps.push(map);
         this.linkStairs();
     };
@@ -119,7 +119,7 @@ define(['MapFactory'], function (MapFactory) {
     /**
      * Links a Down Staircase on the current level with the Up Staircase on the newest level
      */
-    Dungeon.prototype.linkStairs = function () {
+    GameDungeon.prototype.linkStairs = function () {
         var newIndex = this.maps.length - 1;
         var oldIndex = newIndex - 1;
 
@@ -130,5 +130,5 @@ define(['MapFactory'], function (MapFactory) {
 
     };
 
-    return Dungeon;
+    return GameDungeon;
 });
