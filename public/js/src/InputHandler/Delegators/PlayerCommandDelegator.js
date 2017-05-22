@@ -63,26 +63,11 @@ define([], function () {
     PlayerDelegator.prototype.move = function (args, dir, fnName) {
         if (this.correctNumberOfArgs(1, args)) {
             var moved = this.player[fnName]();
-            //this.resultMessage = this.printMoveResponse(dir, moved);
             this.resultMessage = this.player.getResultMessage();
             return moved;
         } else {
             this.resultMessage = this.ERR_NUM_ARGS;
             return false;
-        }
-    };
-
-    /**
-     *
-     * @param dir - a string with the direction in which the move was attempted
-     * @param moved - whether it was successful or not
-     * @returns {string}
-     */
-    PlayerDelegator.prototype.printMoveResponse = function (dir, moved) {
-        if(moved) {
-            return 'You were able to move '+ dir +' 1 tile.';
-        } else {
-            return this.MOVE_FAIL + this.player.getResultMessage();
         }
     };
 

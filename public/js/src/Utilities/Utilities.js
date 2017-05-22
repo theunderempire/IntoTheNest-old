@@ -44,6 +44,16 @@ define([], function () {
     Utilities.prototype.testWithProbability = function (probability) {
         return this.generateRandomNumber(0,1) <= probability;
     };
+
+    /**
+     * Returns a random entry in an array
+     * @param array
+     * @returns {*}
+     */
+    Utilities.prototype.getRandomEntryFromArray = function (array) {
+        var index = this.generateRandomNumber(0, array.length-1);
+        return array[index];
+    };
     
     return new Utilities();
 });

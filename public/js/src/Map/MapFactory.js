@@ -45,6 +45,10 @@ define(
              */
             this.rooms = [];
 
+            /**
+             * An array of the stairs in the GameMap
+             * @type {Array}
+             */
             this.stairs = [];
 
             /**
@@ -69,7 +73,6 @@ define(
          */
         MapFactory.prototype.getRandomMap = function (rooms) {
             this.numberOfRooms = rooms;
-
             this.getBlankMap();
             this.generateRooms();
             this.placeStairs();
@@ -80,6 +83,9 @@ define(
             return newMap;
         };
 
+        /**
+         * Resets the factory to generate another map
+         */
         MapFactory.prototype.reset = function () {
             this.map = null;
             this.numberOfRooms = null;
@@ -165,6 +171,9 @@ define(
             return (((room.width + location.x) < this.maxX) && ((room.height + location.y) < this.maxY));
         };
 
+        /**
+         * Generates numberOfRooms Rooms
+         */
         MapFactory.prototype.generateRooms = function () {
             for (var i = 0; i < this.numberOfRooms; i++) {
                 var room;
@@ -285,25 +294,14 @@ define(
         };
 
         /**
-		 * Returns a random entry in an array
-		 * @TODO: can be moved to Utilities
-         * @param array
-         * @returns {*}
-         */
-        MapFactory.prototype.getRandomEntryFromArray = function (array) {
-            var index = Utilities.generateRandomNumber(0, array.length-1);
-            return array[index];
-        };
-
-        /**
          * Places one up stair and one down stair in a room on the map
          */
         MapFactory.prototype.placeStairs = function () {
             var subRooms = this.rooms.slice(0);
-            var startRoom = this.getRandomEntryFromArray(subRooms);
+            var startRoom = Utilities.getRandomEntryFromArray(subRooms);
             var index = subRooms.indexOf(startRoom);
             subRooms.splice(index, 1);
-            var endRoom = this.getRandomEntryFromArray(subRooms);
+            var endRoom = Utilities.getRandomEntryFromArray(subRooms);
             var upStair = startRoom.addUpStaircase();
             this.stairs.push(this.map[upStair.location.y][upStair.location.x]);
             this.placeFeature(startRoom);

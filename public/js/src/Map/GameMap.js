@@ -85,7 +85,27 @@ define(['Directions','TileTypes'], function (Directions,TileTypes) {
      */
     GameMap.prototype.tileIsDownStair = function (location) {
         var tile = this.tiles[location.y][location.x];
-        return tile.getType() === TileTypes.StairsDown;
+        return this.tileIsOfType(tile, TileTypes.StairsDown);
+    };
+
+    /**
+     * Returns whether the tile is a StairsUp Tile or not
+     * @param location
+     * @returns {boolean}
+     */
+    GameMap.prototype.tileIsUpStair = function (location) {
+        var tile = this.tiles[location.y][location.x];
+        return this.tileIsOfType(tile, TileTypes.StairsUp);
+    };
+
+    /**
+     * Generic checker to see if a tile is of a type
+     * @param tile
+     * @param type
+     * @returns {boolean}
+     */
+    GameMap.prototype.tileIsOfType = function (tile, type) {
+        return tile.getType() === type;
     };
 
     /**
@@ -108,6 +128,12 @@ define(['Directions','TileTypes'], function (Directions,TileTypes) {
         }
     };
 
+    /**
+     * Returns a tile from a passed direction
+     * @param location
+     * @param direction
+     * @returns {Tile}
+     */
     GameMap.prototype.getTileFromDirection = function (location, direction) {
         var change = {
             x: location.x,

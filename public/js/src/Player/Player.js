@@ -28,12 +28,22 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
         this.map = null;
 
         /**
+         * The context for the dungeon for callbacks
+         * @type {Dungeon}
+         */
+        this.dungeonContext = null;
+
+        /**
          * Called to move down a set of stairs
          * @type {Function}
          */
         this.moveDownStairs = null;
 
-        this.dungeonContext = null;
+        /**
+         * Called to move up a set of stairs
+         * @type {Function}
+         */
+        this.moveUpStairs = null;
     };
 
     /**
@@ -46,6 +56,8 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
     var TYPE_UNOPENABLE = 'Object type passed cannot be opened.';
     var TYPE_UNCLOSABLE = 'Object type passed cannot be closed.';
     var MOVED_DOWN_STAIRS = 'You have gone down a staircase to the next level.';
+    var MOVED_UP_STAIRS = 'You have gone up a staircase to the previous level.';
+    var CANNOT_MOVE_UP_STAIRS = 'These stairs lead back to the surface. I must not run away.';
 
     /**
      * Gets the most recent player action failure string, clears it, then returns it
@@ -75,9 +87,28 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
         this.map = map;
     };
 
-    Player.prototype.setDownStairCallback = function (callback, ctx) {
-        this.moveDownStairs = callback;
+    /**
+     * Sets the context for the Dungeon, allowing the Player to call Dungeon callbacks
+     * @param ctx
+     */
+    Player.prototype.setDungeonContext = function (ctx) {
         this.dungeonContext = ctx;
+    };
+
+    /**
+     * Sets the callback for the Player moving down a Staircase
+     * @param callback
+     */
+    Player.prototype.setDownStairCallback = function (callback) {
+        this.moveDownStairs = callback;
+    };
+
+    /**
+     * Sets the callback for the Player moving up a Staircase
+     * @param callback
+     */
+    Player.prototype.setUpStairCallback = function (callback) {
+        this.moveUpStairs = callback;
     };
 
     /**
@@ -89,8 +120,22 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
         return this.map.tileIsPassable(location);
     };
 
+    /**
+     * Returns true if the Tile is a StairsDown Tile
+     * @param location
+     * @returns {*}
+     */
     Player.prototype.tileIsDownStair = function (location) {
         return this.map.tileIsDownStair(location);
+    };
+
+    /**
+     * Returns true if the Tile is a StairsUp Tile
+     * @param location
+     * @returns {*}
+     */
+    Player.prototype.tileIsUpStair = function (location) {
+        return this.map.tileIsUpStair(location);
     };
 
     /**
@@ -181,13 +226,41 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
         }
     };
 
+    /**
+     * Checks the player's location for special properties
+     * @param location
+     * @returns {boolean}
+     */
     Player.prototype.checkSpecialTiles = function (location) {
         if(this.tileIsDownStair(location)) {
-            this.moveDownStairs.call(this.dungeonContext);
-            this.resultsMessage = MOVED_DOWN_STAIRS;
+            console.log('down');
+            this.moveDownStairAction();
+            return true;
+        } else if(this.tileIsUpStair(location)) {
+            console.log('up');
+            this.moveUpStairAction();
             return true;
         }
         return false;
+    };
+
+    /**
+     * Calls the moveDownStairs callback and sets the result message
+     */
+    Player.prototype.moveDownStairAction = function () {
+        this.moveDownStairs.call(this.dungeonContext);
+        this.resultsMessage = MOVED_DOWN_STAIRS;
+    };
+
+    /**
+     * Calls the moveUpStairs callback and sets the result message
+     */
+    Player.prototype.moveUpStairAction = function () {
+        if(this.moveUpStairs.call(this.dungeonContext)) {
+            this.resultsMessage = MOVED_UP_STAIRS;
+        } else {
+            this.resultsMessage = CANNOT_MOVE_UP_STAIRS;
+        }
     };
 
     /**
