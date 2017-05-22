@@ -45,6 +45,7 @@ define(['GameDungeon', 'InputHandler', 'MapFactory', 'Player'], function (Dungeo
          */
         this.init = function () {
             this.InputHandler = new InputHandler(player, writeToOutput);
+            dungeon.printCurrentMap();
         };
 
         /**
