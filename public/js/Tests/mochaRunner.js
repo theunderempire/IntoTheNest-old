@@ -29,6 +29,7 @@ requirejs.config({
     }
 });
 require([
+    'Dungeon/GameDungeon.spec.js',
     'Dungeon/Map/Pathfinder/Pathfinder.spec.js',
     'Dungeon/Map/MapFactory.spec.js',
     'Player/Player.spec.js'

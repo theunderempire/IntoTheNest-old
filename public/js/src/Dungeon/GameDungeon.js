@@ -42,7 +42,6 @@ define(['MapFactory'], function (MapFactory) {
         this.addMap(newMap);
         this.curMapIndex++;
         this.setupPlayer();
-        newMap.print();
     };
 
     /**
@@ -111,7 +110,6 @@ define(['MapFactory'], function (MapFactory) {
      * @returns {GameMap}
      */
     GameDungeon.prototype.getCurrentMap = function () {
-        console.log(this.maps, this.curMapIndex);
         return this.maps[this.curMapIndex];
     };
 

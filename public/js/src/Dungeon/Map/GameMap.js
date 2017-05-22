@@ -28,7 +28,7 @@ define(['Directions','TileTypes'], function (Directions,TileTypes) {
         this.player = null;
 
         /**
-         * Holds references to the stair tiles
+         * Holds references to the stair tiles, should hold 2 stairs. StairsDown, then StairsUp
          * @type {Array.Staircase}
          */
         this.stairs = stairs;
@@ -63,7 +63,8 @@ define(['Directions','TileTypes'], function (Directions,TileTypes) {
      */
     GameMap.prototype.setPlayer = function (player) {
         this.player = player;
-        player.setLocation(this.getUpStair().location);
+        var stair = this.getUpStair()
+        player.setLocation(stair.location);
     };
 
     /**
