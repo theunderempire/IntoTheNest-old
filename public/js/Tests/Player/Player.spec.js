@@ -102,7 +102,7 @@ define([
                 tileFactory.getDoorTile(0,9)
             ]
         ];
-        var testMap = new GameMap(testTiles[0].length, testTiles.length, testTiles, []);
+        var testMap = new GameMap(testTiles[0].length, testTiles.length, testTiles, [], []);
         var player = new Player();
         var delegator = new PlayerCommandDelegator(player);
         testMap.setPlayer(player);

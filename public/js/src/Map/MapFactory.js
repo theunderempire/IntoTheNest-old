@@ -45,6 +45,8 @@ define(
              */
             this.rooms = [];
 
+            this.stairs = [];
+
             /**
              * The min and max dimensions of the GameMap
              * @type {number}
@@ -73,7 +75,16 @@ define(
             this.placeStairs();
             this.generateHallways();
             this.updateBlankTiles();
-            return this.createMap();
+            var newMap = this.createMap();
+            this.reset();
+            return newMap;
+        };
+
+        MapFactory.prototype.reset = function () {
+            this.map = null;
+            this.numberOfRooms = null;
+            this.rooms = [];
+            this.stairs = [];
         };
 
         /**
@@ -81,7 +92,7 @@ define(
          * @returns {GameMap}
          */
         MapFactory.prototype.createMap = function () {
-            return new GameMap(this.width, this.height, this.map, this.rooms);
+            return new GameMap(this.width, this.height, this.map, this.rooms, this.stairs);
         };
 
         /**
@@ -105,7 +116,7 @@ define(
          */
         MapFactory.prototype.getBlankMap = function () {
             this.getBlankMapTiles();
-            return new GameMap(this.width, this.height, this.map, 0);
+            return new GameMap(this.width, this.height, this.map, 0, []);
         };
 
         /**
@@ -293,9 +304,11 @@ define(
             var index = subRooms.indexOf(startRoom);
             subRooms.splice(index, 1);
             var endRoom = this.getRandomEntryFromArray(subRooms);
-            startRoom.addUpStaircase();
+            var upStair = startRoom.addUpStaircase();
+            this.stairs.push(this.map[upStair.location.y][upStair.location.x]);
             this.placeFeature(startRoom);
-            endRoom.addDownStaircase();
+            var downStair = endRoom.addDownStaircase();
+            this.stairs.push(this.map[downStair.location.y][downStair.location.x]);
             this.placeFeature(endRoom);
         };
 

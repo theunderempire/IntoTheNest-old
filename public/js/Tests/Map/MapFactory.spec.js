@@ -1,5 +1,5 @@
 define(['MapFactory', 'Player'], function (MapFactory, Player) {
-    describe('Map Generator', function () {
+    describe('Map Factory', function () {
         for(var i = 2; i < 10; i++) {
             generatorTest(i);
         }

@@ -63,7 +63,8 @@ define([], function () {
     PlayerDelegator.prototype.move = function (args, dir, fnName) {
         if (this.correctNumberOfArgs(1, args)) {
             var moved = this.player[fnName]();
-            this.resultMessage = this.printMoveResponse(dir, moved);
+            //this.resultMessage = this.printMoveResponse(dir, moved);
+            this.resultMessage = this.player.getResultMessage();
             return moved;
         } else {
             this.resultMessage = this.ERR_NUM_ARGS;

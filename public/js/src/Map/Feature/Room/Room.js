@@ -360,22 +360,26 @@ define([
 
     /**
      * Adds an up staircase to this room. Location must be de-globalized because this happens after room generation
+     * @returns {Staircase}
      */
     Room.prototype.addUpStaircase = function () {
         var tile = this.getRandomFloorTile();
         var stair = this.tileFactory.getUpStair(tile.location.y, tile.location.x);
         this.staircases.push(stair);
         this.replaceRoomTileGlobal(tile, stair);
+        return stair;
     };
 
     /**
      * Adds a down staircase to this room. Location must be de-globalized because this happens after room generation
+     * @returns {Staircase}
      */
     Room.prototype.addDownStaircase = function () {
         var tile = this.getRandomFloorTile();
         var stair = this.tileFactory.getDownStair(tile.location.y, tile.location.x);
         this.staircases.push(stair);
         this.replaceRoomTileGlobal(tile, stair);
+        return stair;
     };
 
     /**

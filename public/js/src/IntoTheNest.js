@@ -1,7 +1,7 @@
 /**
  * @module IntoTheNest
  */
-define(['InputHandler', 'MapFactory', 'Player'], function (InputHandler, MapFactory, Player) {
+define(['Dungeon', 'InputHandler', 'MapFactory', 'Player'], function (Dungeon, InputHandler, MapFactory, Player) {
     /**
      * The main game container
      * @alias module:IntoTheNest
@@ -30,22 +30,21 @@ define(['InputHandler', 'MapFactory', 'Player'], function (InputHandler, MapFact
         var $outputContainer = $($outputDisplay).parent();
 
         /**
-         * The current, active map
-         * @todo: will probably be a reference to a GameMap in an array of maps
-         * @type {null}
+         * @type {Player}
          */
-        var curMap = null;
+        var player = new Player();
+
+        /**
+         * Collection of maps for this game
+         * @type {Dungeon}
+         */
+        var dungeon = new Dungeon(player);
 
         /**
          * Initialization method
          */
         this.init = function () {
-            curMap = mapFactory.getRandomMap(5);
-            var player = new Player();
-            player.setMap(curMap);
             this.InputHandler = new InputHandler(player, writeToOutput);
-            curMap.setPlayer(player);
-            curMap.print();
         };
 
         /**
@@ -55,7 +54,8 @@ define(['InputHandler', 'MapFactory', 'Player'], function (InputHandler, MapFact
             var value = $inputSource.val().toLowerCase().split(' ');
             this.InputHandler.submitInput(value);
             clearInputField();
-            curMap.print();
+            dungeon.printCurrentMap();
+
         };
 
         /**

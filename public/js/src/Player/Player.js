@@ -26,6 +26,14 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
          * @type {GameMap | null}
          */
         this.map = null;
+
+        /**
+         * Called to move down a set of stairs
+         * @type {Function}
+         */
+        this.moveDownStairs = null;
+
+        this.dungeonContext = null;
     };
 
     /**
@@ -37,6 +45,7 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
     var MULTIPLE_OPENABLES = 'More than one openable object nearby. Please specify a type, direction, or both.';
     var TYPE_UNOPENABLE = 'Object type passed cannot be opened.';
     var TYPE_UNCLOSABLE = 'Object type passed cannot be closed.';
+    var MOVED_DOWN_STAIRS = 'You have gone down a staircase to the next level.';
 
     /**
      * Gets the most recent player action failure string, clears it, then returns it
@@ -66,6 +75,11 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
         this.map = map;
     };
 
+    Player.prototype.setDownStairCallback = function (callback, ctx) {
+        this.moveDownStairs = callback;
+        this.dungeonContext = ctx;
+    };
+
     /**
      * Returns true
      * @param location
@@ -73,6 +87,10 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
      */
     Player.prototype.tileIsPassable = function (location) {
         return this.map.tileIsPassable(location);
+    };
+
+    Player.prototype.tileIsDownStair = function (location) {
+        return this.map.tileIsDownStair(location);
     };
 
     /**
@@ -93,7 +111,7 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
             x: 0,
             y: -1
         };
-        return this.move(change);
+        return this.move(change, 'North');
     };
 
     /**
@@ -105,7 +123,7 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
             x: 1,
             y: 0
         };
-        return this.move(change);
+        return this.move(change, 'East');
     };
 
     /**
@@ -117,7 +135,7 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
             x: 0,
             y: 1
         };
-        return this.move(change);
+        return this.move(change, 'South');
     };
 
     /**
@@ -129,7 +147,7 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
             x: -1,
             y: 0
         };
-        return this.move(change);
+        return this.move(change, 'West');
     };
 
     /**
@@ -137,7 +155,7 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
      * @param change
      * @returns {*}
      */
-    Player.prototype.move = function (change) {
+    Player.prototype.move = function (change, directionString) {
         var newLocation = {
             x: this.location.x + change.x,
             y: this.location.y + change.y
@@ -146,6 +164,9 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
             if (this.tileIsPassable(newLocation)) {
                 // Tile exists and is passable
                 this.location = newLocation;
+                if(!this.checkSpecialTiles(newLocation)) {
+                    this.resultsMessage = 'You were able to move ' + directionString + ' by 1 tile.';
+                }
                 return true;
             } else {
                 // Tile is not passable
@@ -158,6 +179,15 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
             this.resultsMessage = 'being at the edge of the map.';
             return false;
         }
+    };
+
+    Player.prototype.checkSpecialTiles = function (location) {
+        if(this.tileIsDownStair(location)) {
+            this.moveDownStairs.call(this.dungeonContext);
+            this.resultsMessage = MOVED_DOWN_STAIRS;
+            return true;
+        }
+        return false;
     };
 
     /**

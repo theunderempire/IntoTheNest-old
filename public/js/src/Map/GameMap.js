@@ -11,9 +11,10 @@ define(['Directions','TileTypes'], function (Directions,TileTypes) {
      * @param height {number}
      * @param tiles {Array.Tile[]}
      * @param rooms {Room[]}
+     * @param stairs {Array.Staircase}
      * @constructor
      */
-    var GameMap = function (width, height, tiles, rooms) {
+    var GameMap = function (width, height, tiles, rooms, stairs) {
         /**
          * The height of the map
          * @type {number}
@@ -25,6 +26,12 @@ define(['Directions','TileTypes'], function (Directions,TileTypes) {
          * @type {null}
          */
         this.player = null;
+
+        /**
+         * Holds references to the stair tiles
+         * @type {Array.Staircase}
+         */
+        this.stairs = stairs;
 
         /**
          * Array of Rooms on the map
@@ -64,14 +71,21 @@ define(['Directions','TileTypes'], function (Directions,TileTypes) {
      * @returns {{number}}
      */
     GameMap.prototype.getUpStair = function () {
-        for (var i = 0; i < this.rooms.length; i++) {
-            for (var j = 0; j < this.rooms[i].staircases.length; j++) {
-                if(this.rooms[i].staircases[j].type === TileTypes.StairsUp) {
-                    return this.rooms[i].staircases[j];
-                }
-            }
+        if(this.stairs.length) {
+            return this.stairs[0];
+        } else {
+            return {location: {x:0, y:0}};
         }
-        return {location: {x:0, y:0}};
+    };
+
+    /**
+     * Returns whether the tile is a StairsDown Tile or not
+     * @param location
+     * @returns {boolean}
+     */
+    GameMap.prototype.tileIsDownStair = function (location) {
+        var tile = this.tiles[location.y][location.x];
+        return tile.getType() === TileTypes.StairsDown;
     };
 
     /**

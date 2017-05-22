@@ -4,6 +4,7 @@ requirejs.config({
         Chest: 'Map/Tile/Openable/Chest/Chest',
         Directions: 'InputHandler/Commands/directions',
         Door: 'Map/Tile/Openable/Door/Door',
+        Dungeon: 'Map/Dungeon',
         Feature: 'Map/Feature/Feature',
         Hallway: 'Map/Feature/Hallway/Hallway',
         InputHandler: 'InputHandler/InputHandler',
