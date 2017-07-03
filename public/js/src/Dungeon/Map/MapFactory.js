@@ -199,7 +199,7 @@ define(
         };
 
         /**
-		 * Returns true if a room at location is overlapping a pre-existing room
+         * Returns true if a room at location is overlapping a pre-existing room
          * @param room
          * @param location
          * @returns {boolean}
@@ -220,7 +220,7 @@ define(
         };
 
         /**
-		 * Places a Map Feature onto the GameMap
+         * Places a Map Feature onto the GameMap
          * @param feature
          */
         MapFactory.prototype.placeFeature = function (feature) {
@@ -239,7 +239,7 @@ define(
         };
 
         /**
-		 * Returns all doors on the GameMap
+         * Returns all doors on the GameMap
          * @returns {Array}
          */
         MapFactory.prototype.getAllDoors = function () {
@@ -252,7 +252,7 @@ define(
         };
 
         /**
-		 * Returns a function that returns false if the passed door is in theseDoors
+         * Returns a function that returns false if the passed door is in theseDoors
          * @param theseDoors
          * @returns {Function}
          */
