@@ -34,7 +34,12 @@ define([], function () {
      * @returns {string}
      */
     Tile.prototype.getSymbol = function () {
-        return this.type.symbol;
+        var symbolHTML = '<span class="';
+        for (var htmlClass in this.type.classes) {
+            symbolHTML += this.type.classes[htmlClass] + ' ';
+        }
+        symbolHTML += '">' + this.type.symbol + '</span>';
+        return symbolHTML;
     };
 
     /**

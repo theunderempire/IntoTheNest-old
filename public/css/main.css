@@ -23,8 +23,24 @@ body {
     vertical-align: top;
 }
 
+#map_display span.chest {
+    color: #e2ba26;
+}
+
+#map_display span.door {
+    color: #966d33;
+}
+
 #map_display span.player {
     color: #F00;
+}
+
+#map_display span.floor {
+    color: #DDDDDD;
+}
+
+#map_display span.wall {
+    color: #DDDDDD;
 }
 
 .response_container {
