@@ -205,11 +205,11 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
             x: this.location.x + change.x,
             y: this.location.y + change.y
         };
-        if(this.locationIsOnMap(newLocation)) {
+        if (this.locationIsOnMap(newLocation)) {
             if (this.tileIsPassable(newLocation)) {
                 // Tile exists and is passable
                 this.location = newLocation;
-                if(!this.checkSpecialTiles(newLocation)) {
+                if (!this.checkSpecialTiles(newLocation)) {
                     this.resultsMessage = 'You were able to move ' + directionString + ' by 1 tile.';
                 }
                 return true;
@@ -232,10 +232,10 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
      * @returns {boolean}
      */
     Player.prototype.checkSpecialTiles = function (location) {
-        if(this.tileIsDownStair(location)) {
+        if (this.tileIsDownStair(location)) {
             this.moveDownStairAction();
             return true;
-        } else if(this.tileIsUpStair(location)) {
+        } else if (this.tileIsUpStair(location)) {
             this.moveUpStairAction();
             return true;
         }
@@ -254,7 +254,7 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
      * Calls the moveUpStairs callback and sets the result message
      */
     Player.prototype.moveUpStairAction = function () {
-        if(this.moveUpStairs.call(this.dungeonContext)) {
+        if (this.moveUpStairs.call(this.dungeonContext)) {
             this.resultsMessage = MOVED_UP_STAIRS;
         } else {
             this.resultsMessage = CANNOT_MOVE_UP_STAIRS;
@@ -345,7 +345,7 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
      */
     function openableCheckFactory(actionName, failMessage, nextMethod) {
         return function (type, direction, adjacentOpenables) {
-            if(!adjacentOpenables.length) {
+            if (!adjacentOpenables.length) {
                 // If no openables adjacent
                 this.resultsMessage = failMessage;
                 return false;
@@ -369,13 +369,13 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
      */
     function openableCheckTypeFactory(actionName, multipleMsg, unopenableMsg) {
         return function (type, direction, adjacentOpenables) {
-            if(!type) {
+            if (!type) {
                 this.resultsMessage = multipleMsg;
                 return false;
             } else {
                 var filterFn = this.tileIsOfType(type);
                 adjacentOpenables = adjacentOpenables.filter(filterFn);
-                if(!adjacentOpenables.length) {
+                if (!adjacentOpenables.length) {
                     this.resultsMessage = 'There are no ' + type + 's to open.';
                     return false;
                 } else if (adjacentOpenables.length === 1) {
@@ -398,7 +398,7 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
     function openableCheckDirectionFactory(actionName) {
         return function (type, direction) {
             var tile = this.map.getTileFromDirection(this.location, direction);
-            if(tile && tile.isOpenable) {
+            if (tile && tile.isOpenable) {
                 var outcome = tile[actionName]();
                 this.resultsMessage = tile.getResultMessage();
                 return outcome;
@@ -428,7 +428,7 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
                 object = this.getArgumentIsOpenable(arg2);
             }
 
-            if(direction) {
+            if (direction) {
                 return this[directionMethod](object, direction);
             } else {
                 return this[generalMethod](object, direction, adjacentOpenables);

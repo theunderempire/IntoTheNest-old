@@ -54,7 +54,7 @@ define([
 		this.addToQueue(startTile);
 
 
-		if(this.breadthFirstSearch()) {
+		if (this.breadthFirstSearch()) {
 			var path = this.tracePath();
 			this.clearTiles();
 			return path;
@@ -67,7 +67,7 @@ define([
 	 */
 	Pathfinder.prototype.addToQueue = function (tile) {
 		this.setTileVisited(tile);
-		if(this.activeTile) {
+		if (this.activeTile) {
 			tile.previous = this.activeTile;
 			tile.pathLength = tile.previous.pathLength + 1;
 		}
@@ -175,11 +175,11 @@ define([
 		var pushTile;
 
 		for ( var location in locations ) {
-			if(locations.hasOwnProperty(location)) {
+			if (locations.hasOwnProperty(location)) {
                 thisLocation = locations[location];
 			}
-			if(this.locationIsOnMap(thisLocation) ) {
-				if(canBeVisited || (!canBeVisited && this.checkTile(thisLocation))) {
+			if (this.locationIsOnMap(thisLocation) ) {
+				if (canBeVisited || (!canBeVisited && this.checkTile(thisLocation))) {
 					pushTile = this.tiles[thisLocation.y][thisLocation.x];
 					walkableSurroundingTiles.push(pushTile);
 				}
@@ -251,7 +251,7 @@ define([
 		for (var count = 0; count < 50000; count++) {
 			this.activeTile = this.queue.shift();
 			if (this.activeTile) {
-				if(this.isEndTile(this.activeTile)) {
+				if (this.isEndTile(this.activeTile)) {
 					return true;
 				}
 				this.addTiles();

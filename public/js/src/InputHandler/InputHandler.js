@@ -31,7 +31,7 @@ define([
     * Handles input submissions
     */
     InputHandler.prototype.submitInput = function (input) {
-        if(this.isPlayerCommand(input[0])) {
+        if (this.isPlayerCommand(input[0])) {
             var success = this.playerDelegator[this.currentCommand](input);
             this.respond(this.playerDelegator.getResultMessage(), success);
         } else {

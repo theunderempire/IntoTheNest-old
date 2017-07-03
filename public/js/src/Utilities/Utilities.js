@@ -29,7 +29,7 @@ define([], function () {
 		var inputRegex = '^' + string + '$'
         for (property in object) {
             for(var option in object[property]) {
-                if(object[property][option].match(inputRegex)) {
+                if (object[property][option].match(inputRegex)) {
                     return property;
                 }
             }

@@ -26,7 +26,7 @@ define(['Tile'], function (Tile) {
      */
     Openable.prototype.actionFactory = function(newType, failMessage, successMessage) {
         return function() {
-            if(this.type === newType) {
+            if (this.type === newType) {
                 this.resultsMessage = failMessage;
                 return false;
             }

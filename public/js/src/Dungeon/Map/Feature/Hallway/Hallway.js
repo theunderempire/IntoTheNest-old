@@ -52,7 +52,7 @@ define([
     //     for (var i = 0; i < this.map.length; i++) {
     //         row = '';
     //         for (var j = 0; j < this.map[0].length; j++) {
-    //             if(this.tiles[i][j]) {
+    //             if (this.tiles[i][j]) {
     //                 row += this.tiles[i][j].getSymbol() + ' ';
     //             }
     //             else {

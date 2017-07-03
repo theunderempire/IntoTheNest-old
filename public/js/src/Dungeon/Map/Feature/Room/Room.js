@@ -151,7 +151,7 @@ define([
         for (var i = 0; i < this.height; i++) {
             this.tiles[i] = [];
             for (var j = 0; j < this.width; j++) {
-                if(this.isPerimeter(i,j)) {
+                if (this.isPerimeter(i,j)) {
                     this.tiles[i][j] = this.tileFactory.getBlankTile(i,j);
                 }
                 else if (this.isInnerPerimeter(i,j)) {
@@ -240,7 +240,7 @@ define([
         for (var i = 0; i < numDoors; i++) {
             index = Utilities.generateRandomNumber(0, edgeTiles.length-1);
             var thisTile = edgeTiles[index];
-            if(index < edgeTiles.length && !this.isCornerTile(thisTile) && !this.isDoorAdjacent(thisTile)) {
+            if (index < edgeTiles.length && !this.isCornerTile(thisTile) && !this.isDoorAdjacent(thisTile)) {
                 var door = this.tileFactory.getDoorTile(thisTile.location.y, thisTile.location.x);
                 this.replaceRoomTileLocal(thisTile, door);
                 this.doors.push(door);
@@ -259,7 +259,7 @@ define([
         var edgeTiles = [];
         for (var i = 0; i < this.height; i++) {
             for (var j = 0; j < this.width; j++) {
-                if(this.isInnerPerimeter(i,j)) {
+                if (this.isInnerPerimeter(i,j)) {
                     edgeTiles.push(this.tiles[i][j]);
                 }
             }
@@ -386,7 +386,7 @@ define([
      * If a chest is spawned, pick a tile and place it there
      */
     Room.prototype.placeChests = function () {
-        if(Utilities.testWithProbability(this.chestChance)) {
+        if (Utilities.testWithProbability(this.chestChance)) {
             var chestTile = this.getRandomFloorTile();
             var location = chestTile.location;
             this.tiles[location.y][location.x] = this.tileFactory.getChestTile(chestTile.location.y, chestTile.location.x);

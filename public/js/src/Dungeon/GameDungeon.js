@@ -68,7 +68,7 @@ define(['MapFactory'], function (MapFactory) {
      */
     GameDungeon.prototype.playerMovedUp = function () {
         // If you're not on the top level
-        if(this.curMapIndex - 1 >= 0) {
+        if (this.curMapIndex - 1 >= 0) {
             this.curMapIndex--;
             this.updatePlayerLocation();
             this.player.setLocation(this.getCurrentMap().getDownStair().location);
@@ -83,7 +83,7 @@ define(['MapFactory'], function (MapFactory) {
     GameDungeon.prototype.playerMovedDown = function () {
         var newMap = this.playerIsOnLowestDiscoveredLevel();
         this.curMapIndex++;
-        if(newMap) {
+        if (newMap) {
             this.addMap(this.getNewMap());
         }
         this.updatePlayerLocation();
@@ -137,7 +137,7 @@ define(['MapFactory'], function (MapFactory) {
         var newIndex = this.maps.length - 1;
         var oldIndex = newIndex - 1;
 
-        if(oldIndex >= 0) {
+        if (oldIndex >= 0) {
             var newMap = this.maps[newIndex];
             var oldMap = this.maps[oldIndex];
 

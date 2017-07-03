@@ -72,7 +72,7 @@ define(['Directions','TileTypes'], function (Directions,TileTypes) {
      * @returns {{number}}
      */
     GameMap.prototype.getUpStair = function () {
-        if(this.stairs.length) {
+        if (this.stairs.length) {
             return this.stairs[0];
         } else {
             return {location: {x:0, y:0}};
@@ -84,7 +84,7 @@ define(['Directions','TileTypes'], function (Directions,TileTypes) {
      * @returns {*}
      */
     GameMap.prototype.getDownStair = function () {
-        if(this.stairs.length) {
+        if (this.stairs.length) {
             return this.stairs[1];
         } else {
             return {location: {x:0, y:0}};
@@ -224,13 +224,13 @@ define(['Directions','TileTypes'], function (Directions,TileTypes) {
                 if (this.player.location.y === i && this.player.location.x === j) {
                     // The space where the Player is located
                     row += PLAYER_SYMBOL;
-                } else if(i !== -1 && j !== -1) {
+                } else if (i !== -1 && j !== -1) {
                     // Print Tile symbol
                     row += this.tiles[i][j].getSymbol() + SINGLE_SPACE;
                 } else if (j === -1 ) {
                     // If column legend
                     // If first location, leave space
-                    if(i === -1 ) {
+                    if (i === -1 ) {
                         row += DOUBLE_SPACE;
                     } else {
                         // Otherwise print the column number

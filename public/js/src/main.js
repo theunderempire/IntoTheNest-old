@@ -43,7 +43,7 @@ requirejs(['IntoTheNest'], function(IntoTheNest) {
 
 function registerEventListeners (ITN) {
     input.keypress(function (e) {
-        if(e.keyCode === 13) {
+        if (e.keyCode === 13) {
             var content = $(this).val();
             var response = ITN.input();
         }

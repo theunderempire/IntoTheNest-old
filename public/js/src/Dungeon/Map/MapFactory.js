@@ -131,7 +131,7 @@ define(
         MapFactory.prototype.updateBlankTiles = function () {
             for (var i = 0; i < this.height; i ++) {
                 for (var j = 0; j < this.width; j++) {
-                    if( this.map[i][j].getType() === TileTypes.Blank ) {
+                    if ( this.map[i][j].getType() === TileTypes.Blank ) {
                         this.map[i][j].setType(TileTypes.NaturalWall);
                     }
                 }
@@ -211,7 +211,7 @@ define(
                 var yPosition = location.y + i;
                 for (var j = 0; j < tiles[i].length; j++) {
                     var xPosition = location.x + j;
-                    if(this.isOverlappingTileType(this.map[yPosition][xPosition].getType())) {
+                    if (this.isOverlappingTileType(this.map[yPosition][xPosition].getType())) {
                         return true;
                     }
                 }
