@@ -216,9 +216,8 @@ define(['Directions','TileTypes'], function (Directions,TileTypes) {
     GameMap.prototype.print = function () {
         var mapHTML = '';
 
-        var PLAYER_SYMBOL = '<span class="player">!!</span>';
-        var SINGLE_SPACE = '&nbsp;';
-        var DOUBLE_SPACE = '&nbsp;&nbsp;';
+        var PLAYER_SYMBOL = '<span class="player">☺</span>';
+        var SINGLE_SPACE = '<span class="blank">&nbsp;</span>';
 
         var row;
         for(var i = -1; i < this.height; i++) {
@@ -230,22 +229,22 @@ define(['Directions','TileTypes'], function (Directions,TileTypes) {
                         row += PLAYER_SYMBOL;
                     } else if (i !== -1 && j !== -1) {
                         // Print Tile symbol
-                        row += this.tiles[i][j].getSymbol() + SINGLE_SPACE;
+                        row += this.tiles[i][j].getSymbol();
                     } else if (j === -1) {
                         // If column legend
                         // If first location, leave space
                         if (i === -1) {
-                            row += DOUBLE_SPACE;
+                            row += SINGLE_SPACE;
                         } else {
                             // Otherwise print the column number
-                            row += i % 10 + SINGLE_SPACE;
+                            row += i % 10;
                         }
                     } else {
                         // print row number
-                        row += j % 10 + SINGLE_SPACE;
+                        row += j % 10;
                     }
                 } else {
-                    row += DOUBLE_SPACE;
+                    row += SINGLE_SPACE;
                 }
             }
             mapHTML += row;
