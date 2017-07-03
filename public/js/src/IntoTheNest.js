@@ -7,7 +7,7 @@ define(['GameDungeon', 'InputHandler', 'MapFactory', 'Player'], function (Dungeo
      * @alias module:IntoTheNest
      * @constructor
      */
-    var IntoTheNest = function (input, output) {
+    var IntoTheNest = function (input, output, mapDisplay) {
         /**
          * @type {MapFactory}
          */
@@ -22,6 +22,12 @@ define(['GameDungeon', 'InputHandler', 'MapFactory', 'Player'], function (Dungeo
          * @type {{jQuery}}
          */
         var $outputDisplay = output;
+
+        /**
+         * The HTML map display section
+         * @type {{jQuery}}
+         */
+        var $mapDisplay = mapDisplay;
 
         /**
          * The container for the output list, needed to scroll to new response
@@ -45,7 +51,8 @@ define(['GameDungeon', 'InputHandler', 'MapFactory', 'Player'], function (Dungeo
          */
         this.init = function () {
             this.InputHandler = new InputHandler(player, writeToOutput);
-            dungeon.printCurrentMap();
+            updateMap(dungeon.printCurrentMap());
+            $inputSource.focus();
         };
 
         /**
@@ -55,8 +62,7 @@ define(['GameDungeon', 'InputHandler', 'MapFactory', 'Player'], function (Dungeo
             var value = $inputSource.val().toLowerCase().split(' ');
             this.InputHandler.submitInput(value);
             clearInputField();
-            dungeon.printCurrentMap();
-
+            updateMap(dungeon.printCurrentMap());
         };
 
         /**
@@ -77,9 +83,17 @@ define(['GameDungeon', 'InputHandler', 'MapFactory', 'Player'], function (Dungeo
          * Writes outputMsg to $outputDisplay
          * @param outputMsg
          */
-        function writeToOutput (outputMsg) {
+        function writeToOutput(outputMsg) {
             $outputDisplay.append(outputMsg);
             scrollResponseList();
+        }
+
+        /**
+         * Prints the visible map to the display
+         * @param mapDisplayString
+         */
+        function updateMap(mapDisplayString) {
+            $mapDisplay.html(mapDisplayString);
         }
     };
 

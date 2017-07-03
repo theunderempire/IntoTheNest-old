@@ -27,7 +27,7 @@ define(['TileType'], function(TileType) {
         StairsDown: new TileType('v', true, 'a downward staircase'),
         StairsUp: new TileType('^', true, 'an upward staircase'),
         Hallway: new TileType('H', true, 'a hallway'),
-        NaturalWall: new TileType(',', false, 'a natural stone wall'),
+        NaturalWall: new TileType('*', false, 'a natural stone wall'),
         Wall: new TileType('#', false, 'a smoothed stone wall')
     };
 

@@ -18,6 +18,7 @@ define([], function () {
             x: x,
             y: y
         };
+        this.isVisible = false;
     };
 
     /**
@@ -83,6 +84,39 @@ define([], function () {
             bottomLocation,
             leftLocation
         ];
+    };
+
+    /**
+     * Returns all 8 surrounding tiles
+     */
+    Tile.prototype.getSurroundingTiles = function () {
+        var surroundingTiles = this.getAdjacentTiles();
+
+        // Northwest
+        surroundingTiles.push({
+            x: this.location.x - 1,
+            y: this.location.y - 1
+        });
+
+        // Northeast
+        surroundingTiles.push({
+            x: this.location.x + 1,
+            y: this.location.y - 1
+        });
+
+        // Southwest
+        surroundingTiles.push({
+            x: this.location.x - 1,
+            y: this.location.y + 1
+        });
+
+        // Southeast
+        surroundingTiles.push({
+            x: this.location.x + 1,
+            y: this.location.y + 1
+        });
+
+        return surroundingTiles;
     };
 
     /**

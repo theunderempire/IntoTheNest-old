@@ -31,12 +31,14 @@ requirejs.config({
 
 var input;
 var output;
+var mapDisplay;
 
 requirejs(['IntoTheNest'], function(IntoTheNest) {
     input = $("#command");
     output = $("#response");
+    mapDisplay = $("#map_display");
 
-    var ITN = new IntoTheNest(input, output);
+    var ITN = new IntoTheNest(input, output, mapDisplay);
     registerEventListeners(ITN);
     ITN.init();
 });

@@ -77,6 +77,7 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
     Player.prototype.setLocation = function (location) {
         this.location.x = location.x;
         this.location.y = location.y;
+        this.revealTiles();
     };
 
     /**
@@ -205,11 +206,13 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
             x: this.location.x + change.x,
             y: this.location.y + change.y
         };
+
         if (this.locationIsOnMap(newLocation)) {
             if (this.tileIsPassable(newLocation)) {
                 // Tile exists and is passable
                 this.location = newLocation;
                 if (!this.checkSpecialTiles(newLocation)) {
+                    this.revealTiles();
                     this.resultsMessage = 'You were able to move ' + directionString + ' by 1 tile.';
                 }
                 return true;
@@ -270,6 +273,28 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
         return function (tile) {
             return tile.className === type;
         };
+    };
+
+    /**
+     * Marks tiles that are visible to the Player
+     */
+    Player.prototype.revealTiles = function () {
+        var thisTile = this.map.tiles[this.location.y][this.location.x];
+        thisTile.isVisible = true;
+        var surroundingTiles = thisTile.getSurroundingTiles();
+        for (var tile in surroundingTiles) {
+            this.revealTile(surroundingTiles[tile]);
+        }
+    };
+
+    /**
+     * If the tiles exists at the passed location, mark it visible
+     * @param location
+     */
+    Player.prototype.revealTile = function (location) {
+        if (this.map.tiles[location.y][location.x]) {
+            this.map.tiles[location.y][location.x].isVisible = true;
+        }
     };
 
     /**

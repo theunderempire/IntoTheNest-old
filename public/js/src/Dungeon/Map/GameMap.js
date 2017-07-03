@@ -63,7 +63,7 @@ define(['Directions','TileTypes'], function (Directions,TileTypes) {
      */
     GameMap.prototype.setPlayer = function (player) {
         this.player = player;
-        var stair = this.getUpStair()
+        var stair = this.getUpStair();
         player.setLocation(stair.location);
     };
 
@@ -211,39 +211,48 @@ define(['Directions','TileTypes'], function (Directions,TileTypes) {
 
     /**
      * Prints the game map to console
+     * @returns {string}
      */
     GameMap.prototype.print = function () {
-        var PLAYER_SYMBOL = '!!';
-        var SINGLE_SPACE = ' ';
-        var DOUBLE_SPACE = '  ';
+        var mapHTML = '';
+
+        var PLAYER_SYMBOL = '<span class="player">!!</span>';
+        var SINGLE_SPACE = '&nbsp;';
+        var DOUBLE_SPACE = '&nbsp;&nbsp;';
 
         var row;
         for(var i = -1; i < this.height; i++) {
             row = '';
             for(var j = -1; j < this.width; j++) {
-                if (this.player.location.y === i && this.player.location.x === j) {
-                    // The space where the Player is located
-                    row += PLAYER_SYMBOL;
-                } else if (i !== -1 && j !== -1) {
-                    // Print Tile symbol
-                    row += this.tiles[i][j].getSymbol() + SINGLE_SPACE;
-                } else if (j === -1 ) {
-                    // If column legend
-                    // If first location, leave space
-                    if (i === -1 ) {
-                        row += DOUBLE_SPACE;
+                if (i !== -1 && j !== -1 && this.tiles[i][j].isVisible) {
+                    if (this.player.location.y === i && this.player.location.x === j) {
+                        // The space where the Player is located
+                        row += PLAYER_SYMBOL;
+                    } else if (i !== -1 && j !== -1) {
+                        // Print Tile symbol
+                        row += this.tiles[i][j].getSymbol() + SINGLE_SPACE;
+                    } else if (j === -1) {
+                        // If column legend
+                        // If first location, leave space
+                        if (i === -1) {
+                            row += DOUBLE_SPACE;
+                        } else {
+                            // Otherwise print the column number
+                            row += i % 10 + SINGLE_SPACE;
+                        }
                     } else {
-                        // Otherwise print the column number
-                        row += i%10 + SINGLE_SPACE;
+                        // print row number
+                        row += j % 10 + SINGLE_SPACE;
                     }
                 } else {
-                    // print row number
-                    row += j%10 + SINGLE_SPACE;
+                    row += DOUBLE_SPACE;
                 }
             }
-            console.log(row);
+            mapHTML += row;
+            mapHTML += '<br>';
         }
-        console.log('');
+
+        return mapHTML;
     };
 
     return GameMap;

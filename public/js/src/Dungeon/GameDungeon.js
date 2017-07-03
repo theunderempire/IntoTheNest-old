@@ -100,9 +100,10 @@ define(['MapFactory'], function (MapFactory) {
 
     /**
      * Prints the current GameMap
+     * @returns {string}
      */
     GameDungeon.prototype.printCurrentMap = function () {
-        this.getCurrentMap().print();
+        return this.getCurrentMap().print();
     };
 
     /**
