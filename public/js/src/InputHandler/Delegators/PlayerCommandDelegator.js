@@ -1,7 +1,7 @@
 /**
  * @module PlayerCommandDelegator
  */
-define([], function () {
+define(['BaseCommandDelegator'], function (BaseCommandDelegator) {
     /**
      * Takes player commands and delegates them to the class that should handle them
      * @alias module:PlayerCommandDelegator
@@ -11,9 +11,12 @@ define([], function () {
     var PlayerDelegator = function (player) {
         this.player = player;
         this.MOVE_FAIL = 'You were unable to move due to ';
-        this.resultMessage = '';
         this.ERR_NUM_ARGS = 'An incorrect number of arguments was passed for this command';
+
+        BaseCommandDelegator.call(this);
     };
+
+    PlayerDelegator.prototype = Object.create(BaseCommandDelegator.prototype);
 
     // ===== Player movement ===== //
 
@@ -96,16 +99,6 @@ define([], function () {
     };
 
     // ===== /Player Actions ===== //
-
-    /**
-     * Clears then returns the current results message
-     * @returns {string}
-     */
-    PlayerDelegator.prototype.getResultMessage = function () {
-        var msg = this.resultMessage;
-        this.resultMessage = '';
-        return msg;
-    };
 
     /**
      * A simple method to make sure the expected number of arguments was passed in

@@ -1,6 +1,9 @@
 requirejs.config({
     baseUrl: 'public/js/src/',
     paths: {
+        BaseCommandDelegator: 'InputHandler/Delegators/BaseCommandDelegator',
+        ConsoleCommands: 'InputHandler/Commands/consoleCommands',
+        ConsoleCommandDelegator: 'InputHandler/Delegators/ConsoleCommandDelegator',
         Chest: 'Dungeon/Map/Tile/Openable/Chest/Chest',
         Directions: 'InputHandler/Commands/directions',
         Door: 'Dungeon/Map/Tile/Openable/Door/Door',
