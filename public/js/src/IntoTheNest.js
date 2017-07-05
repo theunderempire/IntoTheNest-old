@@ -1,7 +1,7 @@
 /**
  * @module IntoTheNest
  */
-define(['GameDungeon', 'InputHandler', 'MapFactory', 'Player'], function (Dungeon, InputHandler, MapFactory, Player) {
+define(['GameDungeon', 'InputHandler', 'MapFactory', 'Player'], function (GameDungeon, InputHandler, MapFactory, Player) {
     /**
      * The main game container
      * @alias module:IntoTheNest
@@ -42,9 +42,10 @@ define(['GameDungeon', 'InputHandler', 'MapFactory', 'Player'], function (Dungeo
 
         /**
          * Collection of maps for this game
-         * @type {Dungeon}
+         * @type {GameDungeon}
          */
-        var dungeon = new Dungeon(player);
+        var dungeon = new GameDungeon(player);
+        dungeon.init();
 
         /**
          * Initialization method

@@ -30,8 +30,6 @@ define(['MapFactory'], function (MapFactory) {
          * @type {Player}
          */
         this.player = player;
-
-        this.init();
     };
 
     /**
