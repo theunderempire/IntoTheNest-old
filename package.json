@@ -19,6 +19,7 @@
     "jsdoc": "^3.4.3",
     "mocha": "^3.2.0",
     "mocha-phantomjs": "^4.1.0",
+    "sinon": "^2.3.6",
     "unit.js": "^2.0.0"
   }
 }
