@@ -51,6 +51,8 @@ define(
              */
             this.stairs = [];
 
+            this.hallwaysGenerated = 0;
+
             /**
              * The min and max dimensions of the GameMap
              * @type {number}
@@ -72,14 +74,19 @@ define(
          * @returns {GameMap}
          */
         MapFactory.prototype.getRandomMap = function (rooms) {
-            this.numberOfRooms = rooms;
-            this.getBlankMap();
-            this.generateRooms();
-            this.placeStairs();
-            this.generateHallways();
-            this.updateBlankTiles();
-            var newMap = this.createMap();
-            this.reset();
+            var newMap = null;
+            if (rooms) {
+                this.numberOfRooms = rooms;
+                this.getBlankMap();
+                this.generateRooms();
+                this.placeStairs();
+                this.generateHallways();
+                this.updateBlankTiles();
+                newMap = this.createMap();
+                this.setBookKeepingValues(newMap);
+                this.reset();
+            }
+
             return newMap;
         };
 
@@ -289,12 +296,13 @@ define(
                     otherDoors.slice(randomDoorIndex);
                     hallway = new Hallway(theseDoors[j], endDoor, this.map);
                     this.placeFeature(hallway);
+                    this.hallwaysGenerated++;
                 }
             }
         };
 
         /**
-         * Places one up stair and one down stair in a room on the map
+         * Places one up stair and one down stair in different rooms on the map
          */
         MapFactory.prototype.placeStairs = function () {
             var subRooms = this.rooms.slice(0);
@@ -303,11 +311,19 @@ define(
             subRooms.splice(index, 1);
             var endRoom = Utilities.getRandomEntryFromArray(subRooms);
             var upStair = startRoom.addUpStaircase();
-            this.stairs.push(this.map[upStair.location.y][upStair.location.x]);
+            this.stairs.push(upStair);
             this.placeFeature(startRoom);
             var downStair = endRoom.addDownStaircase();
-            this.stairs.push(this.map[downStair.location.y][downStair.location.x]);
+            this.stairs.push(downStair);
             this.placeFeature(endRoom);
+        };
+
+        /**
+         * Sets the hallwaysGenerated value in the new map for testing purposes
+         * @param map
+         */
+        MapFactory.prototype.setBookKeepingValues = function (map) {
+            map.hallwaysGenerated = this.hallwaysGenerated;
         };
 
         return MapFactory;

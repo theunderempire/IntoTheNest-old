@@ -51,6 +51,12 @@ define(['Directions','TileTypes'], function (Directions,TileTypes) {
          */
         this.width = width;
 
+        /**
+         * The count of the number of hallways generated
+         * @type {number}
+         */
+        this.hallwaysGenerated = 0;
+
         this.DIRECTION_NORTH = 'North';
         this.DIRECTION_EAST = 'East';
         this.DIRECTION_SOUTH = 'South';
