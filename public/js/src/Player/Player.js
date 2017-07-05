@@ -212,6 +212,7 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
                 // Tile exists and is passable
                 this.location = newLocation;
                 if (!this.checkSpecialTiles(newLocation)) {
+                    this.map.setFog();
                     this.revealTiles();
                     this.resultsMessage = 'You were able to move ' + directionString + ' by 1 tile.';
                 }
@@ -292,8 +293,11 @@ define(['Directions','Openables', 'Utilities'], function (Directions, Openables,
      * @param location
      */
     Player.prototype.revealTile = function (location) {
-        if (this.map.tiles[location.y][location.x]) {
-            this.map.tiles[location.y][location.x].isVisible = true;
+        var thisTile = this.map.tiles[location.y][location.x];
+
+        if (thisTile) {
+            thisTile.isVisible = true;
+            thisTile.isFogged = false;
         }
     };
 

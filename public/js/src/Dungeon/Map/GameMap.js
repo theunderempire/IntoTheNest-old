@@ -209,6 +209,14 @@ define(['Directions','TileTypes'], function (Directions,TileTypes) {
         return (locY >= 0 && locY < this.height && locX >= 0 && locX < this.width);
     };
 
+    GameMap.prototype.setFog = function () {
+        for (var i = 0; i < this.tiles.length; i++) {
+            for (var j = 0; j < this.tiles[i].length; j++) {
+                this.tiles[i][j].isFogged = true;
+            }
+        }
+    };
+
     /**
      * Prints the game map to console
      * @returns {string}

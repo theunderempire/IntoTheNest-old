@@ -19,6 +19,7 @@ define([], function () {
             y: y
         };
         this.isVisible = false;
+        this.isFogged = true;
     };
 
     /**
@@ -37,6 +38,10 @@ define([], function () {
         var symbolHTML = '<span class="';
         for (var htmlClass in this.type.classes) {
             symbolHTML += this.type.classes[htmlClass] + ' ';
+        }
+
+        if (this.isFogged) {
+            symbolHTML += 'fogged';
         }
         symbolHTML += '">' + this.type.symbol + '</span>';
         return symbolHTML;
