@@ -31,10 +31,6 @@ body {
     text-align: center;
 }
 
-#map_display span.fogged:after {
-    content: '<div class="test"/>'
-}
-
 #map_display span.chest {
     color: #e2ba26;
 }
