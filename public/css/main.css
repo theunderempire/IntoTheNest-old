@@ -25,10 +25,14 @@ body {
 
 #map_display span {
     display: inline-block;
-    line-height: 25px;
-    min-height: 25px;
-    min-width: 25px;
+    line-height: 20px;
+    min-height: 20px;
+    min-width: 20px;
     text-align: center;
+}
+
+#map_display span.fogged:after {
+    content: '<div class="test"/>'
 }
 
 #map_display span.chest {
@@ -50,6 +54,7 @@ body {
 #map_display span.player {
     color: #F00;
     font-size: 16px;
+    line-height: 16px;
 }
 
 #map_display span.floor,
