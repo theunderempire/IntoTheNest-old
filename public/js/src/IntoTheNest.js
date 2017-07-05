@@ -84,8 +84,16 @@ define(['GameDungeon', 'InputHandler', 'MapFactory', 'Player'], function (Dungeo
          * @param outputMsg
          */
         function writeToOutput(outputMsg) {
-            $outputDisplay.append(outputMsg);
-            scrollResponseList();
+            if (outputMsg === '__CLEAR__') {
+                clearConsole();
+            } else {
+                $outputDisplay.append(outputMsg);
+                scrollResponseList();
+            }
+        }
+
+        function clearConsole() {
+            $outputDisplay.html('');
         }
 
         /**

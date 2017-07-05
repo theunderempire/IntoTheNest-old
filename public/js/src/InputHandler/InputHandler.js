@@ -40,7 +40,7 @@ define([
         var success;
 
         if (this.isConsoleCommand(command)) {
-            success = this.consoleDelegator.helpMessage();
+            success = this.consoleDelegator[this.currentCommand]();
             this.respond(this.consoleDelegator.getResultMessage(), success)
         } else if (this.isPlayerCommand(command)) {
             success = this.playerDelegator[this.currentCommand](input);
@@ -56,8 +56,13 @@ define([
      */
     InputHandler.prototype.respond = function (msg, success) {
         var msgType;
-        success ? msgType = this.SUCCESS_CLASS : msgType = this.ERROR_CLASS;
-        this.output(this.responseFactory.buildResponse(msg, msgType));
+
+        if(msg === '__CLEAR__') {
+            this.output(msg);
+        } else {
+            success ? msgType = this.SUCCESS_CLASS : msgType = this.ERROR_CLASS;
+            this.output(this.responseFactory.buildResponse(msg, msgType));
+        }
     };
 
     /**

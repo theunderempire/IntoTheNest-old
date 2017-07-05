@@ -32,22 +32,22 @@ requirejs.config({
     }
 });
 
-var input;
-var output;
-var mapDisplay;
+var $input;
+var $output;
+var $mapDisplay;
 
 requirejs(['IntoTheNest'], function(IntoTheNest) {
-    input = $("#command");
-    output = $("#response");
-    mapDisplay = $("#map_display");
+    $input = $("#command");
+    $output = $("#response");
+    $mapDisplay = $("#map_display");
 
-    var ITN = new IntoTheNest(input, output, mapDisplay);
+    var ITN = new IntoTheNest($input, $output, $mapDisplay);
     registerEventListeners(ITN);
     ITN.init();
 });
 
 function registerEventListeners (ITN) {
-    input.keypress(function (e) {
+    $input.keypress(function (e) {
         if (e.keyCode === 13) {
             var content = $(this).val();
             var response = ITN.input();
