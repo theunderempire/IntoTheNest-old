@@ -3,6 +3,8 @@ define(['MapFactory', 'Player', 'TileTypes'], function (MapFactory, Player, Tile
         var height = 20;
         var width = 20;
         var numRooms = 2;
+        var maxDoors = 3;
+        var minDoors = 1;
         var mapFactory = new MapFactory(height, width);
         sinon.spy(mapFactory, 'getBlankMap');
         sinon.spy(mapFactory, 'generateRooms');
@@ -44,6 +46,9 @@ define(['MapFactory', 'Player', 'TileTypes'], function (MapFactory, Player, Tile
 
             // Should have 2 rooms
             unitjs.assert(map.rooms.length === numRooms);
+
+            // Should have the correct # of hallways
+            unitjs.assert(map.hallwaysGenerated >= (numRooms & minDoors) && map.hallwaysGenerated <= (numRooms * maxDoors));
         });
 
         it('should have created one up stair and one down stair', function () {
