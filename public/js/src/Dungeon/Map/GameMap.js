@@ -78,11 +78,7 @@ define(['Directions','TileTypes'], function (Directions,TileTypes) {
      * @returns {{number}}
      */
     GameMap.prototype.getUpStair = function () {
-        if (this.stairs.length) {
-            return this.stairs[0];
-        } else {
-            return {location: {x:0, y:0}};
-        }
+        return this.stairs[0];
     };
 
     /**
@@ -90,11 +86,7 @@ define(['Directions','TileTypes'], function (Directions,TileTypes) {
      * @returns {*}
      */
     GameMap.prototype.getDownStair = function () {
-        if (this.stairs.length) {
-            return this.stairs[1];
-        } else {
-            return {location: {x:0, y:0}};
-        }
+        return this.stairs[1];
     };
 
     /**
@@ -154,6 +146,7 @@ define(['Directions','TileTypes'], function (Directions,TileTypes) {
      * @returns {Tile}
      */
     GameMap.prototype.getTileFromDirection = function (location, direction) {
+        var tile = null;
         var change = {
             x: location.x,
             y: location.y
@@ -169,7 +162,11 @@ define(['Directions','TileTypes'], function (Directions,TileTypes) {
             change.x--;
         }
 
-        return this.tiles[change.y][change.x];
+        if (this.tiles[change.y][change.x]) {
+            tile = this.tiles[change.y][change.x];
+        }
+
+        return tile;
     };
 
     /**

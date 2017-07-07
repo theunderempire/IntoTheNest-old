@@ -33,8 +33,8 @@ requirejs.config({
 });
 require([
     'Dungeon/GameDungeon.spec.js',
-    'Dungeon/Map/MapFactory.spec.js'
-    // 'Dungeon/Map/GameMap.spec.js'
+    // 'Dungeon/Map/MapFactory.spec.js'
+    'Dungeon/Map/GameMap.spec.js'
     ], function() {
     if (window.mochaPhantomJS) {
         mochaPhantomJS.run();
