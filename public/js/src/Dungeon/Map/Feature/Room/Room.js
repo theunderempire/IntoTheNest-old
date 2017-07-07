@@ -108,21 +108,6 @@ define([
     };
 
     /**
-     * Prints a Room
-     */
-    Room.prototype.printRoom = function () {
-        var row;
-        for (var i = 0; i < this.height; i++) {
-            row = '';
-            for (var j = 0; j < this.width; j++) {
-                row += this.tiles[i][j].getSymbol() + ' ';
-            }
-            console.log(row);
-        }
-        console.log('');
-    };
-
-    /**
      * Sets the maximum height and width of the room
      */
     Room.prototype.setDimensions = function () {
@@ -151,7 +136,7 @@ define([
         for (var i = 0; i < this.height; i++) {
             this.tiles[i] = [];
             for (var j = 0; j < this.width; j++) {
-                if (this.isPerimeter(i,j)) {
+                if (this.isOuterPerimeter(i,j)) {
                     this.tiles[i][j] = this.tileFactory.getBlankTile(i,j);
                 }
                 else if (this.isInnerPerimeter(i,j)) {
@@ -202,17 +187,17 @@ define([
     };
 
     /**
-     * Returns true if the tile should be a wall tile
+     * Returns true if the tile is part of the outer perimeter of the room and should be left blank
      * @param y
      * @param x
      * @returns {boolean}
      */
-    Room.prototype.isPerimeter = function (y, x) {
+    Room.prototype.isOuterPerimeter = function (y, x) {
         return y === 0 || x === 0 || y === this.height - 1 || x === this.width-1;
     };
 
     /**
-     * Returns true if the location passed is part of the inner perimeter of the room
+     * Returns true if the location passed is part of the inner perimeter of the room and should be a wall
      * @param y
      * @param x
      * @returns {boolean}
