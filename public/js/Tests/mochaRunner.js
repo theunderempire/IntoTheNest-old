@@ -19,6 +19,7 @@ requirejs.config({
         Player: 'Player/Player',
         PlayerCommands: 'InputHandler/Commands/playerCommands',
         PlayerCommandDelegator: 'InputHandler/Delegators/PlayerCommandDelegator',
+        PremadeMap: 'Tests/Dungeon/Map/premadeMap',
         ResponseFactory: 'InputHandler/ResponseFactory',
         Room: 'Dungeon/Map/Feature/Room/Room',
         Staircase: 'Dungeon/Map/Tile/Staircase/Staircase',

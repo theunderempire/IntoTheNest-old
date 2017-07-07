@@ -1,10 +1,20 @@
-define(['MapFactory', 'Player', 'TileTypes'], function (MapFactory, Player, TileTypes) {
-    describe('Game Map', function () {
-        var height = 20;
-        var width = 20;
-        var numRooms = 2;
-        var mapFactory = new MapFactory(height, width);
-        var map = mapFactory.getRandomMap(numRooms);
+define(['MapFactory', 'Player', 'PremadeMap', 'TileTypes'], function (MapFactory, Player, PremadeMap, TileTypes) {
+    describe('Game Map and Factory', function () {
+        // var height = 20;
+        // var width = 20;
+        // var numRooms = 2;
+        // var mapFactory = new MapFactory(height, width);
+        // sinon.spy(mapFactory, 'getBlankMap');
+        // sinon.spy(mapFactory, 'generateRooms');
+        // sinon.spy(mapFactory, 'placeStairs');
+        // sinon.spy(mapFactory, 'generateHallways');
+        // sinon.spy(mapFactory, 'updateBlankTiles');
+        // sinon.spy(mapFactory, 'createMap');
+        // sinon.spy(mapFactory, 'setBookKeepingValues');
+        // sinon.spy(mapFactory, 'reset');
+        //
+        // var map = mapFactory.getRandomMap(numRooms);
+
         var player = sinon.stub(new Player());
         map.setPlayer(player);
 
@@ -12,6 +22,15 @@ define(['MapFactory', 'Player', 'TileTypes'], function (MapFactory, Player, Tile
         var downStair;
 
         it('should be a well-formed map', function () {
+            // unitjs.assert(mapFactory.getBlankMap.calledOnce);
+            // unitjs.assert(mapFactory.generateRooms.calledOnce);
+            // unitjs.assert(mapFactory.placeStairs.calledOnce);
+            // unitjs.assert(mapFactory.generateHallways.calledOnce);
+            // unitjs.assert(mapFactory.updateBlankTiles.calledOnce);
+            // unitjs.assert(mapFactory.createMap.calledOnce);
+            // unitjs.assert(mapFactory.setBookKeepingValues.calledOnce);
+            // unitjs.assert(mapFactory.reset.calledOnce);
+
             // Check dimensions
             unitjs.assert(map.height = height);
             unitjs.assert(map.width = width);
