@@ -93,8 +93,8 @@ define([
      * Max and Min number of doors a room can have
      * @type {number}
      */
-    var minDoors = 2;
-    var maxDoors = 2;
+    var minDoors = 1;
+    var maxDoors = 3;
 
     /**
      * Initializes the room dimensions and builds its tiles
