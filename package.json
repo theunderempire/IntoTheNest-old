@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node ./node_modules/mocha-phantomjs/bin/mocha-phantomjs public/js/Tests/index.html",
+    "test": "phantomjs ./node_modules/mocha-phantomjs-core/mocha-phantomjs-core.js public/js/Tests/index.html",
     "docs": "jsdoc public/js/src/ -r -d ./public/docs"
   },
   "repository": {
@@ -18,7 +18,7 @@
     "blanket": "^1.2.3",
     "jsdoc": "^3.4.3",
     "mocha": "^3.4.2",
-    "mocha-phantomjs": "^4.1.0",
+    "mocha-phantomjs-core": "^2.1.1",
     "sinon": "^2.3.6",
     "unit.js": "^2.0.0"
   }

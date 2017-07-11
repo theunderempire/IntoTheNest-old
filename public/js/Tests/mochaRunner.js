@@ -35,8 +35,8 @@ require([
     'Dungeon/Map/Feature/Room/Room.spec.js',
     'Dungeon/Map/GameMap.spec.js'
     ], function() {
-    if (window.mochaPhantomJS) {
-        mochaPhantomJS.run();
+    if (typeof initMochaPhantomJS === 'function') {
+        initMochaPhantomJS()
     } else {
         mocha.run();
     }
