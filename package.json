@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "phantomjs ./node_modules/mocha-phantomjs-core/mocha-phantomjs-core.js public/js/Tests/index.html",
+    "test": "phantomjs ./node_modules/mocha-phantomjs-core/mocha-phantomjs-core.js public/js/Tests/index.html spec '{\"useColors\":true}'",
     "docs": "jsdoc public/js/src/ -r -d ./public/docs"
   },
   "repository": {
