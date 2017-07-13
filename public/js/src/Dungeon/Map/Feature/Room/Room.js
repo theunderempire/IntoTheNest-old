@@ -398,12 +398,15 @@ define([
 
     /**
      * If a chest is spawned, pick a tile and place it there
+     * @param chance
      */
-    Room.prototype.placeChests = function () {
-        if (Utilities.testWithProbability(this.chestChance)) {
+    Room.prototype.placeChests = function (chance) {
+        var chestPlacementChance = chance || this.chestChance;
+
+        if (Utilities.testWithProbability(chestPlacementChance)) {
             var chestTile = this.getRandomFloorTile();
-            var location = chestTile.location;
-            this.tiles[location.y][location.x] = this.tileFactory.getChestTile(chestTile.location.y, chestTile.location.x);
+            this.tiles[chestTile.location.y][chestTile.location.x] = this.tileFactory.getChestTile(chestTile.location.y, chestTile.location.x);
+            this.chests.push(chestTile);
         }
     };
 

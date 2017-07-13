@@ -42,7 +42,7 @@ define([], function () {
      * @param probability
      */
     Utilities.prototype.testWithProbability = function (probability) {
-        return this.generateRandomNumber(0,1) <= probability;
+        return this.generateRandomNumber(0,100) <= (probability * 100);
     };
 
     /**
