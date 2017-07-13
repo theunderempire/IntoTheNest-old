@@ -138,8 +138,8 @@ define([
 	 * @returns {boolean}
 	 */
 	Pathfinder.prototype.locationIsOnMap = function (location) {
-		return (location.y >= 0 && location.y < this.mapHeight-1) &&
-			(location.x >= 0 && location.x < this.mapWidth-1);
+		return (location.y >= 0 && location.y <= this.mapHeight-1) &&
+			(location.x >= 0 && location.x <= this.mapWidth-1);
 	};
 
 	/**
@@ -248,7 +248,7 @@ define([
 	 * @returns {Tile[]|boolean}
 	 */
 	Pathfinder.prototype.breadthFirstSearch = function () {
-		for (var count = 0; count < 50000; count++) {
+		for (var count = 0; count < 500000; count++) {
 			this.activeTile = this.queue.shift();
 			if (this.activeTile) {
 				if (this.isEndTile(this.activeTile)) {
