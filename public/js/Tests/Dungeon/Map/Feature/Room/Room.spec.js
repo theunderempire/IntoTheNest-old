@@ -125,6 +125,7 @@ define(['Room', 'Tile', 'TileTypes'], function (Room, Tile, TileTypes) {
             }
 
             unitjs.assert(adjacentCount === 4);
+            room.globalizeRoom();
 
             function testIsDoorAdjacent(location) {
                 if (room.tileExistsAtLocation(location)) {
@@ -138,8 +139,33 @@ define(['Room', 'Tile', 'TileTypes'], function (Room, Tile, TileTypes) {
             }
         });
 
-        it('should ', function () {
+        it('should replace a global tile correctly', function () {
+            var xCoord = 3;
+            var yCoord = 3;
+            var newType = TileTypes.StairsUp;
+            var newTile = sinon.stub(new Tile(newType, yCoord, xCoord));
+            var oldTile = room.tiles[yCoord][xCoord];
 
+            newTile.location = room.globalizeLocation(yCoord, xCoord);
+            room.replaceRoomTileGlobal(oldTile, newTile);
+            unitjs.assert(room.tiles[yCoord][xCoord] === newTile);
+        });
+
+        it('should return all of the correct floor tiles', function () {
+            var floorTiles = room.getFloorTiles();
+            var maxExpectedTiles = (room.height - 4) * (room.width - 4);
+            var minExpectedTiles = maxExpectedTiles - 2;
+            unitjs.assert(floorTiles.length >= minExpectedTiles && floorTiles.length <= maxExpectedTiles);
+
+            for (var i = 0; i < floorTiles.length; i++) {
+                unitjs.assert(floorTiles[i].getType() === TileTypes.Floor);
+            }
+        });
+
+        it('should place a chest in the room', function () {
+            var numChests = room.chests.length;
+            room.placeChests(1);
+            unitjs.assert(room.chests.length === numChests+1);
         });
     });
 });
