@@ -1,6 +1,6 @@
-define(['Room', 'TileTypes'], function (Room, TileTypes) {
+define(['Room', 'Tile', 'TileTypes'], function (Room, Tile, TileTypes) {
     describe('Room', function () {
-        var roomLocation = {x: 5, y: 4};
+        var roomLocation = {x: 1, y: 1};
         var room = new Room(roomLocation);
 
         it('should generate a well-formed room', function () {
@@ -70,6 +70,76 @@ define(['Room', 'TileTypes'], function (Room, TileTypes) {
 
             unitjs.assert(doorCount === room.doors.length);
             unitjs.assert(wallCount === wallTileCount - doorCount);
+        });
+
+        it('should correctly identify corner tiles', function () {
+            // Pass
+            var tile = sinon.stub(new Tile(TileTypes.Wall, 1, 1));
+            unitjs.assert(room.isCornerTile(tile));
+            tile.location.x = room.width-2;
+            unitjs.assert(room.isCornerTile(tile));
+            tile.location.y = room.height - 2;
+            unitjs.assert(room.isCornerTile(tile));
+            room.location.x = 1;
+            unitjs.assert(room.isCornerTile(tile));
+
+            // Fail
+            tile.location.x = 0;
+            unitjs.assert(!room.isCornerTile(tile));
+            tile.location.x = 1;
+            tile.location.y = 0;
+            unitjs.assert(!room.isCornerTile(tile));
+            tile.location.y = room.height - 1;
+            unitjs.assert(!room.isCornerTile(tile));
+        });
+
+        it('should correctly identify door-adjacent tiles', function () {
+            // Have to de-globalize the room b/c the isDoorAdjacent method only works with local locations
+            room.deGlobalizeRoom();
+
+            var doors = room.doors;
+            var adjacentCount = 0;
+
+            for (var i = 0; i < 1; i++) {
+                var thisDoorLocation = doors[i].location;
+                var nLocation = {
+                    x: thisDoorLocation.x,
+                    y: thisDoorLocation.y
+                };
+
+                nLocation.y -= 1;
+                testIsDoorAdjacent(nLocation);
+
+                nLocation.y += 2;
+                testIsDoorAdjacent(nLocation);
+
+                nLocation.y -= 1;
+                nLocation.x += 1;
+                testIsDoorAdjacent(nLocation);
+
+                nLocation.x -= 2;
+                testIsDoorAdjacent(nLocation);
+
+                nLocation.x += 1;
+                testIsDoorAdjacent(nLocation);
+            }
+
+            unitjs.assert(adjacentCount === 4);
+
+            function testIsDoorAdjacent(location) {
+                if (room.tileExistsAtLocation(location)) {
+                    var testTile = room.tiles[location.y][location.x];
+                    var result = room.isDoorAdjacent(testTile);
+
+                    if (result) {
+                        adjacentCount++;
+                    }
+                }
+            }
+        });
+
+        it('should ', function () {
+
         });
     });
 });

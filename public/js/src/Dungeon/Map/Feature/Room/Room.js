@@ -27,6 +27,11 @@ define([
         "use strict";
 
         /**
+         * Location (top-left corner) of this Room
+         */
+        this.location = location;
+
+        /**
          * Room height
          * @type {number}
          */
@@ -162,6 +167,19 @@ define([
     };
 
     /**
+     * Converts all tile locations in this room from global map coordinates to local room coordinates
+     */
+    Room.prototype.deGlobalizeRoom = function () {
+        for (var i = 0; i < this.height; i++) {
+            for (var  j = 0; j < this.width; j++) {
+                var thisTile = this.tiles[i][j];
+                var location = thisTile.location;
+                thisTile.location = this.deGlobalizeLocation(location);
+            }
+        }
+    };
+
+    /**
      * Converts local tile location to global map tile location
      * @param i
      * @param j
@@ -284,12 +302,23 @@ define([
 
         for (var location in adjacentLocations) {
             thisLocation = adjacentLocations[location];
-            thisTile = this.tiles[thisLocation.y][thisLocation.x];
-            if (thisTile && thisTile.getType() === TileTypes.DoorClosed) {
-                return true;
+            if (this.tileExistsAtLocation(thisLocation)) {
+                thisTile = this.tiles[thisLocation.y][thisLocation.x];
+                if (thisTile && thisTile.getType() === TileTypes.DoorClosed) {
+                    return true;
+                }
             }
         }
         return false;
+    };
+
+    /**
+     * Returns whether a tile exists in the passed location
+     * @param location
+     * @returns {boolean}
+     */
+    Room.prototype.tileExistsAtLocation = function (location) {
+        return (typeof this.tiles[location.y] !== 'undefined' && typeof this.tiles[location.y][location.x] !== 'undefined');
     };
 
     /**
