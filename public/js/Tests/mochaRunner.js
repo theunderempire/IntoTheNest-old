@@ -31,9 +31,9 @@ requirejs.config({
     }
 });
 require([
-    // 'Dungeon/GameDungeon.spec.js',
-    // 'Dungeon/Map/GameMap.spec.js',
-    // 'Dungeon/Map/Feature/Room/Room.spec.js',
+    'Dungeon/GameDungeon.spec.js',
+    'Dungeon/Map/GameMap.spec.js',
+    'Dungeon/Map/Feature/Room/Room.spec.js',
     'Dungeon/Map/Pathfinder/Pathfinder.spec.js'
     ], function() {
     if (typeof initMochaPhantomJS === 'function') {
