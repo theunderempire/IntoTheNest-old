@@ -78,7 +78,7 @@ define(['Directions','TileTypes'], function (Directions,TileTypes) {
      * @returns {{number}}
      */
     GameMap.prototype.getUpStair = function () {
-        return this.stairs[0] || {x: 0, y: 0}
+        return this.stairs[0] || {location: {x: 0, y: 0}}
     };
 
     /**
