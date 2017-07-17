@@ -11,6 +11,7 @@ define(['Tile'], function (Tile) {
      */
     var Openable = function (type, y, x) {
         this.isOpenable = true;
+        this.resultsMessage = '';
 
         Tile.call(this, type, y, x);
     };
