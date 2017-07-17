@@ -39,6 +39,7 @@ require([
     'Dungeon/Map/Tile/TileFactory.spec.js',
     'Dungeon/Map/Tile/Openable/Chest/Chest.spec.js',
     'Dungeon/Map/Tile/Openable/Door/Door.spec.js',
+    'Player/Player.spec.js',
     'Utilities/Utilities.spec.js'
     ], function() {
     if (typeof initMochaPhantomJS === 'function') {
