@@ -35,7 +35,8 @@ require([
     'Dungeon/Map/GameMap.spec.js',
     'Dungeon/Map/Feature/Room/Room.spec.js',
     'Dungeon/Map/Pathfinder/Pathfinder.spec.js',
-    'Dungeon/Map/Tile/Tile.spec.js'
+    'Dungeon/Map/Tile/Tile.spec.js',
+    'Dungeon/Map/Tile/TileFactory.spec.js'
     ], function() {
     if (typeof initMochaPhantomJS === 'function') {
         initMochaPhantomJS()

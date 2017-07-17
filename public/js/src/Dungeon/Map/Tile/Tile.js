@@ -56,14 +56,6 @@ define([], function () {
     };
 
     /**
-     * Returns true if passable
-     * @returns {boolean}
-     */
-    Tile.prototype.isPassable = function () {
-        return this.type.passable;
-    };
-
-    /**
      * Returns the 4 Tile locations that are adjacent to this one
      * @returns {Array}
      */
@@ -102,16 +94,16 @@ define([], function () {
     Tile.prototype.getSurroundingTiles = function () {
         var surroundingTiles = this.getAdjacentTiles();
 
-        // Northwest
-        surroundingTiles.push({
-            x: this.location.x - 1,
-            y: this.location.y - 1
-        });
-
         // Northeast
         surroundingTiles.push({
             x: this.location.x + 1,
             y: this.location.y - 1
+        });
+
+        // Southeast
+        surroundingTiles.push({
+            x: this.location.x + 1,
+            y: this.location.y + 1
         });
 
         // Southwest
@@ -120,10 +112,10 @@ define([], function () {
             y: this.location.y + 1
         });
 
-        // Southeast
+        // Northwest
         surroundingTiles.push({
-            x: this.location.x + 1,
-            y: this.location.y + 1
+            x: this.location.x - 1,
+            y: this.location.y - 1
         });
 
         return surroundingTiles;
@@ -135,6 +127,14 @@ define([], function () {
      */
     Tile.prototype.setType = function (newType) {
         this.type = newType;
+    };
+
+    /**
+     * Returns true if passable
+     * @returns {boolean}
+     */
+    Tile.prototype.isPassable = function () {
+        return this.type.passable;
     };
 
     /**
