@@ -37,7 +37,9 @@ require([
     'Dungeon/Map/Pathfinder/Pathfinder.spec.js',
     'Dungeon/Map/Tile/Tile.spec.js',
     'Dungeon/Map/Tile/TileFactory.spec.js',
-    'Dungeon/Map/Tile/Openable/Chest/Chest.spec.js'
+    'Dungeon/Map/Tile/Openable/Chest/Chest.spec.js',
+    'Dungeon/Map/Tile/Openable/Door/Door.spec.js',
+    'Utilities/Utilities.spec.js'
     ], function() {
     if (typeof initMochaPhantomJS === 'function') {
         initMochaPhantomJS()

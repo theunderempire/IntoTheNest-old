@@ -26,7 +26,7 @@ define([], function () {
      * @returns {*}
      */
     Utilities.prototype.stringIsInObject = function (string, object) {
-		var inputRegex = '^' + string + '$'
+		var inputRegex = '^' + string + '$';
         for (property in object) {
             for(var option in object[property]) {
                 if (object[property][option].match(inputRegex)) {
@@ -34,6 +34,7 @@ define([], function () {
                 }
             }
         }
+
         return null;
     };
 
@@ -52,6 +53,7 @@ define([], function () {
      */
     Utilities.prototype.getRandomEntryFromArray = function (array) {
         var index = this.generateRandomNumber(0, array.length-1);
+
         return array[index];
     };
     

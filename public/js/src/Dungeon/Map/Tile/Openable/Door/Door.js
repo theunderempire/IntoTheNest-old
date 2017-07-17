@@ -16,12 +16,6 @@ define(['Openable', 'TileTypes'], function (Openable, TileTypes) {
          */
         this.className = 'Door';
 
-        /**
-         * Message that describes the last action taken
-         * @type {string}
-         */
-        this.resultsMessage = '';
-
         Openable.call(this, TileTypes.DoorClosed, y, x);
     }
 

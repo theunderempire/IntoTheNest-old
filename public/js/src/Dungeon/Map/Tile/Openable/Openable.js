@@ -10,7 +10,16 @@ define(['Tile'], function (Tile) {
      * @constructor
      */
     var Openable = function (type, y, x) {
+        /**
+         * Denotes an openable object
+         * @type {boolean}
+         */
         this.isOpenable = true;
+
+        /**
+         * Message that describes the last action taken
+         * @type {string}
+         */
         this.resultsMessage = '';
 
         Tile.call(this, type, y, x);
